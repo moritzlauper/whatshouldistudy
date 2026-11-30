@@ -22,7 +22,7 @@
     "lib/taxonomy/onet-interests.ts": "4ed12b9eb884367a02b70436396e72cbfb42f65bae6c8a06fc7f1dc0326b8ab1",
     "lib/assessment.ts": "ae9815f02b4ddbbc9973a916407b082524ec8b2ef205b4e098a461245a38c46d",
     "lib/site/fit-text.ts": "461b2ffb2dff38f8693b19edc4b77b734b63f80b4d607ba08e71aef6a4f74942",
-    "app/ui/questionnaire-form.tsx": "6eed844c21c00ba12b38648b07935ff6b6dfe4a73087006d035dcfec3a4c0b06",
+    "app/ui/questionnaire-form.tsx": "1a1ebc69560c196d929f9529fa4e265d468540b09a700c749bae783062e7b463",
     "app/views/counselling.tsx": "08443cc5611e51db1b1d33e1ad8c398439ee410f5f5b1dc4a161a27ec28baa88",
     "lib/site/assessment-text.ts": "7e58fba572137ef295d134c99a453d019de63216c9c6facff40e0f7c21b67fb4",
     "lib/server/personal-fit.ts": "921d8f1682d2e29705a88237fb57934be0cf54263a17f9f9cc2c5816ab3f9353",

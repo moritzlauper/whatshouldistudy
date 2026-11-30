@@ -75,7 +75,6 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
   const firstOpen = () => steps.findIndex((s) => (s.part === 'interests' || s.part === 'subjects') && !answered(s))
 
   const [index, setIndex] = useState(0)
-  const [dir, setDir] = useState<'next' | 'prev'>('next')
   const [view, setView] = useState<'card' | 'overview'>('card')
   // Reached by answering or skipping, not by a jump: only then a new stage is worth a note.
   const [stepped, setStepped] = useState(false)
@@ -90,21 +89,22 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
   }, [a.order])
 
   const card = useRef<HTMLDivElement>(null)
-  // Once someone answers, the question takes the screen: just under the sticky header, the answers in reach.
-  // Measured after the new question is in the DOM; out of the long overview it jumps rather than glides.
+  // The page moves only as far as needed: the card's top out from under the sticky header, its answers above
+  // the bottom edge. Measured once the new question is in the DOM; out of the long overview it jumps.
   const scrollAfter = useRef<ScrollBehavior | null>(null)
   useLayoutEffect(() => {
     const how = scrollAfter.current
     scrollAfter.current = null
     const el = card.current
     if (!how || !el) return
-    const top = el.getBoundingClientRect().top
-    if (top < 56 || top > window.innerHeight * 0.3) el.scrollIntoView({ block: 'start', behavior: how })
+    const box = el.getBoundingClientRect()
+    const header = 72
+    const delta = box.top < header ? box.top - header : box.bottom > window.innerHeight ? Math.min(box.bottom - window.innerHeight + 12, box.top - header) : 0
+    if (Math.abs(delta) > 4) window.scrollBy({ top: delta, behavior: how })
   }, [index, view])
-  const go = (i: number, d: 'next' | 'prev', natural = false) => {
+  const go = (i: number, natural = false) => {
     scrollAfter.current = view === 'overview' || !motionOk() ? 'instant' : 'smooth'
     setStepped(natural)
-    setDir(d)
     setIndex(Math.max(0, Math.min(last, i)))
     setView('card')
   }
@@ -119,7 +119,7 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
     lock.current = true
     window.setTimeout(() => {
       lock.current = false
-      go(i, 'next', true)
+      go(i, true)
     }, ADVANCE_MS)
   }
 
@@ -132,7 +132,7 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
     later(index + 1)
   }
   const skip = () => {
-    if (!lock.current) go(index + 1, 'next', true)
+    if (!lock.current) go(index + 1, true)
   }
   // A subject the school does not teach stays empty, as before.
   const notTaught = () => {
@@ -140,7 +140,7 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
     const rest = { ...(a.subjects ?? {}) }
     delete rest[step.key]
     onChange({ ...a, subjects: rest })
-    go(index + 1, 'next', true)
+    go(index + 1, true)
   }
   const pickGrade = (g: Grades) => {
     if (lock.current) return
@@ -161,10 +161,10 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
         answer(Number(e.key))
       } else if (e.key === 'ArrowLeft' && index > 0) {
         e.preventDefault()
-        go(index - 1, 'prev')
+        go(index - 1)
       } else if (e.key === 'ArrowRight' && index < last) {
         e.preventDefault()
-        go(index + 1, 'next')
+        go(index + 1)
       }
     }
     window.addEventListener('keydown', onKey)
@@ -195,7 +195,7 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
       <div className="flex items-center gap-2 bg-surface-2 px-3 pt-2.5">
         <button
           type="button"
-          onClick={() => go(index - 1, 'prev')}
+          onClick={() => go(index - 1)}
           disabled={index === 0 || view === 'overview'}
           aria-label={t.q.back}
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-soft-line text-lg font-bold transition hover:border-line disabled:opacity-30"
@@ -204,7 +204,9 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
         </button>
         <div className="min-w-0 flex-1 leading-tight">
           <div className="truncate text-sm font-extrabold">{label}</div>
-          {step.part !== 'done' && <div className="truncate text-xs text-muted">{t.q.stage(step.round + 1, rounds)} · {t.q.left(minutes)}</div>}
+          {step.part !== 'done' && (cheer
+            ? <div className="truncate text-xs font-bold text-good">{cheer}</div>
+            : <div className="truncate text-xs text-muted">{t.q.stage(step.round + 1, rounds)} · {t.q.left(minutes)}</div>)}
         </div>
         <button type="button" onClick={toggleOverview} className="btn btn-ghost btn-sm shrink-0">
           {view === 'overview' ? t.q.toQuestion : t.q.overview}
@@ -220,12 +222,9 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
       <p className="sr-only" aria-live="polite">{view === 'card' ? spoken : t.q.overview}</p>
 
       <div className="flex min-h-[30rem] flex-col p-5 sm:min-h-[25rem] sm:p-8">
-        <div key={`${view}-${index}`} className={`flex flex-1 flex-col ${dir === 'next' ? 'q-next' : 'q-prev'}`}>
-          {view === 'card' && cheer && (
-            <p className="pop-in on-color mb-4 self-start rounded-full border-2 border-line bg-lime px-3 py-1 text-xs font-extrabold">{cheer}</p>
-          )}
+        <div key={view === 'card' && (step.part === 'interests' || step.part === 'subjects') ? `card-${step.part}` : `${view}-${step.part}`} className="q-fade flex flex-1 flex-col">
           {view === 'overview' ? (
-            <Overview steps={steps} answers={a} itemText={itemText} onPick={(i) => go(i, i < index ? 'prev' : 'next')} />
+            <Overview steps={steps} answers={a} itemText={itemText} onPick={(i) => go(i)} />
           ) : step.part === 'interests' ? (
             <Question
               prompt={t.q.hints.interests}
@@ -260,7 +259,7 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
               <h3 className="font-display text-3xl sm:text-4xl">{enough ? t.q.doneTitle : t.q.almost}</h3>
               <p className="max-w-xl text-muted">{enough ? t.q.doneText : t.q.incomplete}</p>
               {enough ? done : open >= 0 && (
-                <button type="button" onClick={() => go(open, 'prev')} className="btn btn-primary">{t.q.toOpen}</button>
+                <button type="button" onClick={() => go(open)} className="btn btn-primary">{t.q.toOpen}</button>
               )}
               <button type="button" onClick={() => setView('overview')} className="btn btn-ghost btn-sm">{t.q.review}</button>
             </div>
@@ -299,7 +298,8 @@ function Question({ prompt, text, labels, value, color, onAnswer, extra }: {
   return (
     <div className="flex flex-1 flex-col">
       <p className="text-sm font-semibold text-muted">{prompt}</p>
-      <h3 className="mt-2 text-balance font-display text-[1.65rem] leading-tight sm:text-4xl">{text}</h3>
+      {/* Room for four lines (the longest item, in French, has 78 characters): the answers stay put from one question to the next. */}
+      <h3 key={text} className="q-fade mt-2 min-h-[7.25rem] text-balance font-display text-[1.45rem] leading-tight sm:min-h-[5.75rem] sm:text-4xl">{text}</h3>
       <div className="mt-auto pt-6">
         <div role="radiogroup" aria-label={text} className="grid gap-2 sm:grid-cols-5">
           {labels.map((label, i) => (
@@ -321,7 +321,7 @@ function GradeStep({ answers, onPick }: { answers: QuestionnaireAnswers; onPick:
   const chosen = answers.grades?.scale === scale ? answers.grades.math : undefined
   return (
     <div className="flex flex-1 flex-col">
-      <h3 className="text-balance font-display text-[1.65rem] leading-tight sm:text-4xl">{f.gradesTitle}</h3>
+      <h3 className="text-balance font-display text-[1.45rem] leading-tight sm:text-4xl">{f.gradesTitle}</h3>
       <p className="mt-2 text-sm text-muted">{f.gradesHint}</p>
       <label className="mt-4 flex flex-wrap items-center gap-2 text-sm text-muted">
         {f.scale}

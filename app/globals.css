@@ -420,21 +420,16 @@ html {
   animation: wsis-pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
 }
 
-/* Questionnaire: the next question slides in from the side it comes from. */
-@keyframes wsis-q-next {
-  from { transform: translateX(28px); opacity: 0; }
-  to { transform: none; opacity: 1; }
+/* Questionnaire: the next question's text fades in briefly; nothing moves. */
+@keyframes wsis-q-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
-@keyframes wsis-q-prev {
-  from { transform: translateX(-28px); opacity: 0; }
-  to { transform: none; opacity: 1; }
-}
-.q-next { animation: wsis-q-next 0.26s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
-.q-prev { animation: wsis-q-prev 0.26s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+.q-fade { animation: wsis-q-fade 0.15s ease-out both; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marquee-track, .float, .float-slow, .spin-slow, .animate-soft, .pop-in, .q-next, .q-prev { animation: none; }
+  .marquee-track, .float, .float-slow, .spin-slow, .animate-soft, .pop-in, .q-fade { animation: none; }
   .card-pop:hover, .btn:hover { transform: none; }
 }
 
