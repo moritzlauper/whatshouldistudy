@@ -22,14 +22,14 @@
     "lib/taxonomy/onet-interests.ts": "4ed12b9eb884367a02b70436396e72cbfb42f65bae6c8a06fc7f1dc0326b8ab1",
     "lib/assessment.ts": "ae9815f02b4ddbbc9973a916407b082524ec8b2ef205b4e098a461245a38c46d",
     "lib/site/fit-text.ts": "461b2ffb2dff38f8693b19edc4b77b734b63f80b4d607ba08e71aef6a4f74942",
-    "app/ui/questionnaire-form.tsx": "1a1ebc69560c196d929f9529fa4e265d468540b09a700c749bae783062e7b463",
+    "app/ui/questionnaire-form.tsx": "ec109edbb2673c9e3d0c39ccf09a5b3439f886357559b3a6fa982f59befdd04d",
     "app/views/counselling.tsx": "08443cc5611e51db1b1d33e1ad8c398439ee410f5f5b1dc4a161a27ec28baa88",
     "lib/site/assessment-text.ts": "7e58fba572137ef295d134c99a453d019de63216c9c6facff40e0f7c21b67fb4",
     "lib/server/personal-fit.ts": "921d8f1682d2e29705a88237fb57934be0cf54263a17f9f9cc2c5816ab3f9353",
     "lib/server/content-analysis.ts": "2346175c2a220f57e14d80626303e8b94ce8fd8a88e7d156565d191bd186bcbc",
     "lib/engine/content-analysis.ts": "7c3abb2cc9124b9d113f3e21b8cee02548406aaa7da7bece23cbe78b019d7bb9",
     "lib/infomaniak.ts": "0e8dc79a22a718c2d94b5a0991b75e1b58b268e9d92dbfb68246b5e6e8893566",
-    "lib/site/dict.ts": "63ed97fdcbe12e08bc419346483254c87d1168aef8195e9cd11779aaa569d200",
+    "lib/site/dict.ts": "3a659f1a9bc3b6d8276a472c797384688415bc142f281e1abfc028089ac9ef6a",
     "lib/site/regional.ts": "b890842a317d6d2c6803c3cd76248c75a55b16f6538ba5653155854d28b0dcfe"
   },
   "instruments": {

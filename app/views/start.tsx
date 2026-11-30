@@ -35,6 +35,16 @@ export function StartView() {
   const [notes, setNotes] = useState<Record<string, string[]>>({})
   const [mounted, setMounted] = useState(false)
   const [view, setView] = useState<'questionnaire' | 'data'>('questionnaire')
+  // While the questionnaire card is on screen, the bar at the bottom would cover its last row.
+  const card = useRef<HTMLDivElement>(null)
+  const [cardOnScreen, setCardOnScreen] = useState(false)
+  useEffect(() => {
+    const el = card.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([e]) => setCardOnScreen(e.isIntersecting), { threshold: 0.1 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   useEffect(() => setMounted(true), [])
 
   // Keep existing entry links and browser back/forward working for both views.
@@ -143,7 +153,7 @@ export function StartView() {
       <p className="mt-4 max-w-2xl text-lg text-muted">{t.start.lead}</p>
 
       <section id={r.anchors.questionnaire} hidden={view !== 'questionnaire'} className="mt-7 scroll-mt-24 sm:mt-10">
-        <div>
+        <div ref={card}>
           <Questionnaire />
         </div>
         <div className="mt-5 max-w-3xl rounded-2xl border-2 border-soft-line bg-surface-2 p-5">
@@ -286,8 +296,8 @@ export function StartView() {
         </button>
       </div>
 
-      {/* While the questionnaire is under way its own card shows the progress; the bar comes back once there is a result to open. */}
-      {(view === 'data' || (mounted && ready)) && <div className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-line bg-bg/95 backdrop-blur">
+      {/* The questionnaire card shows its own progress and the way to the result; the bar is for the rest of the page. */}
+      {(view === 'data' || (mounted && ready && !cardOnScreen)) && <div className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-line bg-bg/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-3 text-sm">
             {/* A phone has room for one count: the one of the part on screen. */}

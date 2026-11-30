@@ -51,7 +51,7 @@ function buildSteps(interests: LikertItem[]): Step[] {
 
 const motionOk = () => typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, done }: {
+export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, done, exit }: {
   answers: QuestionnaireAnswers
   onChange: (answers: QuestionnaireAnswers) => void
   /** Set the item order here; a parent that keeps the answers in a store sets it from the stored state instead. */
@@ -60,6 +60,8 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
   ready?: boolean
   /** What the last screen offers once the answers are enough, e.g. the way to the result. */
   done?: ReactNode
+  /** A small way out under each question once the answers are enough, e.g. a link to the result. */
+  exit?: ReactNode
 }) {
   const { t, locale } = useSite()
   const f = fitText(locale)
@@ -186,12 +188,13 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
   const label = step.part === 'done' ? (enough ? t.q.doneTitle : t.q.almost) : part
   // Arriving at a new stage: a short note that the last one is done, without a screen of its own to click away.
   const cheer = stepped && step.part !== 'done' && step.round > 0 && index === steps.findIndex((s) => s.round === step.round)
-    ? t.q.stageDone(step.round, rounds) : undefined
+    ? t.q.stageDone(step.round) : undefined
   const itemText = (it: LikertItem) => t.q.items?.[it.id] ?? it.text
   const spoken = step.part === 'interests' ? itemText(step.item) : step.part === 'subjects' ? subjectLabel(step.key, locale) : step.part === 'grade' ? f.gradesTitle : label
 
+  // On a phone the card fills the small viewport (address bar shown, less the sticky header): it fits whether or not the browser bar folds away.
   return (
-    <div ref={card} className="card scroll-mt-20 overflow-hidden">
+    <div ref={card} className="card flex min-h-[calc(100svh-5.5rem)] scroll-mt-20 flex-col overflow-hidden sm:min-h-0">
       <div className="flex items-center gap-2 bg-surface-2 px-3 pt-2.5">
         <button
           type="button"
@@ -221,7 +224,7 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
       </div>
       <p className="sr-only" aria-live="polite">{view === 'card' ? spoken : t.q.overview}</p>
 
-      <div className="flex min-h-[30rem] flex-col p-5 sm:min-h-[25rem] sm:p-8">
+      <div className="flex flex-1 flex-col p-5 sm:min-h-[25rem] sm:p-8">
         <div key={view === 'card' && (step.part === 'interests' || step.part === 'subjects') ? `card-${step.part}` : `${view}-${step.part}`} className="q-fade flex flex-1 flex-col">
           {view === 'overview' ? (
             <Overview steps={steps} answers={a} itemText={itemText} onPick={(i) => go(i)} />
@@ -235,7 +238,7 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
               onAnswer={answer}
               extra={<>
                 <button type="button" onClick={skip} className="font-semibold text-muted underline-offset-2 hover:underline">{t.q.skip}</button>
-                <span className="hidden text-xs text-muted sm:inline">{t.q.keys}</span>
+                {enough && exit ? exit : <span className="hidden text-xs text-muted sm:inline">{t.q.keys}</span>}
               </>}
             />
           ) : step.part === 'subjects' ? (
@@ -248,7 +251,7 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
               onAnswer={answer}
               extra={<>
                 <button type="button" onClick={notTaught} className="font-semibold text-muted underline-offset-2 hover:underline">{t.q.notTaught}</button>
-                <span className="hidden text-xs text-muted sm:inline">{t.q.keys}</span>
+                {enough && exit ? exit : <span className="hidden text-xs text-muted sm:inline">{t.q.keys}</span>}
               </>}
             />
           ) : step.part === 'grade' ? (
@@ -298,8 +301,8 @@ function Question({ prompt, text, labels, value, color, onAnswer, extra }: {
   return (
     <div className="flex flex-1 flex-col">
       <p className="text-sm font-semibold text-muted">{prompt}</p>
-      {/* Room for four lines (the longest item, in French, has 78 characters): the answers stay put from one question to the next. */}
-      <h3 key={text} className="q-fade mt-2 min-h-[7.25rem] text-balance font-display text-[1.45rem] leading-tight sm:min-h-[5.75rem] sm:text-4xl">{text}</h3>
+      {/* The answers sit at the foot of the card, so they stay put whatever the length of the question. */}
+      <h3 key={text} className="q-fade mt-2 text-balance font-display text-[1.45rem] leading-tight sm:min-h-[5.75rem] sm:text-4xl">{text}</h3>
       <div className="mt-auto pt-6">
         <div role="radiogroup" aria-label={text} className="grid gap-2 sm:grid-cols-5">
           {labels.map((label, i) => (

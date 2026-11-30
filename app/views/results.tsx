@@ -209,17 +209,8 @@ export function ResultsView() {
         </div>
       </div>
 
-      <p className="card-sm mt-6 border-l-8 p-4 text-sm" style={{ borderLeftColor: 'var(--sky)' }}>
-        {t.results.explorationNotice}
-      </p>
-
-      <QualityNotes results={results} />
-
-      {unlocked && !isShared && (
-        <div className="mt-6">
-          <ContentAnalysisPanel token={paid ? state.unlock!.token : null} comparison={calculated?.comparison} programmes={calculated?.programmes && { ...calculated.programmes, prefs, unlocked }} />
-        </div>
-      )}
+      {/* The result comes first; what it can and cannot say is one line here and in full at the end. */}
+      <a href="#limits" className="mt-3 inline-block text-sm text-muted underline-offset-2 hover:underline">{t.results.explorationShort}</a>
 
       {isShared && (
         <div className="card-sm mt-6 flex flex-wrap items-center justify-between gap-3 bg-accent-soft p-4">
@@ -236,6 +227,9 @@ export function ResultsView() {
 
       {unlocked ? <TopMatch m={first} stat={stats[first.id]} grades={grades} sameTier={view.fields.filter((m) => m.tier === 1).length - 1} /> : <LockedTop shared={isShared} score={first.score} />}
 
+      {/* Notes on how the answers were given: right after the first place, short. */}
+      <QualityNotes results={results} />
+
       {/* Before paying, the free fields come first: the offer follows what the result already shows. */}
       {unlocked ? (
         <>
@@ -248,6 +242,13 @@ export function ResultsView() {
           {selling && <ReportOffer />}
           {programmesBlock}
         </>
+      )}
+
+      {/* The optional AI reading of one's history: a further step after the ranking, not a wall before it. */}
+      {unlocked && !isShared && (
+        <div className="mt-10">
+          <ContentAnalysisPanel token={paid ? state.unlock!.token : null} comparison={calculated?.comparison} programmes={calculated?.programmes && { ...calculated.programmes, prefs, unlocked }} />
+        </div>
       )}
 
       {results.hidden.length > 0 && (
@@ -423,7 +424,8 @@ function Limits({ results }: { results: Results }) {
   const professional = professionalText(locale)
   const tq = t.results.quality
   return (
-    <div className="mt-16 grid gap-2">
+    <div id="limits" className="mt-16 grid scroll-mt-24 gap-2">
+      <p className="text-sm text-muted">{t.results.explorationNotice}</p>
       <p className="text-sm text-muted">
         {professional.notice} {tq.limits} {fitText(locale).nextSteps}{' '}
         <Link href={r.professional} className="font-semibold text-accent underline">{professional.link}</Link>
@@ -1039,10 +1041,14 @@ function ValueFilter({ active, onChange, hidden, empty }: { active: ValueKey[]; 
   const { locale } = useSite()
   const f = fitText(locale)
   const toggle = (key: ValueKey) => onChange(active.includes(key) ? active.filter((x) => x !== key) : [...active, key])
+  // Folded to one line until used: it filters the list below, so it stays above it without pushing the result down.
   return (
-    <section className="card-sm mt-6 p-4 sm:p-5">
-      <h2 className="font-bold">{f.filterTitle}</h2>
-      <p className="mt-1 text-xs text-muted">{f.filterHint}</p>
+    <details open={active.length > 0 || undefined} className="card-sm group mt-6 p-4 sm:p-5">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold [&::-webkit-details-marker]:hidden">
+        <h2>{f.filterTitle}{active.length > 0 && <span className="ml-2 text-xs font-semibold text-muted">({active.length})</span>}</h2>
+        <span aria-hidden="true" className="text-lg transition-transform group-open:rotate-180">▾</span>
+      </summary>
+      <p className="mt-2 text-xs text-muted">{f.filterHint}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {VALUE_KEYS.map((key) => {
           const on = active.includes(key)
@@ -1055,6 +1061,6 @@ function ValueFilter({ active, onChange, hidden, empty }: { active: ValueKey[]; 
         })}
       </div>
       {(empty || hidden > 0) && <p className="mt-2 text-xs text-muted">{empty ? f.filterEmpty : f.filterHidden(hidden)}</p>}
-    </section>
+    </details>
   )
 }

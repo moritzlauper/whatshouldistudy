@@ -2,6 +2,11 @@
 
 Für die nächste Person oder den nächsten Agenten, die hier weiterarbeiten. Zuerst `AGENTS.md` lesen, die Regeln dort gelten (Paywall nicht umgehen, Next.js-Doku in `node_modules/next/dist/docs/`).
 
+## Fragebogen passt bei sichtbarer Adressleiste; Resultat zuerst (30.11.2026)
+
+- Fragebogen: Chrome blendet die Adressleiste nur beim eigenen Scrollen aus, bei programmatischem Scrollen nicht; dann fehlten rund 70 px. Die Karte nimmt auf dem Telefon jetzt die kleine Viewport-Höhe ein (`min-h-[calc(100svh-5.5rem)]`, also mit sichtbarer Leiste, minus Seitenkopf), die Antworten sitzen unten in der Karte statt hinter einem reservierten Leerraum für vier Zeilen. Knopfgrösse unverändert (die kleinere Fassung war dem Inhaber zu klein). Wieder übernommen aus 1b95435: untere Leiste ausgeblendet, solange die Karte im Bild ist; «Mein Resultat →» in der Karte, sobald ein Resultat möglich ist; kürzere Kopfzeile («Etappe 2/6 · noch ~4 Min.»). Gemessen: passt ganz bei 390 × 728 und 390 × 800, Knöpfe an fester Stelle; bei 360 × 640 reicht der Platz knapp nicht.
+- Resultat: Vor Platz 1 standen der Validitätshinweis, die Hinweise zur Antwortqualität und die KI-Karte. Jetzt: oben nur eine Zeile «Zum Erkunden, kein validierter Test. Grenzen ↓» (Link auf `#limits`, dort steht der volle Text `explorationNotice` zusammen mit dem bisherigen Grenzen-Text), die Hinweise zur Antwortqualität direkt nach Platz 1, die KI-Karte nach der Rangliste, der Wertefilter zu einer Zeile zugeklappt (offen, sobald ein Filter gewählt ist). Gemessen bei 390 × 728: Platz 1 beginnt bei 397 px statt 649 px.
+
 ## «Studierst du schon etwas?» nur mit importierten Daten (30.11.2026)
 
 - Die Angabe steuert nur, wie Suchen und Videos zum eigenen Studium zählen (Gewichtung der Daten, Zeitachse, Themen). Ohne importierte Daten ist sie wirkungslos, deshalb fragen Resultat (`app/views/results.tsx`) und Einstellungen (`app/ui/prefs-form.tsx`) sie dann nicht mehr.
