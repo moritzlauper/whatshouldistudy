@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import { professionalText } from '@/lib/site/professional-text.ts'
 import { useEffect, useRef, useState } from 'react'
 import { clearAll, removeSummary, setSummary, useAppState } from '@/lib/store.ts'
 import type { SourceId, SourceSummary } from '@/lib/engine/types.ts'
@@ -135,17 +134,16 @@ export function StartView() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-36 pt-12 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 pb-36 pt-8 sm:px-6 sm:pt-12">
       {running && running.source !== 'github' && <ReadingOverlay running={running} />}
-      <h1 className="font-display text-5xl sm:text-6xl">
+      <h1 className="font-display text-4xl sm:text-6xl">
         <span className="hl">{t.start.title}</span>
       </h1>
-      <p className="mt-5 max-w-2xl text-lg text-muted">{t.start.lead}</p>
-      <p className="mt-3 max-w-2xl text-sm text-muted">{professionalText(locale).notice}{' '}<Link href={r.professional} className="text-accent underline">{professionalText(locale).link}</Link></p>
+      {/* Short on purpose: the first question should be on the first screen. The notice on validity stays on the result and in the manual. */}
+      <p className="mt-4 max-w-2xl text-lg text-muted">{t.start.lead}</p>
 
-      <section id={r.anchors.questionnaire} hidden={view !== 'questionnaire'} className="mt-14 scroll-mt-24">
-        <StepTitle n={1} color="var(--sky)" title={t.start.step1} sub={t.start.step1sub} />
-        <div className="mt-7">
+      <section id={r.anchors.questionnaire} hidden={view !== 'questionnaire'} className="mt-7 scroll-mt-24 sm:mt-10">
+        <div>
           <Questionnaire />
         </div>
         <div className="mt-5 max-w-3xl rounded-2xl border-2 border-soft-line bg-surface-2 p-5">
@@ -288,7 +286,8 @@ export function StartView() {
         </button>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-line bg-bg/95 backdrop-blur">
+      {/* While the questionnaire is under way its own card shows the progress; the bar comes back once there is a result to open. */}
+      {(view === 'data' || (mounted && ready)) && <div className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-line bg-bg/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-3 text-sm">
             {/* A phone has room for one count: the one of the part on screen. */}
@@ -307,7 +306,7 @@ export function StartView() {
             <span className="max-w-xs text-right text-xs text-muted sm:text-sm">{t.start.needMore}</span>
           )}
         </div>
-      </div>
+      </div>}
     </div>
   )
 }

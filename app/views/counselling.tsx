@@ -72,7 +72,8 @@ export function CounsellingView() {
       <button className="btn btn-primary" onClick={() => setStage('answers')}>{text.start}</button>
     </div>}
     {stage === 'answers' && <section className="print:hidden">
-      <QuestionnaireForm key={session} answers={answers} onChange={setAnswers} />
+      <QuestionnaireForm key={session} answers={answers} onChange={setAnswers} ready={sessionReady(answers)}
+        done={<button className="btn btn-primary" onClick={() => { setStage('profile'); window.scrollTo({ top: 0 }) }}>{text.result}</button>} />
       <p id="session-requirement" className="mt-5 text-sm text-muted">{text.missing}</p>
       <button className="btn btn-primary mt-4 disabled:opacity-50" aria-describedby="session-requirement" disabled={!sessionReady(answers)} onClick={() => { setStage('profile'); window.scrollTo({ top: 0 }) }}>{text.result}</button>
     </section>}

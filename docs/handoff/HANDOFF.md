@@ -2,6 +2,18 @@
 
 Für die nächste Person oder den nächsten Agenten, die hier weiterarbeiten. Zuerst `AGENTS.md` lesen, die Regeln dort gelten (Paywall nicht umgehen, Next.js-Doku in `node_modules/next/dist/docs/`).
 
+## Fragebogen neu: eine Frage pro Bildschirm, auf Abschluss gebaut (30.11.2026)
+
+- Auftrag des Inhabers: weniger Text und Scrollen vor der ersten Frage, keine lange Liste, mobil, so gestaltet, dass möglichst viele fertig ausfüllen.
+- Neu in `app/ui/questionnaire-form.tsx`: eine Frage pro Bildschirm. Antippen speichert und geht nach 240 ms weiter. Dazu Zurück, Überspringen (bei Fächern «Hab ich nicht») und am Computer die Tasten 1–5 und die Pfeile. Der Balken hat sechs Etappen: viermal rund 12 Tätigkeiten, die Schulfächer und die Mathematiknote. Er zeigt die Restzeit und beim Weitergehen kurz «✓ Etappe n geschafft». Die Übersicht «Alle Fragen» dient zum Korrigieren, dort stehen jetzt auch die Hinweise zum Instrument. Am Ende kommt «Geschafft!» mit dem Weg zum Resultat; fehlen Antworten, führt ein Knopf zu den offenen. Wer zurückkommt, setzt bei der ersten offenen Frage ein.
+- Begründung aus der Forschung: Pflichtantworten erhöhen den Abbruch stark (Stieger, Reips & Voracek, 2007: 64 % statt 19 %). Automatisches Weiterschalten verkürzt die Zeit ohne schlechtere Daten (Hays et al., 2010: 9.1 statt 13.5 Minuten). Ein konstanter Balken senkt den Abbruch im Schnitt nicht, ein langsamer Start erhöht ihn (Villar, Callegaro & Yang, 2013); deshalb Etappen mit früher Rückmeldung. Mobil optimierte, einfache Gestaltung senkt den Abbruch (Couper & Mavletova). Die Zeitangabe ist ehrlich gerechnet: 62 Antworten zu etwa 4 Sekunden.
+- Startseite: Validitätshinweis aus dem Kopf entfernt (er steht weiter im Resultat und im Manual), Schritt-Überschrift vor dem Fragebogen entfernt, Einleitung auf eine Zeile gekürzt («Etwa 5 Minuten, eine Frage nach der anderen, ohne Konto»). Die untere Leiste erscheint beim Fragebogen erst, wenn ein Resultat möglich ist.
+- Speicher: Die Reihenfolge setzt der Wrapper `app/ui/questionnaire.tsx` aus dem gespeicherten Zustand, nicht aus dem ersten Render. Geprüft: Neuladen behält die Antworten.
+- Validierung: Manifest neu erzeugt. Geändert haben sich nur die Hashes von Formular, Beratungsansicht und `dict.ts`; Items, Übersetzungen und die Item-Reihenfolge je Person sind gleich. Die Darbietung (eine Frage pro Seite, automatisches Weiterschalten) ist trotzdem eine Verfahrensänderung. Ob `ASSESSMENT_VERSION` dafür steigt, entscheidet der Inhaber.
+- Offen für den Inhaber: Die Forschung spricht für einen leichten, kurzen Einstieg, weil die frühe Rückmeldung am meisten zählt. Die 14 vertrauten Schulfächer zuerst würden das liefern; am 29.10. wollte der Inhaber aber die Interessen zuerst. Umstellen ist eine Zeile in `buildSteps`.
+- Entwicklung: `pnpm install` braucht cdn.sheetjs.com (Paket xlsx in der Lockdatei). Dafür gibt es die Cloud-Umgebung «whatshouldistudy».
+- Geprüft: Playwright bei 390 px, hell und dunkel (erste Frage auf dem ersten Bildschirm, Antippen, Zurück, Überspringen, Neuladen, ganzer Durchlauf bis «Geschafft!», Sprung aus der Übersicht), Beratungsansicht, tsc, 369 Tests ohne Fehlschlag.
+
 ## Hosting-Kosten: ISR Writes (15.11.2026)
 
 - Anlass: In fünf Tagen 348'000 ISR Writes und 3,4 GB Fast Origin Transfer, hochgerechnet mehr als der Hobby-Plan von Vercel erlaubt. Eine Studiengangsseite hat rund 70 KB HTML und 39 KB RSC-Payload, Vercel zählt eine Write Unit pro 8 KB, und jedes Deployment beginnt mit einem eigenen, leeren ISR-Cache.

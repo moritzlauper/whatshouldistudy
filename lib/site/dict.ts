@@ -375,7 +375,7 @@ const en = {
   },
   start: {
     title: 'Let’s find your programme.',
-    lead: 'Start with the questionnaire to explore study options. You can add interests from your everyday activity later, if you choose.',
+    lead: 'About 5 minutes, one question at a time, no account needed.',
     cards: {
       questionnaire: { step: 'Step 1', title: 'Questionnaire', text: 'Start here with your interests.' },
       data: { step: 'Step 2', title: 'With your data', text: 'Add valuable context to your answers: everyday interests can point to study options you may have overlooked.' },
@@ -456,6 +456,11 @@ const en = {
     enjoy: 'Enjoy',
     enjoyHead: 'Enjoy (1 = not at all)',
     enjoyScale: ['Not at all', 'A little', 'Somewhat', 'A lot', 'Love it'],
+    stage: (n: number, m: number) => `Stage ${n} of ${m}`, stageDone: (n: number, m: number) => `✓ Stage ${n} of ${m} done`,
+    back: 'Back', skip: 'Skip', notTaught: 'Don’t have it', overview: 'All questions', toQuestion: 'To the question',
+    subjectAsk: 'How much do you enjoy …', left: (m: number) => `about ${m} min left`, keys: 'Keys 1–5 to answer, ← back',
+    doneTitle: 'Done!', doneText: 'That is enough for your result.', almost: 'Almost there',
+    incomplete: 'A result needs more answers: at least ten subjects and two questions in each area.', toOpen: 'Go to open questions', review: 'Review answers',
     items: null as Record<string, string> | null,
   },
   prefs: {
@@ -1103,7 +1108,7 @@ const deCH: Dict = {
   },
   start: {
     title: 'Finden wir deinen Studiengang.',
-    lead: 'Starte mit dem Fragebogen und entdecke passende Studienmöglichkeiten. Deine Interessen aus dem Alltag kannst du später freiwillig ergänzen.',
+    lead: 'Etwa 5 Minuten, eine Frage nach der anderen, ohne Konto.',
     cards: {
       questionnaire: { step: 'Schritt 1', title: 'Fragebogen', text: 'Starte hier mit deinen Interessen.' },
       data: { step: 'Schritt 2', title: 'Mit deinen Daten', text: 'Eine wertvolle Ergänzung zu deinen Antworten: Interessen aus deinem Alltag können auf bisher übersehene Studienmöglichkeiten hinweisen.' },
@@ -1184,6 +1189,11 @@ const deCH: Dict = {
     enjoy: 'Gern',
     enjoyHead: 'Gern (1 = gar nicht)',
     enjoyScale: ['Gar nicht', 'Wenig', 'Mittel', 'Gern', 'Sehr gern'],
+    stage: (n: number, m: number) => `Etappe ${n} von ${m}`, stageDone: (n: number, m: number) => `✓ Etappe ${n} von ${m} geschafft`,
+    back: 'Zurück', skip: 'Überspringen', notTaught: 'Hab ich nicht', overview: 'Alle Fragen', toQuestion: 'Zur Frage',
+    subjectAsk: 'Wie gern hast du …', left: (m: number) => `noch etwa ${m} Min.`, keys: 'Tasten 1–5 antworten, ← zurück',
+    doneTitle: 'Geschafft!', doneText: 'Das reicht für dein Resultat.', almost: 'Fast geschafft',
+    incomplete: 'Für ein Resultat fehlen noch Antworten: mindestens zehn Fächer und zwei Fragen pro Bereich.', toOpen: 'Zu den offenen Fragen', review: 'Antworten durchsehen',
     items: {
       mechanics1: 'Automotoren reparieren',
       mechanics2: 'Flugzeuge warten',
@@ -1687,7 +1697,7 @@ const DE_OVERRIDES: DeepPartial<Dict> = {
     typesCount: (n: number) => `${n} Studiengänge`,
   },
   results: { title: 'Dein Ergebnis', nothingText: 'Beantworte zuerst die Interessenfragen oder verbinde eine Quelle.', quality: { counselling: { label: 'Berufsberatung vor dem Studium der Bundesagentur für Arbeit', href: 'https://www.arbeitsagentur.de/bildung/studium' } } },
-  start: { seeResult: 'Mein Ergebnis →', lead: 'Starte mit dem Fragebogen. Danach kannst du freiwillig deine Daten für einen zweiten Blick ergänzen. Dein Ergebnis siehst du auch ohne Datenimport und kannst später mehr ergänzen.' },
+  start: { seeResult: 'Mein Ergebnis →', lead: 'Etwa 5 Minuten, eine Frage nach der anderen, ohne Konto.' },
   programmes: {
     boxSub: 'Dein bestes Fach mit Belegen und passende Studiengänge aus den abgedeckten Ländern.',
     boxList: (n: string) => ['Dein bestes Fach, mit allen Belegen', n ? `Alle ${n} passenden Studiengänge aus unserer Datenbank für deine gewählten Länder und Filter` : `Alle passenden Studiengänge aus unserer Datenbank für deine gewählten Länder und Filter`, 'Abschluss, Studienform und Ort', 'Für Deutschland: Link zur Studiensuche pro Fach', 'Forschungsstärkste Unis in 60 weiteren Ländern', 'Filter, Suche und CSV-Export', 'Neue Studiengänge markiert, monatlich aktualisiert'],
@@ -1740,7 +1750,7 @@ const AT_OVERRIDES: DeepPartial<Dict> = {
     typesSub: 'Drei Wege an die Hochschule, mit eigenen Aufnahmeregeln. Dein Ergebnis zeigt, welcher zu dir passt.',
   },
   results: { title: 'Dein Ergebnis', nothingText: 'Beantworte zuerst die Interessenfragen oder verbinde eine Quelle.', quality: { counselling: { label: 'Studienberatung auf studienwahl.at', href: 'https://www.studienwahl.at' } } },
-  start: { seeResult: 'Mein Ergebnis →', lead: 'Starte mit dem Fragebogen. Danach kannst du freiwillig deine Daten für einen zweiten Blick ergänzen. Dein Ergebnis siehst du auch ohne Datenimport und kannst später mehr ergänzen.' },
+  start: { seeResult: 'Mein Ergebnis →', lead: 'Etwa 5 Minuten, eine Frage nach der anderen, ohne Konto.' },
   programmes: {
     boxSub: 'Dein bestes Fach mit Belegen und passende Studiengänge aus den abgedeckten Ländern.',
     boxList: (n: string) => ['Dein bestes Fach, mit allen Belegen', n ? `Alle ${n} passenden Studien aus unserer Datenbank für deine gewählten Länder und Filter` : `Alle passenden Studien aus unserer Datenbank für deine gewählten Länder und Filter`, 'Abschluss, Studienform und Ort', 'Studien in Österreich, mit Quellenangabe', 'Forschungsstärkste Unis in 60 weiteren Ländern', 'Filter, Suche und CSV-Export', 'Neue Studien markiert, monatlich aktualisiert'],
@@ -1873,7 +1883,7 @@ const frCH = mergeDeep(en, {
     exampleRows: [['aerospace-engineering', 97, 'Ingénierie et mécanique, et la physique comme matière préférée'], ['mechanical-engineering', 94, 'Mécanique, construction et menuiserie, et les maths'], ['physics', 88, 'Repose sur la physique et les maths, que tu aimes']] as Array<[string, number, string]>,
   },
   start: {
-    title: 'Trouvons ta filière.', lead: 'Commence par le questionnaire pour explorer des pistes d’études. Tu pourras ajouter plus tard tes centres d’intérêt au quotidien, si tu le souhaites.',
+    title: 'Trouvons ta filière.', lead: 'Environ 5 minutes, une question après l’autre, sans compte.',
     cards: {
       questionnaire: { step: 'Étape 1', title: 'Questionnaire', text: 'Commence ici avec tes intérêts.' },
       data: { step: 'Étape 2', title: 'Avec tes données', text: 'Un complément précieux à tes réponses : tes intérêts au quotidien peuvent révéler des pistes d’études encore inexplorées.' },
@@ -1916,6 +1926,11 @@ const frCH = mergeDeep(en, {
     enjoy: 'J’aime',
     enjoyHead: 'J’aime (1 = pas du tout)',
     enjoyScale: ['Pas du tout', 'Un peu', 'Moyennement', 'Beaucoup', 'J’adore'],
+    stage: (n: number, m: number) => `Étape ${n} sur ${m}`, stageDone: (n: number, m: number) => `✓ Étape ${n} sur ${m} terminée`,
+    back: 'Retour', skip: 'Passer', notTaught: 'Je ne l’ai pas', overview: 'Toutes les questions', toQuestion: 'À la question',
+    subjectAsk: 'À quel point aimes-tu …', left: (m: number) => `encore environ ${m} min`, keys: 'Touches 1–5 pour répondre, ← retour',
+    doneTitle: 'C’est fait !', doneText: 'C’est suffisant pour ton résultat.', almost: 'Presque fini',
+    incomplete: 'Pour un résultat, il manque des réponses : au moins dix matières et deux questions par domaine.', toOpen: 'Aller aux questions ouvertes', review: 'Revoir les réponses',
     items: {
       mechanics1: 'Réparer des moteurs de voiture',
       mechanics2: 'Assurer la maintenance d’avions',
@@ -2238,7 +2253,7 @@ const itCH = mergeDeep(en, {
     exampleRows: [['aerospace-engineering', 97, 'Ingegneria e meccanica, e la fisica come materia preferita'], ['mechanical-engineering', 94, 'Meccanica, costruzioni e falegnameria, e la matematica'], ['physics', 88, 'Si basa su fisica e matematica, che ti piacciono']] as Array<[string, number, string]>,
   },
   start: {
-    title: 'Troviamo il tuo corso.', lead: 'Inizia dal questionario per esplorare percorsi di studio. Potrai aggiungere più tardi, se vuoi, i tuoi interessi quotidiani.',
+    title: 'Troviamo il tuo corso.', lead: 'Circa 5 minuti, una domanda alla volta, senza account.',
     cards: {
       questionnaire: { step: 'Passo 1', title: 'Questionario', text: 'Inizia qui con i tuoi interessi.' },
       data: { step: 'Passo 2', title: 'Con i tuoi dati', text: 'Un complemento prezioso alle tue risposte: gli interessi quotidiani possono suggerire percorsi di studio che non avevi considerato.' },
@@ -2281,6 +2296,11 @@ const itCH = mergeDeep(en, {
     enjoy: 'Mi piace',
     enjoyHead: 'Mi piace (1 = per niente)',
     enjoyScale: ['Per niente', 'Un po’', 'Abbastanza', 'Molto', 'Mi piace molto'],
+    stage: (n: number, m: number) => `Tappa ${n} di ${m}`, stageDone: (n: number, m: number) => `✓ Tappa ${n} di ${m} completata`,
+    back: 'Indietro', skip: 'Salta', notTaught: 'Non ce l’ho', overview: 'Tutte le domande', toQuestion: 'Alla domanda',
+    subjectAsk: 'Quanto ti piace …', left: (m: number) => `ancora circa ${m} min`, keys: 'Tasti 1–5 per rispondere, ← indietro',
+    doneTitle: 'Fatto!', doneText: 'Basta per il tuo risultato.', almost: 'Quasi fatto',
+    incomplete: 'Per un risultato mancano risposte: almeno dieci materie e due domande per ambito.', toOpen: 'Vai alle domande aperte', review: 'Rivedi le risposte',
     items: {
       mechanics1: 'Riparare motori di auto',
       mechanics2: 'Eseguire la manutenzione di aerei',
