@@ -19,6 +19,7 @@ registerHooks({
       import { INTEREST_ITEMS } from '${new URL('lib/engine/questionnaire.ts', root).href}';
       export function useAppState() { return {answers:{interests:Object.fromEntries(INTEREST_ITEMS.map(i=>[i.id,['medicalScience','socialScience','finance'].includes(i.key)?5:2])),subjects:Object.fromEntries(['math','phys','chem','bio','cs','lang','forlang','hist','geo','econ','art','music','sport','social'].map(k=>[k,{enjoy:['math','phys','chem','bio','cs','econ'].includes(k)?5:2}]))},summaries:{},prefs:{}} }
       export function effectiveSummaries() { return [] }
+      export function activeStudying() { return undefined }
       export function update() {}
     `
     if (url === 'mock:site') source = `import {kit} from '${new URL('lib/site/kit.ts', root).href}'; export function useSite(){ return kit('ch','/schweiz') }`

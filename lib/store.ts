@@ -147,6 +147,11 @@ export function discardCompareRows(): Promise<void> {
   return writeCompareRows(KEY, null)
 }
 
+/** «Already studying» only concerns imported data; without any, an earlier answer has no effect and is not asked. */
+export function activeStudying(state: State): Preferences['studying'] {
+  return Object.values(state.summaries).some(Boolean) ? state.prefs.studying : undefined
+}
+
 export function effectiveSummaries(state: State): SourceSummary[] {
   const ai = state.contentAnalysis
   const active = ai?.enabled && ai.baseCollectedAt === state.summaries.takeout?.collectedAt

@@ -2,6 +2,12 @@
 
 Für die nächste Person oder den nächsten Agenten, die hier weiterarbeiten. Zuerst `AGENTS.md` lesen, die Regeln dort gelten (Paywall nicht umgehen, Next.js-Doku in `node_modules/next/dist/docs/`).
 
+## «Studierst du schon etwas?» nur mit importierten Daten (30.11.2026)
+
+- Die Angabe steuert nur, wie Suchen und Videos zum eigenen Studium zählen (Gewichtung der Daten, Zeitachse, Themen). Ohne importierte Daten ist sie wirkungslos, deshalb fragen Resultat (`app/views/results.tsx`) und Einstellungen (`app/ui/prefs-form.tsx`) sie dann nicht mehr.
+- `activeStudying(state)` in `lib/store.ts` gibt den Wert nur mit Daten zurück. So hängt ein früher gesetzter Wert ohne Daten auch keinen Hinweis «studierst du schon» mehr an ein Fach. Im Cache-Schlüssel der Vergleiche (`profileKeyOf`) steht er weiterhin; das ist unkritisch.
+- Geprüft im Browser: ohne Daten keine Frage im Resultat und auf der Startseite, mit Daten an beiden Orten; tsc und Testsuite ohne Fehlschlag.
+
 ## Fragebogen neu: eine Frage pro Bildschirm, auf Abschluss gebaut (30.11.2026)
 
 - Auftrag des Inhabers: weniger Text und Scrollen vor der ersten Frage, keine lange Liste, mobil, so gestaltet, dass möglichst viele fertig ausfüllen.

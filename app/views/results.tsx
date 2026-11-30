@@ -4,7 +4,7 @@ import { withBase } from '@/lib/site.ts'
 import Link from 'next/link'
 import { professionalText } from '@/lib/site/professional-text.ts'
 import { useEffect, useMemo, useState } from 'react'
-import { effectiveSummaries, useAppState } from '@/lib/store.ts'
+import { activeStudying, effectiveSummaries, useAppState } from '@/lib/store.ts'
 import { decodeSnapshot, encodeSnapshot, sharedParam } from '@/lib/share.ts'
 import type { Snapshot } from '@/lib/share.ts'
 import { score, sourceProfile } from '@/lib/engine/scoring.ts'
@@ -42,6 +42,7 @@ export function ResultsView() {
   const k = useSite()
   const { t, r, locale, intl } = k
   const state = useAppState()
+  const studying = activeStudying(state)
   const config = useConfig(k.site)
   const [stats, setStats] = useState<Record<string, FieldStat>>({})
   const [mounted, setMounted] = useState(false)
@@ -79,7 +80,7 @@ export function ResultsView() {
     if (!mounted || shared === undefined || isShared) return null
     const swiss = k.site === 'ch' || (k.site === 'global' && state.prefs.countries.includes('CH'))
     const fieldStats = Object.fromEntries(Object.entries(stats).map(([id, s]) => [id, { salaryPercentile: swiss ? (s.chSalaryPercentile ?? s.salaryPercentile) : s.salaryPercentile }]))
-    const input = { answers: state.answers, fieldStats, studying: state.prefs.studying, locale }
+    const input = { answers: state.answers, fieldStats, studying, locale }
     const current = score({ ...input, summaries })
     const ai = state.contentAnalysis
     if (!ai || ai.baseCollectedAt !== state.summaries.takeout?.collectedAt) return { current }
@@ -89,15 +90,15 @@ export function ResultsView() {
     const enhanced = ai.enabled ? current : score({ ...input, summaries: withAnalysis })
     // The programmes before and after the analysis, each with the topics its side gave.
     const programmes = {
-      before: { results: original, topics: userTopics(rawSummaries, state.prefs.studying) },
-      after: { results: enhanced, topics: userTopics(withAnalysis, state.prefs.studying) },
+      before: { results: original, topics: userTopics(rawSummaries, studying) },
+      after: { results: enhanced, topics: userTopics(withAnalysis, studying) },
     }
     return { current, comparison: { before: original.fields, after: enhanced.fields }, programmes }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted, state, stats, shared, locale])
   const own = calculated?.current ?? null
   const results = isShared ? (shared as Snapshot).results : own
-  const topics = useMemo(() => (own ? userTopics(summaries, state.prefs.studying) : []),
+  const topics = useMemo(() => (own ? userTopics(summaries, studying) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [own])
   const prefs: Preferences = isShared ? { ...state.prefs, institutionType: undefined, ...(shared as Snapshot).prefs } : state.prefs
@@ -274,13 +275,16 @@ export function ResultsView() {
       {!isShared && (
         <div className="mt-16">
           <ShareCard results={results} prefs={prefs} token={paid ? state.unlock!.token : undefined} />
-          <div className="card-sm mt-4 grid gap-2 p-4 sm:grid-cols-[1fr_1.2fr] sm:items-center">
-            <div>
-              <div className="font-bold">{t.prefs.studying}</div>
-              <div className="text-xs text-muted">{t.prefs.studyingHint}</div>
+          {/* Only asked with imported data: it decides how searches and videos about one's own studies count. */}
+          {Object.values(state.summaries).some(Boolean) && (
+            <div className="card-sm mt-4 grid gap-2 p-4 sm:grid-cols-[1fr_1.2fr] sm:items-center">
+              <div>
+                <div className="font-bold">{t.prefs.studying}</div>
+                <div className="text-xs text-muted">{t.prefs.studyingHint}</div>
+              </div>
+              <StudyingControl />
             </div>
-            <StudyingControl />
-          </div>
+          )}
           <StudyInfoNote summaries={summaries} />
         </div>
       )}
@@ -359,13 +363,13 @@ export function ResultsView() {
               </li>
             ))}
           </ol>
-          {state.prefs.studying && !isShared && (
-            <p className="mt-5 text-xs text-muted">ℹ {t.results.timelineStudying(fieldName(state.prefs.studying.field, locale), state.prefs.studying.since)}</p>
+          {studying && !isShared && (
+            <p className="mt-5 text-xs text-muted">ℹ {t.results.timelineStudying(fieldName(studying.field, locale), studying.since)}</p>
           )}
         </section>
       )}
 
-      {summaries.some((s) => s.source !== 'questionnaire') && <SourceInsights summaries={summaries} unlocked={unlocked} studying={state.prefs.studying} />}
+      {summaries.some((s) => s.source !== 'questionnaire') && <SourceInsights summaries={summaries} unlocked={unlocked} studying={studying} />}
 
       <Limits results={results} />
 

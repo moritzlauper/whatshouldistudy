@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
-import { effectiveSummaries, update, useAppState } from '@/lib/store.ts'
+import { activeStudying, effectiveSummaries, update, useAppState } from '@/lib/store.ts'
 import { profileShape, scoreRiasec } from '@/lib/engine/questionnaire.ts'
 import { fieldCareers, riasecLabel } from '@/lib/site/labels.ts'
 import { OCCUPATIONS } from '@/lib/work/occupations.ts'
@@ -36,7 +36,7 @@ export function WorkView({ data, unavailable }: { data: JobsData; unavailable: b
     setShown(PAGE_SIZE)
     setCompaniesShown(6)
   }
-  const occupations = useMemo(() => matchOccupations(state.answers, effectiveSummaries(state), state.prefs.studying), [state])
+  const occupations = useMemo(() => matchOccupations(state.answers, effectiveSummaries(state), activeStudying(state)), [state])
   const profile = scoreRiasec(state.answers)
   const date = (value: string) => Number.isFinite(Date.parse(value)) ? new Date(value).toLocaleDateString(intl, { dateStyle: 'medium' }) : '—'
   const jobs = data.jobs.filter((job) => now !== null && isCurrentJob(job, now))

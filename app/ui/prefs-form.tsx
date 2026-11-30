@@ -26,7 +26,7 @@ const roughChf = (eur: number) => {
 export function PrefsForm() {
   const { t, intl, site, conf } = useSite()
   const home = conf.country
-  const { prefs } = useAppState()
+  const { prefs, summaries } = useAppState()
   const set = (p: Partial<Preferences>) => update((s) => ({ ...s, prefs: { ...s.prefs, ...p } }))
   const toggle = (cc: string) => set({ countries: prefs.countries.includes(cc) ? prefs.countries.filter((c) => c !== cc) : [...prefs.countries, cc] })
   const name = (cc: string) => countryLabel(cc, intl)
@@ -66,9 +66,12 @@ export function PrefsForm() {
         <Field label={t.prefs.institutionType} hint={t.prefs.institutionTypeHint}>
           <InstitutionTypeSelect />
         </Field>
-        <Field label={t.prefs.studying} hint={t.prefs.studyingHint}>
-          <StudyingControl />
-        </Field>
+        {/* Only asked with imported data: it decides how searches and videos about one's own studies count. */}
+        {Object.values(summaries).some(Boolean) && (
+          <Field label={t.prefs.studying} hint={t.prefs.studyingHint}>
+            <StudyingControl />
+          </Field>
+        )}
         <Field label={t.prefs.origin} hint={t.prefs.originHint}>
           <select value={prefs.origin} onChange={(e) => set({ origin: e.target.value as Preferences['origin'] })} className="input">
             {origins.map((v) => (
