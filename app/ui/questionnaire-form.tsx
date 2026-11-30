@@ -51,7 +51,7 @@ function buildSteps(interests: LikertItem[]): Step[] {
 
 const motionOk = () => typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, done }: {
+export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, done, exit }: {
   answers: QuestionnaireAnswers
   onChange: (answers: QuestionnaireAnswers) => void
   /** Set the item order here; a parent that keeps the answers in a store sets it from the stored state instead. */
@@ -60,6 +60,8 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
   ready?: boolean
   /** What the last screen offers once the answers are enough, e.g. the way to the result. */
   done?: ReactNode
+  /** A small way out under each question once the answers are enough, e.g. a link to the result. */
+  exit?: ReactNode
 }) {
   const { t, locale } = useSite()
   const f = fitText(locale)
@@ -181,12 +183,12 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
   })
   const left = steps.slice(index).filter((s) => (s.part === 'interests' || s.part === 'subjects') && !answered(s)).length
   const minutes = Math.max(1, Math.ceil((left * SECONDS_PER_STEP) / 60))
-  // The stages are the segments of the bar; the header names the part and, below it, «Etappe 2 von 6 · noch etwa 4 Min.».
+  // The stages are the segments of the bar; the header names the part and, below it, «Etappe 2/6 · noch ~4 Min.».
   const part = step.part === 'interests' ? t.q.tabs.interests : step.part === 'subjects' ? t.q.tabs.subjects : f.gradesCard
   const label = step.part === 'done' ? (enough ? t.q.doneTitle : t.q.almost) : part
   // Arriving at a new stage: a short note that the last one is done, without a screen of its own to click away.
   const cheer = stepped && step.part !== 'done' && step.round > 0 && index === steps.findIndex((s) => s.round === step.round)
-    ? t.q.stageDone(step.round, rounds) : undefined
+    ? t.q.stageDone(step.round) : undefined
   const itemText = (it: LikertItem) => t.q.items?.[it.id] ?? it.text
   const spoken = step.part === 'interests' ? itemText(step.item) : step.part === 'subjects' ? subjectLabel(step.key, locale) : step.part === 'grade' ? f.gradesTitle : label
 
@@ -208,7 +210,7 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
             ? <div className="truncate text-xs font-bold text-good">{cheer}</div>
             : <div className="truncate text-xs text-muted">{t.q.stage(step.round + 1, rounds)} · {t.q.left(minutes)}</div>)}
         </div>
-        <button type="button" onClick={toggleOverview} className="btn btn-ghost btn-sm shrink-0">
+        <button type="button" onClick={toggleOverview} className="btn btn-ghost btn-sm shrink-0 max-sm:px-3 max-sm:text-xs">
           {view === 'overview' ? t.q.toQuestion : t.q.overview}
         </button>
       </div>
@@ -221,7 +223,7 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
       </div>
       <p className="sr-only" aria-live="polite">{view === 'card' ? spoken : t.q.overview}</p>
 
-      <div className="flex min-h-[30rem] flex-col p-5 sm:min-h-[25rem] sm:p-8">
+      <div className="flex min-h-[28rem] flex-col p-4 sm:min-h-[25rem] sm:p-8">
         <div key={view === 'card' && (step.part === 'interests' || step.part === 'subjects') ? `card-${step.part}` : `${view}-${step.part}`} className="q-fade flex flex-1 flex-col">
           {view === 'overview' ? (
             <Overview steps={steps} answers={a} itemText={itemText} onPick={(i) => go(i)} />
@@ -235,7 +237,7 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
               onAnswer={answer}
               extra={<>
                 <button type="button" onClick={skip} className="font-semibold text-muted underline-offset-2 hover:underline">{t.q.skip}</button>
-                <span className="hidden text-xs text-muted sm:inline">{t.q.keys}</span>
+                {enough && exit ? exit : <span className="hidden text-xs text-muted sm:inline">{t.q.keys}</span>}
               </>}
             />
           ) : step.part === 'subjects' ? (
@@ -248,7 +250,7 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
               onAnswer={answer}
               extra={<>
                 <button type="button" onClick={notTaught} className="font-semibold text-muted underline-offset-2 hover:underline">{t.q.notTaught}</button>
-                <span className="hidden text-xs text-muted sm:inline">{t.q.keys}</span>
+                {enough && exit ? exit : <span className="hidden text-xs text-muted sm:inline">{t.q.keys}</span>}
               </>}
             />
           ) : step.part === 'grade' ? (
@@ -278,11 +280,11 @@ function Choice({ n, label, sub, on, color, onClick }: { n?: number; label: stri
       role="radio"
       aria-checked={on}
       onClick={onClick}
-      className={`flex min-h-12 items-center gap-3 rounded-2xl border-2 px-4 py-2 text-left font-bold transition active:scale-[0.98] sm:flex-col sm:justify-center sm:gap-1.5 sm:px-2 sm:py-4 sm:text-center ${on ? 'on-color -translate-y-0.5 border-line' : 'border-soft-line bg-surface hover:border-line'}`}
+      className={`flex min-h-11 items-center gap-3 rounded-2xl border-2 px-3.5 py-1.5 text-left font-bold transition active:scale-[0.98] sm:flex-col sm:justify-center sm:gap-1.5 sm:px-2 sm:py-4 sm:text-center ${on ? 'on-color -translate-y-0.5 border-line' : 'border-soft-line bg-surface hover:border-line'}`}
       style={on ? { background: color, boxShadow: '3px 3px 0 var(--shadow)' } : undefined}
     >
       {n !== undefined && (
-        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 font-display ${on ? 'border-line bg-white/60' : 'border-soft-line'}`}>{n}</span>
+        <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 font-display text-sm ${on ? 'border-line bg-white/60' : 'border-soft-line'}`}>{n}</span>
       )}
       <span className="leading-tight">
         {label}
@@ -300,13 +302,13 @@ function Question({ prompt, text, labels, value, color, onAnswer, extra }: {
       <p className="text-sm font-semibold text-muted">{prompt}</p>
       {/* Room for four lines (the longest item, in French, has 78 characters): the answers stay put from one question to the next. */}
       <h3 key={text} className="q-fade mt-2 min-h-[7.25rem] text-balance font-display text-[1.45rem] leading-tight sm:min-h-[5.75rem] sm:text-4xl">{text}</h3>
-      <div className="mt-auto pt-6">
-        <div role="radiogroup" aria-label={text} className="grid gap-2 sm:grid-cols-5">
+      <div className="mt-auto pt-4 sm:pt-6">
+        <div role="radiogroup" aria-label={text} className="grid gap-1.5 sm:grid-cols-5 sm:gap-2">
           {labels.map((label, i) => (
             <Choice key={label} n={i + 1} label={label} on={value === i + 1} color={color} onClick={() => onAnswer(i + 1)} />
           ))}
         </div>
-        <div className="mt-3 flex min-h-10 items-center justify-between gap-3 text-sm">{extra}</div>
+        <div className="mt-2 flex min-h-10 items-center justify-between gap-3 text-sm">{extra}</div>
       </div>
     </div>
   )
