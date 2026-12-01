@@ -4,8 +4,7 @@ import { withBase } from '@/lib/site.ts'
 import Link from 'next/link'
 import { professionalText } from '@/lib/site/professional-text.ts'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ContributeCase } from '../ui/contribute-case.tsx'
-import { USAGE_STATS } from '@/lib/usage-stats.ts'
+import { measureEditedResult } from '@/lib/study-measure.ts'
 import { activeStudying, effectiveSummaries, useAppState } from '@/lib/store.ts'
 import { decodeSnapshot, encodeSnapshot, sharedParam } from '@/lib/share.ts'
 import type { Snapshot } from '@/lib/share.ts'
@@ -112,6 +111,7 @@ export function ResultsView() {
       measured.current = true
       measureResult()
       measureResultShown(own)
+      measureEditedResult(k.site,state.answers,own)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [own])
@@ -278,8 +278,6 @@ export function ResultsView() {
       {!isShared && (
         <div className="mt-16">
           <ShareCard results={results} prefs={prefs} token={paid ? state.unlock!.token : undefined} />
-          {USAGE_STATS && questionnaireProgress(state.answers).done > 0 &&
-            <ContributeCase answers={state.answers} results={results} visible={view} filters={activeValues} />}
           {/* Only asked with imported data: it decides how searches and videos about one's own studies count. */}
           {Object.values(state.summaries).some(Boolean) && (
             <div className="card-sm mt-4 grid gap-2 p-4 sm:grid-cols-[1fr_1.2fr] sm:items-center">

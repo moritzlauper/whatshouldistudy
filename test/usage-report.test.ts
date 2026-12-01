@@ -13,7 +13,7 @@ function report(status: number, challenge: boolean, bypass: string, period = '20
     process.argv.length = 2;
     process.argv.push(${JSON.stringify(period)}, ...${JSON.stringify(extraArgs)});
     globalThis.fetch = async (url, options) => {
-      assert.equal(url.toString(), ${JSON.stringify(`https://report.invalid/api/usage?${period.length === 10 ? 'day' : 'month'}=${period}`)});
+      assert.equal(url.toString(), ${JSON.stringify(`https://report.invalid/api/usage?${period.length === 10 ? 'day' : 'month'}=${period}${period.length === 10 ? '' : '&studySite=ch'}`)});
       assert.equal(options.headers.Authorization, 'Bearer admin-test-secret');
       assert.equal(options.headers['x-vercel-protection-bypass'], ${JSON.stringify(bypass || undefined)});
       assert.equal(options.redirect, 'error');

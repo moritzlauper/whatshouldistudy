@@ -338,7 +338,7 @@ const en = {
     privacyTitle: 'Your data stays yours.',
     privacyBody:
       'The analysis runs in your browser. Sign-ins are read-only and their tokens never touch our server. Files you drop are unpacked on your device. Summaries and parsed My Activity and YouTube exports stay in your browser and can be deleted with one click. To find programmes we only send your top fields and filters. Optional AI analysis sends selected titles or profile details to Infomaniak only after your explicit consent.',
-    privacyPoints: ['Your answers stay in this browser unless you contribute a case; personal AI results stay here', 'No ad tracking from your history, ever', 'Read-only access you can revoke anytime', 'YouTube imports stay on your device for optional AI analysis', 'Every step of the model is documented'],
+    privacyPoints: ['Your full questionnaire and personal AI results stay in this browser', 'No ad tracking from your history, ever', 'Read-only access you can revoke anytime', 'YouTube imports stay on your device for optional AI analysis', 'Every step of the model is documented'],
     priceTitle: 'Free result. Full report when you’re ready.',
     free: 'Free',
     freeList: ['Your fields from place 2 down, with the reasons for each', 'Alternatives from other areas', 'Your interest profile: the activities and school subjects you like most', 'How many programmes match, and where'],
@@ -1075,7 +1075,7 @@ const deCH: Dict = {
     privacyTitle: 'Deine Daten bleiben deine.',
     privacyBody:
       'Die Analyse läuft in deinem Browser. Anmeldungen sind nur lesend, die Schlüssel landen nie auf unserem Server. Dateien, die du reinziehst, werden auf deinem Gerät entpackt. Zusammenfassungen und eingelesene Exporte aus Meine Aktivitäten und YouTube bleiben in deinem Browser und lassen sich mit einem Klick löschen. Für die Studiengänge schicken wir deine Top-Fächer, gewichteten Themen und Filter. Freiwillige KI-Analysen senden ausgewählte Titel oder Profilangaben erst nach deiner ausdrücklichen Einwilligung an Infomaniak.',
-    privacyPoints: ['Deine Antworten bleiben ohne deine Fallfreigabe im Browser; persönliche KI-Ergebnisse bleiben lokal','Dein Verlauf fliesst nie in Werbung', 'Nur Lesezugriff, jederzeit widerrufbar', 'YouTube-Importe bleiben im Browser; die KI-Einordnung ist freiwillig und braucht deine Zustimmung', 'Zwischenstände der KI-Analyse bleiben im Browser und werden nach dem Lauf gelöscht', 'Jeder Schritt des Modells ist offengelegt'],
+    privacyPoints: ['Dein vollständiger Fragebogen und persönliche KI-Ergebnisse bleiben im Browser','Dein Verlauf fliesst nie in Werbung', 'Nur Lesezugriff, jederzeit widerrufbar', 'YouTube-Importe bleiben im Browser; die KI-Einordnung ist freiwillig und braucht deine Zustimmung', 'Zwischenstände der KI-Analyse bleiben im Browser und werden nach dem Lauf gelöscht', 'Jeder Schritt des Modells ist offengelegt'],
     priceTitle: 'Resultat gratis. Den vollen Report, wenn du so weit bist.',
     free: 'Gratis',
     freeList: ['Deine Fächer ab Platz 2, mit den Gründen dazu', 'Alternativen aus anderen Bereichen', 'Dein Interessenprofil: die Tätigkeiten und Schulfächer, die du am liebsten magst', 'Wie viele Studiengänge passen, und wo'],
@@ -1869,7 +1869,7 @@ const frCH = mergeDeep(en, {
     ],
     privacyTitle: 'Tes données restent chez toi.', priceTitle: 'Résultat gratuit. Rapport complet quand tu le souhaites.',
     privacyBody: 'L’analyse se déroule dans ton navigateur. Les connexions sont en lecture seule et les jetons ne passent pas par notre serveur. Les fichiers sont décompressés sur ton appareil. Les résumés et les exports YouTube lus restent dans ton navigateur, supprimables en un clic. Pour rechercher les formations, nous envoyons tes domaines principaux, tes thèmes pondérés et tes filtres. Les analyses IA facultatives envoient des titres ou éléments du profil à Infomaniak seulement avec ton accord explicite.',
-    privacyPoints: ['Tes réponses restent dans le navigateur sauf si tu transmets ton cas ; les résultats IA restent locaux', 'Pas de cookies de suivi', 'Accès en lecture seule, révocable à tout moment', 'Les imports YouTube restent sur ton appareil pour l’IA facultative', 'Le fonctionnement du modèle est documenté'],
+    privacyPoints: ['Ton questionnaire complet et tes résultats IA restent dans le navigateur', 'Pas de cookies de suivi', 'Accès en lecture seule, révocable à tout moment', 'Les imports YouTube restent sur ton appareil pour l’IA facultative', 'Le fonctionnement du modèle est documenté'],
     free: 'Gratuit', full: 'Rapport complet', oneTime: 'paiement unique', faqTitle: 'Questions', next: 'Prochain projet de la même équipe : trouver le métier qui te correspond.',
     buyNote: 'Achète maintenant, puis remplis le questionnaire et ajoute tes données si tu le souhaites.',
     freeList: ['Tes domaines dès la deuxième place, avec les raisons', 'Des alternatives dans d’autres domaines', 'Ton profil d’intérêts : les activités et matières que tu préfères', 'Nombre et lieu des formations correspondantes'],
@@ -2244,7 +2244,7 @@ const itCH = mergeDeep(en, {
     priceTitle: 'Risultato gratis. Report completo quando vuoi.', free: 'Gratis', full: 'Report completo', oneTime: 'una tantum',
     buyNote: 'Acquista ora, poi compila il questionario e, se vuoi, aggiungi i tuoi dati.',
     privacyBody: 'L’analisi avviene nel browser. Gli accessi sono in sola lettura e i token non passano dal nostro server. I file vengono decompressi sul tuo dispositivo. I riepiloghi e gli export YouTube letti restano nel browser, eliminabili con un clic. Per cercare i corsi inviamo le aree principali, i temi ponderati e i filtri. Le analisi IA facoltative inviano titoli o dati del profilo a Infomaniak solo con il tuo consenso esplicito.',
-    privacyPoints: ['Le risposte restano nel browser salvo invio volontario del caso; i risultati IA restano locali', 'Nessun cookie di tracciamento', 'Accesso in sola lettura, revocabile in qualsiasi momento', 'Gli import YouTube restano sul dispositivo per l’IA facoltativa', 'Il funzionamento del modello è documentato'],
+    privacyPoints: ['Il questionario completo e i risultati IA restano nel browser', 'Nessun cookie di tracciamento', 'Accesso in sola lettura, revocabile in qualsiasi momento', 'Gli import YouTube restano sul dispositivo per l’IA facoltativa', 'Il funzionamento del modello è documentato'],
     freeList: ['Le tue aree dalla seconda posizione in poi, con le motivazioni', 'Alternative da altri ambiti', 'Il tuo profilo di interessi: le attività e le materie che preferisci', 'Numero e sede dei corsi compatibili'],
     fullList: ['La tua prima area e il corso più adatto', 'Tutti i corsi ordinati per te, con confronto facoltativo tramite IA', 'Tasse e requisiti di ammissione', 'Stipendi e dati di ammissione quando disponibili', 'Università di riferimento in oltre 60 Paesi', 'Filtri, ricerca, export CSV e nuovi corsi segnalati'],
     faq: [

@@ -154,7 +154,7 @@ export function StartView() {
 
       <section id={r.anchors.questionnaire} hidden={view !== 'questionnaire'} className="mt-7 scroll-mt-24 sm:mt-10 lg:mt-6">
         <div ref={card}>
-          <Questionnaire />
+          <Questionnaire active={view === 'questionnaire'} />
         </div>
         <div className="mt-5 max-w-3xl rounded-2xl border-2 border-soft-line bg-surface-2 p-5">
           <p className="font-semibold">{t.start.dataOptionalTitle}</p>

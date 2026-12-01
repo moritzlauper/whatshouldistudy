@@ -40,7 +40,7 @@ test('programme rows join catalogue names and degrees to the displayed absolute 
     [['SEI',11,'master','Course 0','University'],['SEI',13,'bachelor','Course 2','University']])
 })
 
-test('case API requires affirmative submission, bounds payloads, acknowledges storage, restricts the export and fails closed', () => {
+test('retired case API refuses all new writes and restricts previous voluntary exports', () => {
   const code = `
     import { registerHooks } from 'node:module';
     import { pathToFileURL } from 'node:url';
@@ -57,18 +57,13 @@ test('case API requires affirmative submission, bounds payloads, acknowledges st
     const commands=[];
     globalThis.fetch=async (url,options)=>{ const c=JSON.parse(options.body);commands.push(c);return Response.json({result:c[0]==='HSCAN' ? ['0',[ticket.slice(8),JSON.stringify(data)]] : 1}) };
     assert.equal((await GET(new Request(url))).status,401);
-    assert.equal((await post({ticket,data})).status,400);
-    assert.equal((await post({consent:true,ticket,data:{...data,private:'x'}})).status,400);
-    assert.equal((await post({consent:true,ticket,data:'x'.repeat(25000)})).status,400);
+    assert.equal((await post({ticket,data})).status,410);
+    assert.equal((await post({consent:true,ticket,data})).status,410);
     assert.equal(commands.length,0);
-    for(let i=0;i<2;i++)assert.equal((await post({consent:true,ticket,data})).status,204);
-    assert.deepEqual(commands[0],commands[1]);
-    assert.match(commands[0][1],/HEXISTS/);
-    assert.match(commands[0][1],/EXPIREAT/);
     const page=await read(); assert.equal(page.headers.get('cache-control'),'private, no-store');
     assert.deepEqual((await page.json()).cases,[{id:ticket.slice(8),...data}]);
     globalThis.fetch=async()=>{throw Error('secret')};
-    assert.equal((await post({consent:true,ticket,data})).status,503);
+    assert.equal((await post({consent:true,ticket,data})).status,410);
     assert.equal((await read()).status,503);
   `
   const child = spawnSync(process.execPath,['--conditions=react-server','--input-type=module','-e',code], {

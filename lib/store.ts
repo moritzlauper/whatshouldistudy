@@ -16,8 +16,6 @@ import { isCurrentProgress, type ContentProgress } from './engine/content-analys
  */
 
 export interface State {
-  /** Local receipts for individually contributed snapshots. Cleared with the questionnaire. */
-  caseReceipts?: Record<string, { ticket: string; saved: boolean }>
   /** Preferences for the free job explorer, cleared together with the study profile. */
   workPrefs?: WorkPreferences
   /** Identifies the current YouTube import in this site's local IndexedDB record. */
@@ -69,7 +67,12 @@ function load(): State {
   try {
     const raw = window.localStorage.getItem(KEY)
     if (raw) {
-      const parsed = JSON.parse(raw) as Partial<State>
+      const parsed = JSON.parse(raw) as Partial<State> & { caseReceipts?: unknown }
+      // Discard obsolete individual-contribution tickets from older installations.
+      if (Object.hasOwn(parsed,'caseReceipts')) {
+        delete parsed.caseReceipts
+        try { window.localStorage.setItem(KEY, JSON.stringify(parsed)) } catch { /* State stays available in memory. */ }
+      }
       current = { ...EMPTY, ...parsed, prefs: { ...defaults, ...parsed.prefs } }
     }
   } catch {

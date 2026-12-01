@@ -1,10 +1,21 @@
 import { USAGE_DAY_TIMEZONE, usagePeriods, validDay, validMonth } from '../lib/usage-stats.ts'
 
+import { STUDY_SITES } from '../lib/study-groups.ts'
+import type { StudyReport } from '../lib/study-groups.ts'
+import type { SiteId } from '../lib/site/config.ts'
+import { studySections, writeDashboard } from './study-dashboard.ts'
+
 const args = process.argv.slice(2)
 const period = args.find((a) => !a.startsWith('--')) ?? new Date().toISOString().slice(0, 7)
 // Rare profile combinations stay hidden: with few results a single one could stand for one person.
 const minCount = Math.max(1, Number(args.find((a) => a.startsWith('--min='))?.slice(6)) || 5)
 const daily = validDay(period)
+const studySite = (args.find(a => a.startsWith('--study-site='))?.slice('--study-site='.length) ?? 'ch') as SiteId
+const dashboard = args.includes('--dashboard')
+if (!STUDY_SITES.includes(studySite) || (daily && (dashboard || args.some(a => a.startsWith('--study-site='))))) {
+  console.error('Use a UTC month and --study-site=ch, de, at or global for questionnaire comparisons.')
+  process.exit(1)
+}
 const programmeSite = args.find(a => a.startsWith('--programme-site='))?.slice('--programme-site='.length)
 if (programmeSite !== undefined && !['ch','de','at','global'].includes(programmeSite)) {
   console.error('Use --programme-site=ch, de, at or global.')
@@ -22,6 +33,7 @@ if (url.protocol !== 'https:' && !['localhost', '127.0.0.1'].includes(url.hostna
   process.exit(1)
 }
 url.searchParams.set(daily ? 'day' : 'month', period)
+if (!daily) url.searchParams.set('studySite',studySite)
 try {
   const headers: Record<string, string> = { Authorization: `Bearer ${token}` }
   if (process.env.VERCEL_AUTOMATION_BYPASS_SECRET) {
@@ -36,7 +48,7 @@ try {
     throw new Error('Report blocked by Vercel bot protection. Set or refresh VERCEL_AUTOMATION_BYPASS_SECRET in .env.local using this project’s Protection Bypass for Automation secret; USAGE_ADMIN_TOKEN is still required.')
   }
   if (!response.ok) throw new Error(`Report failed (HTTP ${response.status})`)
-  const data = await response.json() as { day?: string; timezone?: string; collectingSince?: string | null; rows: Array<Record<string, unknown>> }
+  const data = await response.json() as { study?: StudyReport; day?: string; timezone?: string; collectingSince?: string | null; rows: Array<Record<string, unknown>> }
   if (daily && (data.day !== period || data.timezone !== USAGE_DAY_TIMEZONE)) throw new Error('This deployment does not support daily reports yet.')
   const { rows } = data
   console.log(`Usage totals: ${period} (${daily ? USAGE_DAY_TIMEZONE : 'UTC'})`)
@@ -80,6 +92,17 @@ try {
     console.table(shown.map(({ basis, code, rank, field, count }) => ({ basis, code, rank, field, count })))
     const hidden = profiles.length - shown.length
     if (hidden) console.log(`${hidden} rarer combinations hidden; lower the threshold with --min=N.`)
+  }
+  if (!daily) {
+    if (data.study) {
+      console.log('Fragebogenvergleich · '+studySite+' · '+period+' UTC. Zähler in Fünferbereichen, Gruppen unter fünf ausgeblendet.')
+      for (const section of studySections(data.study)) {
+        console.log(section.title)
+        if (section.rows.length) console.table(section.rows.map(row => Object.fromEntries(section.headers.map((h,i) => [h,row.cells[i]]))))
+        else console.log('Keine ausweisbare Gruppe.')
+      }
+      if (dashboard) console.log('Privates Dashboard: '+await writeDashboard(period,data.study))
+    } else if (dashboard) throw new Error('This deployment does not provide questionnaire group reports yet.')
   }
 } catch (error) {
   console.error(error instanceof Error ? error.message : 'Report failed')

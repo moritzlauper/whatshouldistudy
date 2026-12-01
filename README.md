@@ -159,7 +159,7 @@ Their sitemaps are separate files of at most 40,000 addresses,
 (`LICENSE`), and the site says so on the landing page, the start page, in the
 footer and in the privacy policy, with a link here
 (`NEXT_PUBLIC_SOURCE_URL`, default this repository on GitHub). There are no user accounts. Optional usage statistics store only aggregate
-counters. A separate action on one's own results page can contribute a questionnaire case for test evaluation.
+counters, including monthly questionnaire comparisons.
 
 **Privacy model:** the default analysis runs in the browser. OAuth tokens stay
 in the tab and exports are unpacked on the device. Parsed Google activity and YouTube export data
@@ -594,34 +594,11 @@ after deployment; old API-output totals cannot reconstruct historical ranks.
 Use `npm run usage:report -- 2026-12 --programme-site=ch` to restrict this
 programme table to the Swiss site. Existing site-wide aggregate tables retain their scope.
 
-### Restricted export of contributed questionnaires
+### Monthly questionnaire comparison
 
-With production usage storage configured, the normal result page offers a separate,
-optional **contribute this case** action. It submits one snapshot of the current questionnaire
-and the calculated field ranking, including any active value filters. Opening an old or shared
-result does not submit it. The separate counselling flow remains local. A case contains
-the answered item IDs and their 1–5 ratings (missing key = unanswered), subject ratings,
-display locale, instrument/scoring versions,
-RIASEC scores in R/I/A/S/E/C order, code, source basis, quality indicators and the ordered
-fields with displayed scores and fit tiers. Import contents, payment details, names, the
-random questionnaire order seed and network identifiers are excluded. Since 1 December 2026,
-school grades are no longer asked or displayed; new cases keep the legacy `grades` field
-as `null` and do not copy grades from older browser profiles. A random receipt
-deduplicates retries of a contribution. Distinct complete or edited snapshots are cases,
-not verified unique people. This voluntary sample is not a representative validation study.
+Run `npm run usage:report -- 2026-12 --dashboard` for the Swiss monthly comparison and a private offline dashboard in `private-reports/`. Use `--study-site=global`, `de` or `at` to select another site. The [measurement definitions](docs/validation/GROUP-COMPARISONS.md) describe the denominators, pruning and alternative weights. Group reports use existing owner authentication.
 
-Use the existing report URL, owner bearer credential and optional Vercel bypass to export
-one UTC month as JSON Lines. Use a private destination outside version control:
-
-```sh
-mkdir -p private-reports
-(umask 077; npm run --silent usage:cases -- 2026-12 > private-reports/cases-2026-12.jsonl)
-```
-
-Treat exports as sensitive. Removing names does not guarantee anonymity of a rare pattern.
-The private Redis month expires 90 days after month end. A failed submission shows a retry
-message; the server acknowledges after persistence. Capacity is bounded to 5,000 submitted
-cases per UTC month. Locally downloaded copies have their own retention.
+Previously volunteered questionnaires are still available through the restricted `usage:cases` export until their existing 90-day expiry after month end. New individual submissions are closed.
 
 The privacy page describes exactly what is switched on.
 

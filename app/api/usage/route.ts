@@ -3,6 +3,10 @@ import { after, NextResponse } from 'next/server'
 import { eventCounter, parseUsage, profileCounters, sourceCounter, USAGE_DAY_TIMEZONE, validDay, validMonth } from '@/lib/usage-stats.ts'
 import { countUsage, readDailySince, readUsage, usageConfigured } from '@/lib/server/usage.ts'
 
+import { readStudyReport } from '@/lib/server/study-report.ts'
+import { STUDY_SITES } from '@/lib/study-groups.ts'
+import type { SiteId } from '@/lib/site/config.ts'
+
 const headers = { 'Cache-Control': 'private, no-store' }
 
 /** Only source categories, shown results and their coarse profile class. No body, IP, referrer or user-agent is retained. */
@@ -47,7 +51,13 @@ export async function GET(req: Request) {
   if (day !== null && (!validDay(day) || params.has('month'))) return NextResponse.json({ error: 'Use day=YYYY-MM-DD or month=YYYY-MM' }, { status: 400, headers })
   const month = params.get('month') ?? new Date().toISOString().slice(0, 7)
   if (!validMonth(month)) return NextResponse.json({ error: 'Use YYYY-MM' }, { status: 400, headers })
+  const site = params.get('studySite') as SiteId | null
+  if (site !== null && (!STUDY_SITES.includes(site) || day !== null)) return NextResponse.json({ error: 'Invalid monthly study site' }, { status: 400, headers })
   try {
+    if (site !== null) {
+      const [rows,study] = await Promise.all([readUsage(month),readStudyReport(month,site)])
+      return NextResponse.json({ month, rows, study }, { headers })
+    }
     if (day !== null) {
       const [rows, collectingSince] = await Promise.all([readUsage(day), readDailySince()])
       return NextResponse.json({ day, timezone: USAGE_DAY_TIMEZONE, collectingSince, rows }, { headers })
