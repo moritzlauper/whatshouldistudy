@@ -58,6 +58,15 @@ function buildSteps(interests: LikertItem[]): Step[] {
   ]
 }
 
+/** Blocks stay inside a stage, including the shorter final interests/subjects blocks. */
+function blockBounds(steps: Step[], index: number) {
+  const round = steps[index].round
+  const first = steps.findIndex((s) => s.round === round)
+  const start = first + Math.floor((index - first) / DESKTOP_BLOCK) * DESKTOP_BLOCK
+  const end = Math.min(start + DESKTOP_BLOCK, steps.findIndex((s) => s.round > round))
+  return { start, end }
+}
+
 const motionOk = () => typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, done, exit }: {
@@ -88,6 +97,9 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
 
   const [index, setIndex] = useState(0)
   const [view, setView] = useState<'card' | 'overview'>('card')
+  // Explicitly skipped questions stay optional when desktop looks for gaps in the current block.
+  const skipped = useRef(new Set<number>())
+  useEffect(() => { skipped.current.clear() }, [a.order])
   // Reached by answering or skipping, not by a jump: only then a new stage is worth a note.
   const [stepped, setStepped] = useState(false)
   // Coming back: continue at the first open question, once the saved answers and their order are there.
@@ -153,22 +165,37 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
   const answer = (v: number, at = index) => {
     if (lock.current) return
     const target = steps[at]
+    skipped.current.delete(at)
     if (target.part === 'interests') onChange({ ...a, interests: { ...(a.interests ?? {}), [target.item.id]: v } })
     else if (target.part === 'subjects') onChange({ ...a, subjects: { ...(a.subjects ?? {}), [target.key]: { enjoy: v } } })
     else return
-    if (desktop) go(at + 1, true)
-    else later(at + 1)
+    if (!desktop) {
+      later(at + 1)
+    } else if (answered(target)) {
+      // Editing (including choosing the same value again) must keep the row and block in place.
+      go(at)
+    } else {
+      const { start, end } = blockBounds(steps, at)
+      const pending = Array.from({ length: end - start }, (_, offset) => start + offset)
+        .filter((i) => i !== at && !answered(steps[i]) && !skipped.current.has(i))
+      // Mouse users can answer in any order: finish the visible block before replacing it.
+      go(pending.find((i) => i > at) ?? pending[0] ?? end, true)
+    }
   }
   const skip = () => {
-    if (!lock.current) go(index + 1, true)
+    if (lock.current) return
+    skipped.current.add(index)
+    go(index + 1, true)
   }
   // A subject the school does not teach stays empty, as before.
   const notTaught = () => {
     if (lock.current || step.part !== 'subjects') return
     const rest = { ...(a.subjects ?? {}) }
     delete rest[step.key]
+    skipped.current.add(index)
     onChange({ ...a, subjects: rest })
-    go(index + 1, true)
+    if (desktop && answered(step)) go(index)
+    else go(index + 1, true)
   }
   const pickGrade = (g: Grades) => {
     if (lock.current) return
@@ -193,7 +220,8 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
         go(index - 1)
       } else if (e.key === 'ArrowRight' && index < last) {
         e.preventDefault()
-        go(index + 1)
+        if (desktop) skip()
+        else go(index + 1)
       }
     }
     window.addEventListener('keydown', onKey)
@@ -205,10 +233,14 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
   const rounds = steps[last].round
   const segments = Array.from({ length: rounds }, (_, r) => {
     const first = steps.findIndex((s) => s.round === r)
-    const size = steps.filter((s) => s.round === r).length
-    return { r, color: COLOR[steps[first].part], fill: index >= first + size ? 1 : index <= first ? 0 : (index - first) / size }
+    const items = steps.filter((s) => s.round === r)
+    const size = items.length
+    const position = index >= first + size ? 1 : index <= first ? 0 : (index - first) / size
+    // Reviewing an old answer changes focus, not the number of completed answers.
+    const fill = desktop ? steps[first].part === 'grade' ? (a.grades ? 1 : position) : items.filter(answered).length / size : position
+    return { r, color: COLOR[steps[first].part], fill }
   })
-  const left = steps.slice(index).filter((s) => (s.part === 'interests' || s.part === 'subjects') && !answered(s)).length
+  const left = steps.slice(desktop ? 0 : index).filter((s) => (s.part === 'interests' || s.part === 'subjects') && !answered(s)).length
   const minutes = Math.max(1, Math.ceil((left * SECONDS_PER_STEP) / 60))
   // The stages are the segments of the bar; the header names the part and, below it, «Etappe 2 von 6 · noch etwa 4 Min.».
   const part = step.part === 'interests' ? t.q.tabs.interests : step.part === 'subjects' ? t.q.tabs.subjects : f.gradesCard
@@ -258,8 +290,8 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
             <Overview steps={steps} answers={a} itemText={itemText} onPick={(i) => go(i)} />
           ) : compact ? (
             <DesktopQuestions
-              steps={steps} index={index} answers={a} itemText={itemText}
-              onAnswer={answer} onSelect={(i) => go(i)}
+              steps={steps} index={index} answers={a} skipped={skipped.current} itemText={itemText}
+              onAnswer={answer} onSelect={(i) => go(i)} onContinue={(i) => go(i, true)}
               onFocusRow={(i) => { setIndex(i); setStepped(false) }}
               extra={<>
                 <button type="button" onClick={step.part === 'subjects' ? notTaught : skip} className="font-semibold text-muted underline-offset-2 hover:underline">{step.part === 'subjects' ? t.q.notTaught : t.q.skip} →</button>
@@ -312,18 +344,18 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
 }
 
 /** Six questions share a scale. Answering keeps the rows still and moves only the current marker. */
-function DesktopQuestions({ steps, index, answers, itemText, onAnswer, onSelect, onFocusRow, extra }: {
-  steps: Step[]; index: number; answers: QuestionnaireAnswers; itemText: (it: LikertItem) => string
-  onAnswer: (value: number, index: number) => void; onSelect: (index: number) => void; onFocusRow: (index: number) => void; extra: ReactNode
+function DesktopQuestions({ steps, index, answers, skipped, itemText, onAnswer, onSelect, onContinue, onFocusRow, extra }: {
+  steps: Step[]; index: number; answers: QuestionnaireAnswers; skipped: ReadonlySet<number>; itemText: (it: LikertItem) => string
+  onAnswer: (value: number, index: number) => void; onSelect: (index: number) => void; onContinue: (index: number) => void; onFocusRow: (index: number) => void; extra: ReactNode
 }) {
   const { t, locale } = useSite()
   const step = steps[index]
-  const first = steps.findIndex((s) => s.round === step.round)
-  const start = first + Math.floor((index - first) / DESKTOP_BLOCK) * DESKTOP_BLOCK
-  const rows = steps.slice(start, start + DESKTOP_BLOCK).filter((s) => s.round === step.round)
+  const { start, end } = blockBounds(steps, index)
+  const rows = steps.slice(start, end)
   const labels = step.part === 'subjects' ? t.q.enjoyScale : t.q.likertInterest
   const value = (s: Step) => s.part === 'interests' ? answers.interests?.[s.item.id] : s.part === 'subjects' ? answers.subjects?.[s.key]?.enjoy : undefined
   const completed = rows.filter((s) => isLikert(value(s))).length
+  const handled = rows.every((s, i) => isLikert(value(s)) || skipped.has(start + i))
   const columns = 'grid grid-cols-[minmax(0,1fr)_minmax(22rem,0.9fr)] items-center gap-5'
   return (
     <div data-question-block className="flex flex-1 flex-col">
@@ -369,7 +401,10 @@ function DesktopQuestions({ steps, index, answers, itemText, onAnswer, onSelect,
         <p className="text-xs text-muted">
           <kbd className="rounded border border-soft-line bg-surface-2 px-1.5 py-0.5 font-sans font-bold text-ink">1–5</kbd> {t.q.desktopKeys}
         </p>
-        <div className="flex shrink-0 items-center gap-4 text-sm">{extra}</div>
+        <div className="flex shrink-0 items-center gap-4 text-sm">
+          {extra}
+          {handled && <button type="button" onClick={() => onContinue(end)} className="btn btn-ghost btn-sm">{t.q.nextBlock} →</button>}
+        </div>
       </div>
     </div>
   )

@@ -2,6 +2,12 @@
 
 Für die nächste Person oder den nächsten Agenten, die hier weiterarbeiten. Zuerst `AGENTS.md` lesen, die Regeln dort gelten (Paywall nicht umgehen, Next.js-Doku in `node_modules/next/dist/docs/`).
 
+## Desktop-Fragebogen: Korrekturen ohne springende Markierung (1.12.2026)
+
+- Im Browser reproduziert: Jede Änderung in einem ausgefüllten Block rückte die Markierung um eine Zeile weiter; die letzte Zeile öffnete sogar den nächsten Block. Korrekturen und die erneute Auswahl desselben Werts bleiben jetzt in ihrer Zeile, auch bei Eingabe mit 1–5. Abgeschlossene Blöcke haben einen ausdrücklichen «Weiter»-Knopf.
+- Neue Antworten führen zur nächsten offenen Frage im sichtbaren Block, bevor der Block wechselt. Bewusst übersprungene Fragen und «Hab ich nicht» werden dabei für diese Sitzung ausgelassen. Der Desktop-Fortschritt zählt gespeicherte Antworten und schrumpft beim Korrigieren nicht mehr. Mobile Einzelkarten behalten ihre bisherige Weiterschaltung.
+- Browserprüfung mit vollständig ausgefülltem Profil und allen sechs korrigierten Zeilen, gleichem Wert, Tastatur, letzter Zeile, Schulfächern, Auslassen, freier Klickreihenfolge, Wiederaufnahme, Weiter/Pfeilen und komplettem neuen Durchlauf. Darstellung bei 1440/1024 px visuell geprüft, mobiler Durchlauf bei 390 px. TypeScript und Testsuite ohne Fehler (372 bestanden, einer übersprungen), Validierungsmanifest aktualisiert. Nicht veröffentlicht.
+
 ## Fragebogen: kompakte Desktop-Blöcke, mobile Karten beibehalten (1.12.2026)
 
 - Ab 1024 px zeigt der Fragebogen bis zu sechs Fragen gleichzeitig mit einer gemeinsamen, vollständig beschrifteten Antwortskala. Die aktuelle Zeile ist markiert; Antworten bleiben sichtbar und lassen sich direkt ändern. Nach einer Antwort geht die Markierung sofort weiter, ohne Wartezeit, Animation oder Scrollen innerhalb des Blocks. Die Blöcke bleiben innerhalb der bisherigen Etappen; Reihenfolge, Fragen und Auswertung sind unverändert.
