@@ -25,7 +25,7 @@ const en = {
   ],
   notesTitle: 'Good to know',
   notes: (price: string) => [
-    'Answers stay in the student’s browser. There is no account, and neither you nor we see who answered what.',
+    'By default, answers stay in the student’s browser. There is no account, and neither you nor we see who answered what.',
     'One laptop, tablet or phone per student is enough. The questionnaire works on small screens too.',
     `Fields and result are free. The list of every matching programme costs ${price}, and the lesson doesn’t need it.`,
     'Students under 16 should talk to their parents before connecting an account. The questionnaire connects nothing.',
@@ -78,7 +78,7 @@ const deCH: TeachersText = {
   ],
   notesTitle: 'Gut zu wissen',
   notes: (price: string) => [
-    'Die Antworten bleiben im Browser der Jugendlichen. Es braucht kein Konto, und weder Sie noch wir sehen, wer was angekreuzt hat.',
+    'Die Antworten bleiben standardmässig im Browser der Jugendlichen. Es braucht kein Konto, und weder Sie noch wir sehen, wer was angekreuzt hat.',
     'Ein Laptop, Tablet oder Handy pro Person genügt. Der Fragebogen funktioniert auch auf kleinen Bildschirmen.',
     `Fächer und Resultat sind gratis. Die Liste aller passenden Studiengänge kostet ${price}, für die Lektion braucht es sie nicht.`,
     'Wer jünger als 16 ist, sollte mit den Eltern sprechen, bevor er oder sie ein Konto verbindet. Beim Fragebogen wird nichts verbunden.',
@@ -129,7 +129,7 @@ const frCH: TeachersText = {
   ],
   notesTitle: 'Bon à savoir',
   notes: (price: string) => [
-    'Les réponses restent dans le navigateur de l’élève. Aucun compte n’est nécessaire, et ni vous ni nous ne voyons qui a répondu quoi.',
+    'Par défaut, les réponses restent dans le navigateur de l’élève. Aucun compte n’est nécessaire, et ni vous ni nous ne voyons qui a répondu quoi.',
     'Un ordinateur portable, une tablette ou un téléphone par élève suffit. Le questionnaire fonctionne aussi sur petit écran.',
     `Les domaines et le résultat sont gratuits. La liste de toutes les formations correspondantes coûte ${price}, la leçon n’en a pas besoin.`,
     'Les élèves de moins de 16 ans devraient en parler à leurs parents avant de connecter un compte. Le questionnaire ne connecte rien.',
@@ -180,7 +180,7 @@ const itCH: TeachersText = {
   ],
   notesTitle: 'Da sapere',
   notes: (price: string) => [
-    'Le risposte restano nel browser dello studente. Non serve un account, e né voi né noi vediamo chi ha risposto cosa.',
+    'Di norma le risposte restano nel browser dello studente. Non serve un account, e né voi né noi vediamo chi ha risposto cosa.',
     'Basta un portatile, un tablet o un telefono per persona. Il questionario funziona anche su schermi piccoli.',
     `Le aree e il risultato sono gratuiti. La lista di tutti i corsi adatti costa ${price}, per la lezione non serve.`,
     'Chi ha meno di 16 anni dovrebbe parlarne con i genitori prima di collegare un account. Il questionario non collega nulla.',

@@ -1,5 +1,6 @@
 # Local scraper output is published separately to the data branch.
 scrapers/out/
+private-reports/
 scrapers/cache/
 *.tsbuildinfo
 .env*

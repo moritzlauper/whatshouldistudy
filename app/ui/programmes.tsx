@@ -33,6 +33,7 @@ import { useSite } from './site-context.tsx'
 import { Burst } from './shapes.tsx'
 import { PayWithTwint } from './twint.tsx'
 import { measureCheckout } from '@/lib/measure.ts'
+import { useProgrammeImpressions } from './use-programme-impressions.ts'
 import { paywallParticipant } from '@/lib/paywall-experiment-client.ts'
 
 interface Teaser {
@@ -318,6 +319,7 @@ export function TopProgrammes({ results, prefs, topics = [], token, unlocked, sh
     return withAnalysisOrder(orderByNumber(pool, shownOf, fieldOrder), analysis?.rank).map((p) => ({ p, score: shownOf(p), personal: personalMap?.get(p.id) }))
   }, [pool, scoreOf, personalMap, hasScores, fieldOrder, analysis])
   const best = ranked.slice(0, shown)
+  useProgrammeImpressions(locked || shared || current?.data?.sample ? null : results, 'top', best.map(x => x.p), 0, token)
   // Each press shows the next step, up to the top 60; there is no button after that.
   const more = [10, 20, 40, 60].find((n) => n > shown)
   return (
@@ -951,6 +953,7 @@ function Explorer({
     return byMatch ? withAnalysisOrder(orderByNumber(items, shownOf), analysis?.rank) : items
   }, [data, byMatch, scoreOf, ownMap, hasScores, analysis])
   const pageItems = byMatch ? ordered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE) : ordered
+  useProgrammeImpressions(shared || !byMatch || data?.sample || readings.status === 'loading' ? null : results, 'explorer', pageItems, page * PAGE_SIZE, token)
   const [loading, setLoading] = useState(false)
 
   const query = useCallback(

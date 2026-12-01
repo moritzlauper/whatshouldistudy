@@ -5,6 +5,11 @@ const period = args.find((a) => !a.startsWith('--')) ?? new Date().toISOString()
 // Rare profile combinations stay hidden: with few results a single one could stand for one person.
 const minCount = Math.max(1, Number(args.find((a) => a.startsWith('--min='))?.slice(6)) || 5)
 const daily = validDay(period)
+const programmeSite = args.find(a => a.startsWith('--programme-site='))?.slice('--programme-site='.length)
+if (programmeSite !== undefined && !['ch','de','at','global'].includes(programmeSite)) {
+  console.error('Use --programme-site=ch, de, at or global.')
+  process.exit(1)
+}
 const base = process.env.USAGE_REPORT_URL
 const token = process.env.USAGE_ADMIN_TOKEN
 if ((!validMonth(period) && !daily) || !base || !token) {
@@ -53,6 +58,12 @@ try {
   console.table(rows.filter((r) => r.kind === 'import').map(({ source, count }) => ({ source, count })))
   console.log('Programmes returned')
   console.table(rows.filter((r) => r.kind === 'programme').map(({ name, institution, placement, count }) => ({ name, institution, placement, count })))
+  console.log('Bachelor / Master recommendations by profile and displayed rank (top list and match explorer)' + (programmeSite ? ' — site ' + programmeSite : ''))
+  const ranked = rows.filter(r => r.kind === 'programme-rank' && (!programmeSite || r.site === programmeSite)).sort((a,b) =>
+    String(a.site).localeCompare(String(b.site)) || String(a.basis).localeCompare(String(b.basis)) || String(a.code).localeCompare(String(b.code)) ||
+    String(a.placement).localeCompare(String(b.placement)) || Number(a.rank) - Number(b.rank) || Number(b.count) - Number(a.count))
+  if (ranked.length) console.table(ranked.map(({ site,country,basis,code,placement,rank,level,name,institution,id,count }) => ({ site,country,basis,code,placement,rank,level,name,institution,id,count })))
+  else console.log('No programme-by-profile rank counters recorded for this period.')
   const profiles = rows.filter((r) => r.kind === 'profile') as Array<{ basis: string; code: string; rank: number; field: string; count: number }>
   if (profiles.length) {
     // Place 1 is counted once per result, so its sum per code is the number of results with that code.

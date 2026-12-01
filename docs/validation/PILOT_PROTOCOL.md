@@ -130,4 +130,6 @@ Vor dem Start Finanzierung und Abbruchkriterien vereinbaren. Nach dem Pilot
 entscheiden: Fassung überarbeiten, Kern bestätigen oder Entwicklung stoppen.
 Nicht aufgrund hoher Zufriedenheit allein institutionelle Anerkennung beantragen.
 Der lokale JSON-Export ist eine persönliche Kopie, keine Forschungsplattform,
-keine Rekrutierung und kein Einwilligungsnachweis. Es gibt keinen Upload-Endpunkt.
+keine Rekrutierung und kein Einwilligungsnachweis. Die Beratungssitzung überträgt keine
+Antworten. Die freiwillige Fallfreigabe auf der normalen Resultatseite dient der internen
+Testanalyse. Sie ist von der Rekrutierung und Einwilligung für diesen Pilot getrennt.

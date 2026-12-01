@@ -110,7 +110,7 @@ export function ResultsView() {
   const grades = isShared ? undefined : cleanGrades(state.answers.grades) ?? undefined
   // The step from analysis to result, for ads and the usage counters: that it happened, nothing of what it says.
   useEffect(() => {
-    if (own && !measured.current && resultsReady(state.answers, summaries.length)) {
+    if (shared === null && own && !measured.current && resultsReady(state.answers, summaries.length)) {
       measured.current = true
       measureResult()
       measureResultShown(own)

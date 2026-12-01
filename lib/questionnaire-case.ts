@@ -4,7 +4,7 @@ import { ASKED_SUBJECTS, INTEREST_LIST, isLikert, longestRun, responseFlags } fr
 import { cleanGrades, GRADE_SCALE_IDS } from './engine/grades.ts'
 import { FIELD_BY_ID, FIELD_COUNT, VALUE_KEYS } from './taxonomy/fields.ts'
 import type { ValueKey } from './taxonomy/fields.ts'
-import { PROFILE_CODES, PROFILE_BASES } from './usage-stats.ts'
+import { PROFILE_BASES } from './usage-stats.ts'
 import type { Locale } from './site/config.ts'
 
 export const CASE_SCHEMA = 'questionnaire-case-v1'
@@ -42,10 +42,13 @@ export function validCase(x: unknown): x is ReturnType<typeof questionnaireCase>
   if (!ratings(x.interests, itemIds) || !ratings(x.subjects, ASKED_SUBJECTS)) return false
   if (x.grades !== null && !(record(x.grades) && Object.keys(x.grades).length === 2 && known(x.grades.scale, GRADE_SCALE_IDS) && !!cleanGrades(x.grades))) return false
   if (!Object.keys(x.interests as object).length && !Object.keys(x.subjects as object).length && !x.grades) return false
-  if (!known(x.basis, PROFILE_BASES) || !(x.code === '' || known(x.code, PROFILE_CODES.slice(0,-2))) || !known(x.confidence, ['low','medium','high'])) return false
+  if (!known(x.basis, PROFILE_BASES) || !known(x.confidence, ['low','medium','high'])) return false
+  if (typeof x.code !== 'string' || (x.code !== '' && (!/^[RIASEC]{3}$/.test(x.code) || new Set(x.code).size !== 3))) return false
   if (!Array.isArray(x.riasec) || x.riasec.length !== 6 || !x.riasec.every(n => typeof n === 'number' && n >= 0 && n <= 1)) return false
   if (![x.flat,x.topTie,x.attention,x.longstring].every(v => typeof v === 'boolean') || !integer(x.longestRun,0,itemIds.length)) return false
-  if (!Array.isArray(x.fields) || x.fields.length !== FIELD_COUNT || !x.fields.every(f => record(f) && Object.keys(f).length === 3 && fieldId(f.id) && integer(f.score,0,100) && integer(f.tier,1,FIELD_COUNT)) || new Set(x.fields.map(f=>f.id)).size !== FIELD_COUNT) return false
+  if (!Array.isArray(x.fields) || x.fields.length !== FIELD_COUNT) return false
+  if (!x.fields.every(f => record(f) && Object.keys(f).length === 3 && fieldId(f.id) && integer(f.score, 0, 100) && integer(f.tier, 1, FIELD_COUNT))) return false
+  if (new Set(x.fields.map(f => f.id)).size !== FIELD_COUNT) return false
   if (!Array.isArray(x.filters) || x.filters.length > VALUE_KEYS.length || !x.filters.every(v => known(v,VALUE_KEYS)) || new Set(x.filters).size !== x.filters.length) return false
   return x.filteredFields === null || (Array.isArray(x.filteredFields) && x.filteredFields.length <= FIELD_COUNT && x.filteredFields.every(fieldId) && new Set(x.filteredFields).size === x.filteredFields.length)
 }

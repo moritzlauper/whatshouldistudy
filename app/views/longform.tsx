@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ProfessionalNotice } from '../ui/professional-notice.tsx'
 import { professionalText } from '@/lib/site/professional-text.ts'
 import { USAGE_STATS } from '@/lib/usage-stats.ts'
+import { caseText } from '@/lib/site/case-text.ts'
 import { productMeasureText } from '@/lib/site/product-measure-text.ts'
 import { experimentPrivacyText } from '@/lib/site/experiment-text.ts'
 import { withdrawalText } from '@/lib/site/withdrawal-text.ts'
@@ -375,7 +376,7 @@ export function PrivacyView({ site, base, locale }: SiteProps) {
         <h2>Responsable</h2>
         <p>{OPERATOR ? `${OPERATOR}. ` : ''}Contact : <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. Le droit suisse de la protection des données s’applique. Le RGPD s’applique également lorsque la législation européenne le prévoit.</p>
         <h2>Ce que nous conservons</h2>
-        <p>Nous n’avons ni compte ni base de données contenant tes réponses. Le résumé de l’analyse, tes réponses au questionnaire et tes préférences sont enregistrés dans le stockage local de ton navigateur. Tu peux tout supprimer depuis la page de démarrage. L’hébergeur Vercel conserve brièvement des journaux techniques. Stripe traite les paiements si tu achètes le rapport complet.</p>
+        <p>Tes réponses sont conservées localement par défaut. Le résumé de l’analyse, tes réponses au questionnaire et tes préférences sont enregistrés dans le stockage local de ton navigateur. Tu peux supprimer les données locales depuis la page de démarrage. L’hébergeur Vercel conserve brièvement des journaux techniques. Stripe traite les paiements si tu achètes le rapport complet.</p>
         <h2>Sources connectées et fichiers</h2>
         <p>Pour YouTube, Spotify et Reddit, tu t’authentifies directement auprès du service. Le jeton de lecture reste dans la mémoire de session de l’onglet et disparaît lorsque tu le fermes. Ton navigateur récupère les données auprès du service. Les exports de Google Takeout, Spotify, Instagram et TikTok sont lus et décompressés sur ton appareil. Nous ne recevons ni ces fichiers ni les jetons.</p>
         <h2>Recherche de formations</h2>
@@ -394,7 +395,7 @@ export function PrivacyView({ site, base, locale }: SiteProps) {
         <h2>Liens partagés</h2>
         <p>Le résultat partagé est placé après le caractère « # » dans le lien. Cette partie n’est pas envoyée aux serveurs. Toute personne disposant du lien peut voir les domaines, les scores et le profil qu’il contient. Le partage est facultatif.</p>
         <h2>Cookies et mesure</h2>
-      {USAGE_STATS && <><p>{productMeasureText(k.locale)}</p>{GOOGLE_TAG && <p>{experimentPrivacyText(k.locale)}</p>}</>}
+      {USAGE_STATS && <><p>{productMeasureText(k.locale)}</p><p>{caseText(k.locale).notice}</p>{GOOGLE_TAG && <p>{experimentPrivacyText(k.locale)}</p>}</>}
         {!GOOGLE_TAG && !VERCEL_ANALYTICS && !USAGE_STATS && <p>Nous n’utilisons ni cookies de suivi ni outil d’analyse d’audience.</p>}
         {VERCEL_ANALYTICS && (
           <p>Vercel Web Analytics compte les pages vues sans cookies et sans identifiant qui te reconnaîtrait d’un jour à l’autre. Vercel reçoit pour cela la page consultée, la page de provenance, ton pays et le type d’appareil. Nous retirons auparavant de l’adresse les éléments comme les codes de connexion ou les numéros de paiement. Base juridique : notre intérêt légitime à savoir comment le site est utilisé (art. 6, al. 1, let. f RGPD).</p>
@@ -424,7 +425,7 @@ export function PrivacyView({ site, base, locale }: SiteProps) {
         <h2>Titolare del trattamento</h2>
         <p>{OPERATOR ? `${OPERATOR}. ` : ''}Contatto: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. Si applica la legge svizzera sulla protezione dei dati. Il GDPR si applica inoltre quando previsto dalla normativa europea.</p>
         <h2>Cosa conserviamo</h2>
-        <p>Non abbiamo account né banche dati con le tue risposte. Il riepilogo dell’analisi, le risposte al questionario e le preferenze vengono salvati nella memoria locale del browser. Puoi eliminarli dalla pagina iniziale. Il servizio di hosting Vercel conserva per poco tempo log tecnici. Se acquisti il report completo, Stripe gestisce il pagamento.</p>
+        <p>Per impostazione predefinita le risposte restano nel browser. Il riepilogo dell’analisi, le risposte al questionario e le preferenze vengono salvati nella memoria locale del browser. Puoi eliminarli dalla pagina iniziale. Il servizio di hosting Vercel conserva per poco tempo log tecnici. Se acquisti il report completo, Stripe gestisce il pagamento.</p>
         <h2>Account collegati e file</h2>
         <p>Per YouTube, Spotify e Reddit accedi direttamente al servizio. Il token di sola lettura resta nella memoria di sessione della scheda e scompare quando la chiudi. Il browser recupera i dati dal servizio. Gli export di Google Takeout, Spotify, Instagram e TikTok vengono letti e decompressi sul tuo dispositivo. Non riceviamo i file né i token.</p>
         <h2>Ricerca dei corsi</h2>
@@ -443,7 +444,7 @@ export function PrivacyView({ site, base, locale }: SiteProps) {
         <h2>Link condivisi</h2>
         <p>Il risultato condiviso si trova dopo il carattere «#» nel link. Questa parte non viene inviata ai server. Chiunque abbia il link può vedere aree, punteggi e profilo inclusi. La condivisione è facoltativa.</p>
         <h2>Cookie e misurazione</h2>
-      {USAGE_STATS && <><p>{productMeasureText(k.locale)}</p>{GOOGLE_TAG && <p>{experimentPrivacyText(k.locale)}</p>}</>}
+      {USAGE_STATS && <><p>{productMeasureText(k.locale)}</p><p>{caseText(k.locale).notice}</p>{GOOGLE_TAG && <p>{experimentPrivacyText(k.locale)}</p>}</>}
         {!GOOGLE_TAG && !VERCEL_ANALYTICS && !USAGE_STATS && <p>Non usiamo cookie di tracciamento né strumenti di analisi.</p>}
         {VERCEL_ANALYTICS && (
           <p>Vercel Web Analytics conta le pagine visitate senza cookie e senza un identificativo che ti riconosca da un giorno all’altro. Per farlo Vercel riceve la pagina visitata, la pagina di provenienza, il tuo Paese e il tipo di dispositivo. Prima togliamo dall’indirizzo parti come codici di accesso o numeri di pagamento. Base giuridica: il nostro interesse legittimo a sapere come viene usato il sito (art. 6 par. 1 lett. f GDPR).</p>
@@ -476,7 +477,7 @@ export function PrivacyView({ site, base, locale }: SiteProps) {
 
         <h2>Lokale Daten, Serveranfragen und Anbieter</h2>
         <p>
-          Wir führen keine Datenbank mit deinen Antworten und speichern keine Kopie deiner Exportdateien. Zusammenfassungen und eingelesene YouTube-Exporte liegen im Speicher deines Browsers. Ein Klick auf «Alle meine Daten löschen» entfernt sie. Der Hoster Vercel führt technische Protokolle, und wenn du bezahlst, speichert Stripe die Zahlung. Die freiwillige KI-Verarbeitung bei Infomaniak ist unten beschrieben.
+          Deine Antworten bleiben standardmässig im Browser. Wir speichern keine Kopie deiner Exportdateien. Zusammenfassungen und eingelesene YouTube-Exporte liegen im Speicher deines Browsers. Ein Klick auf «Alle meine Daten löschen» entfernt sie. Der Hoster Vercel führt technische Protokolle, und wenn du bezahlst, speichert Stripe die Zahlung. Die freiwillige KI-Verarbeitung bei Infomaniak ist unten beschrieben.
           {GOOGLE_TAG && ' Dazu bekommt Google Messdaten zu unserer Werbung, wie unten unter «Cookies und Messung» beschrieben.'}
         </p>
 
@@ -494,7 +495,7 @@ export function PrivacyView({ site, base, locale }: SiteProps) {
             <strong>Exporte (Google Takeout, Spotify, Instagram, TikTok):</strong> Dateien, die du reinziehst, werden auf deinem Gerät gelesen und entpackt. Sie werden nicht hochgeladen.
           </li>
           <li>
-            <strong>Was gespeichert bleibt:</strong> pro Quelle eine Zusammenfassung (wie viel deiner Inhalte zu welchem Fach gehört, ein paar Beispieltitel als Beleg, Zahlen), dazu deine Antworten im Fragebogen und deine Einstellungen. Alles im lokalen Speicher deines Browsers, nur auf deinem Gerät. «Alle meine Daten löschen» auf der Startseite entfernt es.
+            <strong>Was gespeichert bleibt:</strong> pro Quelle eine Zusammenfassung (wie viel deiner Inhalte zu welchem Fach gehört, ein paar Beispieltitel als Beleg, Zahlen), dazu deine Antworten im Fragebogen und deine Einstellungen. Diese Daten liegen standardmässig im lokalen Speicher deines Browsers. «Alle meine Daten löschen» auf der Startseite entfernt es.
           </li>
           <li>
             <strong>Was wir bekommen:</strong> Für die Suche nach Studiengängen schickt dein Browser die Kennungen und Werte deiner Top-Fächer, bis zu 80 Themenwörter mit einer Gewichtung (etwa «theater» 0.8, damit einzelne Studiengänge nach deinen Themen sortiert werden) und deine Filter (Stufe, Länder, Budget, Herkunft), im Inhalt der Anfrage, nicht in der Adresse. Keine einzelnen Titel, Suchanfragen oder Kanäle. Auch diese Themenprofile können jedoch personenbezogen sein. Wir speichern die Anfrage nicht.
@@ -531,7 +532,7 @@ export function PrivacyView({ site, base, locale }: SiteProps) {
         </p>
 
         <h2>Cookies und Messung</h2>
-      {USAGE_STATS && <><p>{productMeasureText(k.locale)}</p>{GOOGLE_TAG && <p>{experimentPrivacyText(k.locale)}</p>}</>}
+      {USAGE_STATS && <><p>{productMeasureText(k.locale)}</p><p>{caseText(k.locale).notice}</p>{GOOGLE_TAG && <p>{experimentPrivacyText(k.locale)}</p>}</>}
         {!GOOGLE_TAG && !VERCEL_ANALYTICS && !USAGE_STATS && <p>Wir setzen keine Tracking-Cookies und nutzen keine Analyse-Tools.</p>}
         {VERCEL_ANALYTICS && (
           <p>
@@ -589,7 +590,7 @@ export function PrivacyView({ site, base, locale }: SiteProps) {
         <p><Link href={`${k.r.professional}#manual-3`}>{professionalText(k.locale).link} →</Link></p>
       <h2>Local data, server requests and providers</h2>
       <p>
-        We do not keep a database of your answers or copies of your export files. Summaries and parsed YouTube exports live in your browser’s storage, and «Delete all my data» removes them. Our host Vercel keeps technical logs, and if you pay, Stripe stores the payment. Optional AI processing at Infomaniak is described below.
+        Your answers stay in your browser by default. We do not keep copies of your export files. Summaries and parsed YouTube exports live in your browser’s storage, and «Delete all my data» removes them. Our host Vercel keeps technical logs, and if you pay, Stripe stores the payment. Optional AI processing at Infomaniak is described below.
         {GOOGLE_TAG && ' Google also receives measurement data about our ads, as described under «Cookies and measurement» below.'}
       </p>
 
@@ -607,7 +608,7 @@ export function PrivacyView({ site, base, locale }: SiteProps) {
           <strong>Exports (Google Takeout, Spotify, Instagram, TikTok):</strong> files you drop are read and unpacked on your device. They are not uploaded.
         </li>
         <li>
-          <strong>What is kept:</strong> a summary per source (how much of your content relates to each field, a few example titles as evidence, counts), your questionnaire answers and preferences. These are stored in your browser’s local storage, on your device only. “Delete all my data” on the start page removes them.
+          <strong>What is kept:</strong> a summary per source (how much of your content relates to each field, a few example titles as evidence, counts), your questionnaire answers and preferences. By default these are stored locally in your browser. “Delete all my data” on the start page removes them.
         </li>
         <li>
           <strong>What we receive:</strong> to look up programmes, your browser sends us the ids and scores of your top fields, up to 80 topic words with a weight (say “theatre” 0.8, so single programmes can be sorted by your topics) and your filters (level, countries, budget, citizenship category). No individual titles, searches or channels. These topic profiles may nevertheless be personal data. We don’t store the request.
@@ -639,7 +640,7 @@ export function PrivacyView({ site, base, locale }: SiteProps) {
       </p>
 
       <h2>Cookies and measurement</h2>
-      {USAGE_STATS && <><p>{productMeasureText(k.locale)}</p>{GOOGLE_TAG && <p>{experimentPrivacyText(k.locale)}</p>}</>}
+      {USAGE_STATS && <><p>{productMeasureText(k.locale)}</p><p>{caseText(k.locale).notice}</p>{GOOGLE_TAG && <p>{experimentPrivacyText(k.locale)}</p>}</>}
       {!GOOGLE_TAG && !VERCEL_ANALYTICS && !USAGE_STATS && <p>We set no tracking cookies and use no analytics tools.</p>}
       {VERCEL_ANALYTICS && (
         <p>

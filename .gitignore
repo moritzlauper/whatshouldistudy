@@ -1,5 +1,6 @@
 /node_modules
 /.next/
+/private-reports/
 /out/
 *.tsbuildinfo
 next-env.d.ts

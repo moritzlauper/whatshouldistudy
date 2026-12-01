@@ -159,7 +159,7 @@ Their sitemaps are separate files of at most 40,000 addresses,
 (`LICENSE`), and the site says so on the landing page, the start page, in the
 footer and in the privacy policy, with a link here
 (`NEXT_PUBLIC_SOURCE_URL`, default this repository on GitHub). There are no user accounts. Optional usage statistics store only aggregate
-counters, as described below.
+counters. A separate action on one's own results page can contribute a questionnaire case for test evaluation.
 
 **Privacy model:** the default analysis runs in the browser. OAuth tokens stay
 in the tab and exports are unpacked on the device. Parsed Google activity and YouTube export data
@@ -582,6 +582,44 @@ inspected in the Upstash console.
   breaking imports or recommendations. There is no visitor fingerprinting for
   deduplication or abuse controls: bots can distort these approximate totals.
   Storage errors produce only a generic warning, without event payloads.
+
+The usage report also lists concrete Bachelor and Master recommendations grouped by site
+(`ch` for the Swiss site), programme country, profile basis and code, list, displayed
+rank, degree, catalogue ID, name and institution. Counts reflect rendered recommendation
+rows. The top list and the match-sorted explorer have separate counters; opening another
+page or changing a rank may add an observation. Expansion counts newly displayed rows.
+Shared results, CSV downloads, demo data, other sort orders and locked teasers do not count.
+The backend resolves programme metadata against the catalogue. Counts can start only
+after deployment; old API-output totals cannot reconstruct historical ranks.
+Use `npm run usage:report -- 2026-12 --programme-site=ch` to restrict this
+programme table to the Swiss site. Existing site-wide aggregate tables retain their scope.
+
+### Restricted export of contributed questionnaires
+
+With production usage storage configured, the normal result page offers a separate,
+optional **contribute this case** action. It submits one snapshot of the current questionnaire
+and the calculated field ranking, including any active value filters. Opening an old or shared
+result does not submit it. The separate counselling flow remains local. A case contains
+the answered item IDs and their 1–5 ratings (missing key = unanswered), subject ratings,
+optional maths grade band and scale, display locale, instrument/scoring versions,
+RIASEC scores in R/I/A/S/E/C order, code, source basis, quality indicators and the ordered
+fields with displayed scores and fit tiers. Import contents, payment details, names, the
+random questionnaire order seed and network identifiers are excluded. A random receipt
+deduplicates retries of a contribution. Distinct complete or edited snapshots are cases,
+not verified unique people. This voluntary sample is not a representative validation study.
+
+Use the existing report URL, owner bearer credential and optional Vercel bypass to export
+one UTC month as JSON Lines. Use a private destination outside version control:
+
+```sh
+mkdir -p private-reports
+(umask 077; npm run --silent usage:cases -- 2026-12 > private-reports/cases-2026-12.jsonl)
+```
+
+Treat exports as sensitive. Removing names does not guarantee anonymity of a rare pattern.
+The private Redis month expires 90 days after month end. A failed submission shows a retry
+message; the server acknowledges after persistence. Capacity is bounded to 5,000 submitted
+cases per UTC month. Locally downloaded copies have their own retention.
 
 The privacy page describes exactly what is switched on.
 

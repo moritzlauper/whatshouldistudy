@@ -98,3 +98,14 @@ test('profile tables hide rare combinations below the threshold', () => {
   assert.match(all.stdout, /rare-field/)
   assert.match(all.stdout, /lonely-field/)
 })
+
+test('Swiss programme table shows even a single recommendation with degree, institution and display rank', () => {
+  const row = { kind:'programme-rank', site:'ch', country:'CH', basis:'questionnaire', code:'SIA', placement:'top', rank:2, level:'master', id:'abc123', name:'Biostatistics', institution:'University of Zurich', count:1 }
+  const result = report(200,false,'','2026-12',null,true,[row,{ ...row, site:'global', name:'Other site only' }],['--programme-site=ch'])
+  assert.equal(result.status,0,result.stderr)
+  assert.match(result.stdout,/Biostatistics/)
+  assert.match(result.stdout,/University of Zurich/)
+  assert.match(result.stdout,/master/)
+  assert.match(result.stdout,/SIA/)
+  assert.doesNotMatch(result.stdout,/Other site only/)
+})
