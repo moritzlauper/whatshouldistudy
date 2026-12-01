@@ -3,7 +3,9 @@
 import { withBase } from '@/lib/site.ts'
 import Link from 'next/link'
 import { professionalText } from '@/lib/site/professional-text.ts'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ContributeCase } from '../ui/contribute-case.tsx'
+import { USAGE_STATS } from '@/lib/usage-stats.ts'
 import { activeStudying, effectiveSummaries, useAppState } from '@/lib/store.ts'
 import { decodeSnapshot, encodeSnapshot, sharedParam } from '@/lib/share.ts'
 import type { Snapshot } from '@/lib/share.ts'
@@ -46,6 +48,7 @@ export function ResultsView() {
   const config = useConfig(k.site)
   const [stats, setStats] = useState<Record<string, FieldStat>>({})
   const [mounted, setMounted] = useState(false)
+  const measured = useRef(false)
   // A result opened from a shared link: undefined until checked, then the snapshot, null or 'broken'.
   const [shared, setShared] = useState<Snapshot | null | 'broken' | undefined>(undefined)
   const [sharedPaid, setSharedPaid] = useState(false)
@@ -107,7 +110,8 @@ export function ResultsView() {
   const grades = isShared ? undefined : cleanGrades(state.answers.grades) ?? undefined
   // The step from analysis to result, for ads and the usage counters: that it happened, nothing of what it says.
   useEffect(() => {
-    if (own && resultsReady(state.answers, summaries.length)) {
+    if (own && !measured.current && resultsReady(state.answers, summaries.length)) {
+      measured.current = true
       measureResult()
       measureResultShown(own)
     }
@@ -276,6 +280,8 @@ export function ResultsView() {
       {!isShared && (
         <div className="mt-16">
           <ShareCard results={results} prefs={prefs} token={paid ? state.unlock!.token : undefined} />
+          {USAGE_STATS && (questionnaireProgress(state.answers).done > 0 || grades) &&
+            <ContributeCase answers={state.answers} results={results} visible={view} filters={activeValues} />}
           {/* Only asked with imported data: it decides how searches and videos about one's own studies count. */}
           {Object.values(state.summaries).some(Boolean) && (
             <div className="card-sm mt-4 grid gap-2 p-4 sm:grid-cols-[1fr_1.2fr] sm:items-center">

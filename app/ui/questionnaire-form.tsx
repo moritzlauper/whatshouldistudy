@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import type { ReactNode } from 'react'
 import type { QuestionnaireAnswers } from '@/lib/engine/types.ts'
 import { instrumentText } from '@/lib/site/assessment-text.ts'
@@ -14,7 +14,7 @@ import { subjectLabel } from '@/lib/site/labels.ts'
 import { useSite } from './site-context.tsx'
 
 /*
- * One question per screen, built so that people finish it:
+ * One question per screen on phones, six stable rows per block on desktop:
  * - no answer is forced: required answers raise dropout (Stieger, Reips & Voracek, 2007);
  * - a tap answers and moves on: shorter, with no worse data (Hays et al., 2010);
  * - progress comes in short rounds, so the first feedback is quick: slow early progress raises dropout,
@@ -33,6 +33,15 @@ type Grades = QuestionnaireAnswers['grades']
 const ROUND = 12
 /** Long enough to see the chosen answer light up, short enough not to wait for it. */
 const ADVANCE_MS = 240
+const DESKTOP_BLOCK = 6
+const DESKTOP_QUERY = '(min-width: 1024px)'
+const desktopSnapshot = () => window.matchMedia(DESKTOP_QUERY).matches
+const serverDesktopSnapshot = () => false
+function subscribeDesktop(change: () => void) {
+  const media = window.matchMedia(DESKTOP_QUERY)
+  media.addEventListener('change', change)
+  return () => media.removeEventListener('change', change)
+}
 /** About four seconds a question, for the time still to go. */
 const SECONDS_PER_STEP = 4
 const COLOR = { interests: 'var(--pink)', subjects: 'var(--lime)', grade: 'var(--sky)', done: 'var(--lime)' } as const
@@ -65,6 +74,7 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
 }) {
   const { t, locale } = useSite()
   const f = fitText(locale)
+  const desktop = useSyncExternalStore(subscribeDesktop, desktopSnapshot, serverDesktopSnapshot)
   // Each person gets an item order of their own before the first answer.
   useEffect(() => {
     if (seed && a.order === undefined) onChange({ ...a, order: newOrderSeed() })
@@ -91,6 +101,17 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
   }, [a.order])
 
   const card = useRef<HTMLDivElement>(null)
+  // Desktop shortcuts belong to this form. Start here only if the visitor has not focused anything else.
+  useEffect(() => {
+    if (desktop && document.activeElement === document.body) card.current?.focus({ preventScroll: true })
+  }, [desktop])
+  const lock = useRef(false)
+  const advanceTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const cancelAdvance = () => {
+    clearTimeout(advanceTimer.current)
+    lock.current = false
+  }
+  useEffect(() => () => clearTimeout(advanceTimer.current), [])
   // The page moves only as far as needed: the card's top out from under the sticky header, its answers above
   // the bottom edge. Measured once the new question is in the DOM; out of the long overview it jumps.
   const scrollAfter = useRef<ScrollBehavior | null>(null)
@@ -105,33 +126,38 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
     if (Math.abs(delta) > 4) window.scrollBy({ top: delta, behavior: how })
   }, [index, view])
   const go = (i: number, natural = false) => {
-    scrollAfter.current = view === 'overview' || !motionOk() ? 'instant' : 'smooth'
+    cancelAdvance()
+    // Stable desktop rows need no per-answer scrolling. Returning from the overview still finds the form.
+    scrollAfter.current = view === 'overview' ? 'instant' : desktop ? null : motionOk() ? 'smooth' : 'instant'
     setStepped(natural)
     setIndex(Math.max(0, Math.min(last, i)))
     setView('card')
+    if (desktop) card.current?.focus({ preventScroll: true })
   }
   const toggleOverview = () => {
+    cancelAdvance()
     scrollAfter.current = 'instant'
     setStepped(false)
     setView(view === 'overview' ? 'card' : 'overview')
   }
   // A second tap while the answer lights up must not answer the next question.
-  const lock = useRef(false)
   const later = (i: number) => {
     lock.current = true
-    window.setTimeout(() => {
+    advanceTimer.current = setTimeout(() => {
       lock.current = false
       go(i, true)
     }, ADVANCE_MS)
   }
 
   const step = steps[Math.min(index, last)]
-  const answer = (v: number) => {
+  const answer = (v: number, at = index) => {
     if (lock.current) return
-    if (step.part === 'interests') onChange({ ...a, interests: { ...(a.interests ?? {}), [step.item.id]: v } })
-    else if (step.part === 'subjects') onChange({ ...a, subjects: { ...(a.subjects ?? {}), [step.key]: { enjoy: v } } })
+    const target = steps[at]
+    if (target.part === 'interests') onChange({ ...a, interests: { ...(a.interests ?? {}), [target.item.id]: v } })
+    else if (target.part === 'subjects') onChange({ ...a, subjects: { ...(a.subjects ?? {}), [target.key]: { enjoy: v } } })
     else return
-    later(index + 1)
+    if (desktop) go(at + 1, true)
+    else later(at + 1)
   }
   const skip = () => {
     if (!lock.current) go(index + 1, true)
@@ -153,11 +179,12 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
   // Keys 1 to 5 answer, the arrows go back and on; only while the card is on screen and nothing else has the keyboard.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || view !== 'card') return
+      if (e.defaultPrevented || e.repeat || e.isComposing || e.metaKey || e.ctrlKey || e.altKey || view !== 'card') return
       const el = e.target as HTMLElement | null
       if (el && (el.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName))) return
+      if (desktop && (!el || !card.current?.contains(el))) return
       const box = card.current?.getBoundingClientRect()
-      if (!box || box.bottom < 0 || box.top > window.innerHeight) return
+      if (!box || !box.width || !box.height || box.bottom < 0 || box.top > window.innerHeight) return
       if (/^[1-5]$/.test(e.key) && (step.part === 'interests' || step.part === 'subjects')) {
         e.preventDefault()
         answer(Number(e.key))
@@ -191,10 +218,11 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
     ? t.q.stageDone(step.round) : undefined
   const itemText = (it: LikertItem) => t.q.items?.[it.id] ?? it.text
   const spoken = step.part === 'interests' ? itemText(step.item) : step.part === 'subjects' ? subjectLabel(step.key, locale) : step.part === 'grade' ? f.gradesTitle : label
+  const compact = desktop && view === 'card' && (step.part === 'interests' || step.part === 'subjects')
 
   // On a phone the card fills the small viewport (address bar shown, less the sticky header): it fits whether or not the browser bar folds away.
   return (
-    <div ref={card} className="card flex min-h-[calc(100svh-5.5rem)] scroll-mt-20 flex-col overflow-hidden sm:min-h-0">
+    <div ref={card} tabIndex={desktop ? 0 : undefined} role={desktop ? 'group' : undefined} aria-label={desktop ? label : undefined} aria-keyshortcuts={desktop && view === 'card' ? '1 2 3 4 5 ArrowLeft ArrowRight' : undefined} className="card flex min-h-[calc(100svh-5.5rem)] scroll-mt-20 flex-col overflow-hidden sm:min-h-0">
       <div className="flex items-center gap-2 bg-surface-2 px-3 pt-2.5">
         <button
           type="button"
@@ -224,10 +252,20 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
       </div>
       <p className="sr-only" aria-live="polite">{view === 'card' ? spoken : t.q.overview}</p>
 
-      <div className="flex flex-1 flex-col p-5 sm:min-h-[25rem] sm:p-8">
-        <div key={view === 'card' && (step.part === 'interests' || step.part === 'subjects') ? `card-${step.part}` : `${view}-${step.part}`} className="q-fade flex flex-1 flex-col">
+      <div className={`flex flex-1 flex-col p-5 sm:min-h-[25rem] ${compact ? 'sm:p-4' : 'sm:p-8'}`}>
+        <div key={view === 'card' && (step.part === 'interests' || step.part === 'subjects') ? `card-${step.part}` : `${view}-${step.part}`} className={`${compact ? '' : 'q-fade '}flex flex-1 flex-col`}>
           {view === 'overview' ? (
             <Overview steps={steps} answers={a} itemText={itemText} onPick={(i) => go(i)} />
+          ) : compact ? (
+            <DesktopQuestions
+              steps={steps} index={index} answers={a} itemText={itemText}
+              onAnswer={answer} onSelect={(i) => go(i)}
+              onFocusRow={(i) => { setIndex(i); setStepped(false) }}
+              extra={<>
+                <button type="button" onClick={step.part === 'subjects' ? notTaught : skip} className="font-semibold text-muted underline-offset-2 hover:underline">{step.part === 'subjects' ? t.q.notTaught : t.q.skip} →</button>
+                {enough && exit}
+              </>}
+            />
           ) : step.part === 'interests' ? (
             <Question
               prompt={t.q.hints.interests}
@@ -268,6 +306,70 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
             </div>
           )}
         </div>
+      </div>
+    </div>
+  )
+}
+
+/** Six questions share a scale. Answering keeps the rows still and moves only the current marker. */
+function DesktopQuestions({ steps, index, answers, itemText, onAnswer, onSelect, onFocusRow, extra }: {
+  steps: Step[]; index: number; answers: QuestionnaireAnswers; itemText: (it: LikertItem) => string
+  onAnswer: (value: number, index: number) => void; onSelect: (index: number) => void; onFocusRow: (index: number) => void; extra: ReactNode
+}) {
+  const { t, locale } = useSite()
+  const step = steps[index]
+  const first = steps.findIndex((s) => s.round === step.round)
+  const start = first + Math.floor((index - first) / DESKTOP_BLOCK) * DESKTOP_BLOCK
+  const rows = steps.slice(start, start + DESKTOP_BLOCK).filter((s) => s.round === step.round)
+  const labels = step.part === 'subjects' ? t.q.enjoyScale : t.q.likertInterest
+  const value = (s: Step) => s.part === 'interests' ? answers.interests?.[s.item.id] : s.part === 'subjects' ? answers.subjects?.[s.key]?.enjoy : undefined
+  const completed = rows.filter((s) => isLikert(value(s))).length
+  const columns = 'grid grid-cols-[minmax(0,1fr)_minmax(22rem,0.9fr)] items-center gap-5'
+  return (
+    <div data-question-block className="flex flex-1 flex-col">
+      <div className="mb-3 flex items-center justify-between gap-4">
+        <p className="text-sm font-semibold text-muted">{step.part === 'subjects' ? t.q.subjectAsk : t.q.hints.interests}</p>
+        <p className="text-xs font-semibold tabular-nums text-muted">{t.q.blockProgress(completed, rows.length)}</p>
+      </div>
+      <div className={`${columns} px-3 pb-2`} aria-hidden="true">
+        <span className="text-xs text-muted">{t.q.blockRange(start + 1, start + rows.length)}</span>
+        <div className="grid grid-cols-5 gap-2 text-center text-xs font-semibold text-muted">
+          {labels.map((label, i) => <span key={i}><kbd className="mb-1 block font-sans text-sm font-bold text-ink">{i + 1}</kbd>{label}</span>)}
+        </div>
+      </div>
+      <ol start={start + 1} className="divide-y divide-soft-line">
+        {rows.map((s, offset) => {
+          const at = start + offset
+          const active = at === index
+          const text = s.part === 'interests' ? itemText(s.item) : s.part === 'subjects' ? subjectLabel(s.key, locale) : ''
+          return (
+            <li key={at} aria-current={active ? 'step' : undefined} onFocusCapture={() => onFocusRow(at)} className={`${columns} min-h-13 rounded-lg border-l-[3px] py-1.5 pl-2.5 pr-3 ${active ? 'border-accent bg-accent-soft' : 'border-transparent'}`}>
+              <button type="button" onClick={() => onSelect(at)} className="flex items-center gap-3 text-left text-sm leading-snug">
+                <span aria-hidden="true" className={`w-5 shrink-0 text-center text-xs font-bold tabular-nums ${active ? 'text-accent' : 'text-muted'}`}>{at + 1}</span>
+                <span className="font-medium">{text}</span>
+              </button>
+              <div role="group" aria-label={text} className="grid grid-cols-5 gap-2">
+                {labels.map((label, i) => {
+                  const on = value(s) === i + 1
+                  return (
+                    <button
+                      key={i} type="button" aria-pressed={on} aria-label={`${i + 1} – ${label}`} title={label}
+                      onClick={(e) => { if (e.detail < 2) onAnswer(i + 1, at) }}
+                      className={`h-10 rounded-lg border-2 text-sm font-bold transition-colors ${on ? 'on-color border-line' : 'border-soft-line bg-surface hover:border-accent hover:bg-accent-soft'}`}
+                      style={on ? { background: COLOR[s.part] } : undefined}
+                    >{i + 1}</button>
+                  )
+                })}
+              </div>
+            </li>
+          )
+        })}
+      </ol>
+      <div className="mt-3 flex items-center justify-between gap-4 border-t border-soft-line pt-3">
+        <p className="text-xs text-muted">
+          <kbd className="rounded border border-soft-line bg-surface-2 px-1.5 py-0.5 font-sans font-bold text-ink">1–5</kbd> {t.q.desktopKeys}
+        </p>
+        <div className="flex shrink-0 items-center gap-4 text-sm">{extra}</div>
       </div>
     </div>
   )

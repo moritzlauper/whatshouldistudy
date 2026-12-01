@@ -16,6 +16,8 @@ import { isCurrentProgress, type ContentProgress } from './engine/content-analys
  */
 
 export interface State {
+  /** Local receipts for individually contributed snapshots. Cleared with the questionnaire. */
+  caseReceipts?: Record<string, { ticket: string; saved: boolean }>
   /** Preferences for the free job explorer, cleared together with the study profile. */
   workPrefs?: WorkPreferences
   /** Identifies the current YouTube import in this site's local IndexedDB record. */

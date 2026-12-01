@@ -144,15 +144,15 @@ export function StartView() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-36 pt-8 sm:px-6 sm:pt-12">
+    <div className="mx-auto max-w-6xl px-4 pb-36 pt-8 sm:px-6 sm:pt-12 lg:pt-6">
       {running && running.source !== 'github' && <ReadingOverlay running={running} />}
-      <h1 className="font-display text-4xl sm:text-6xl">
+      <h1 className="font-display text-4xl sm:text-6xl lg:text-5xl">
         <span className="hl">{t.start.title}</span>
       </h1>
       {/* Short on purpose: the first question should be on the first screen. The notice on validity stays on the result and in the manual. */}
-      <p className="mt-4 max-w-2xl text-lg text-muted">{t.start.lead}</p>
+      <p className="mt-4 max-w-2xl text-lg text-muted lg:mt-2 lg:text-base"><span className="lg:hidden">{t.start.lead}</span><span className="hidden lg:inline">{t.q.desktopLead}</span></p>
 
-      <section id={r.anchors.questionnaire} hidden={view !== 'questionnaire'} className="mt-7 scroll-mt-24 sm:mt-10">
+      <section id={r.anchors.questionnaire} hidden={view !== 'questionnaire'} className="mt-7 scroll-mt-24 sm:mt-10 lg:mt-6">
         <div ref={card}>
           <Questionnaire />
         </div>
