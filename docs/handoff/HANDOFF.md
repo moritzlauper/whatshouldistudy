@@ -2,6 +2,13 @@
 
 Für die nächste Person oder den nächsten Agenten, die hier weiterarbeiten. Zuerst `AGENTS.md` lesen, die Regeln dort gelten (Paywall nicht umgehen, Next.js-Doku in `node_modules/next/dist/docs/`).
 
+## Mathematiknote entfernt (1.12.2026)
+
+- Auf Wunsch des Inhabers: Ohne Schulstufe und Bildungsgang ist die Note nicht ausreichend eingeordnet. Sie änderte die Interessenrangliste ohnehin nicht. Die Notenfrage, Auswahl der Notenskala, sechste Etappe und Übersichtzeile sind entfernt; nach den 14 Schulfächern folgt direkt der Abschluss.
+- Auch Resultat und Beratung zeigen keine Notenkarte, Nachtrageaufforderung oder davon abgeleitete Machbarkeitshinweise mehr. Alte gespeicherte Noten werden ignoriert; neue Gesprächsprofile/JSON-Exporte lassen sie weg. Neue freiwillige Fallbeiträge setzen das bestehende Schemafeld `grades` auf `null`. Alte Fallformate bleiben lesbar. Interessenitems, Mindestantworten, Berechnung und Paywall sind unverändert.
+- Texte auf Einstieg, Erklärseiten und im Manual in DE/EN/FR/IT nachgeführt; Manifest, Pilotprotokoll und Evidenzlog aktualisiert. Beschreibungsversion `wsis-response-means-2026-12-01.1`, Interessen- und Scoringkennung unverändert.
+- Geprüft: TypeScript, Testsuite (372 bestanden, einer übersprungen), kompletter Desktop-Durchlauf mit 61 Antworten, direktes Ende nach dem letzten Fach auf Mobile mit/ohne alte Note, Zurück/Korrigieren, Übersicht, Neuladen und Resultat ohne Notenhinweise. Nicht veröffentlicht.
+
 ## Desktop-Fragebogen: Korrekturen ohne springende Markierung (1.12.2026)
 
 - Im Browser reproduziert: Jede Änderung in einem ausgefüllten Block rückte die Markierung um eine Zeile weiter; die letzte Zeile öffnete sogar den nächsten Block. Korrekturen und die erneute Auswahl desselben Werts bleiben jetzt in ihrer Zeile, auch bei Eingabe mit 1–5. Abgeschlossene Blöcke haben einen ausdrücklichen «Weiter»-Knopf.

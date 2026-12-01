@@ -22,6 +22,7 @@ test('case links all submitted item ratings, missing subjects and the actual fie
   assert.deepEqual(snapshot.fields.map(f => [f.id,f.score]),result.fields.map(f => [f.id,f.score]))
   const dirty = { ...answers, email: 'private', interests: { ...answers.interests, private: 5 } }
   assert.deepEqual(questionnaireCase(dirty,result,'de-CH',[],result),snapshot)
+  assert.equal(questionnaireCase({ ...answers, grades: { scale: 'ch', math: 'strong' } },result,'de-CH',[],result).grades, null, 'old browser grades are not contributed again')
   assert.ok(!('order' in snapshot))
   for (const bad of [{ token: 'private' }, { interests: { unknown: 3 } }, { grades: { scale:'constructor', math:'strong' } },
     { fields: snapshot.fields.slice(1) }, { fields: snapshot.fields.map(f=>({ ...f, evidence:'private' })) }, { filters: ['secret'] }]) {

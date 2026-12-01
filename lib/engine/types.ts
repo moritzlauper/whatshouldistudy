@@ -119,7 +119,7 @@ export interface QuestionnaireAnswers {
   order?: number
   /** How much each asked subject is enjoyed, 1..5. */
   subjects?: Partial<Record<SubjectKey, { enjoy?: number }>>
-  /** Actual school grades from the latest reports, on the scale named. */
+  /** Legacy data only: no longer asked, displayed or used in new profiles/contributions. */
   grades?: Grades
 }
 

@@ -36,6 +36,14 @@ Wichtigste Folgerungen aus den Volltexten:
 - Ein dreistufiges Passungssignal ohne Erklärung hatte keinen Effekt (Moore &
   Cruce, 2020, S. 398, 406).
 
+Änderung am 1.12.2026: Die Mathematiknote und die daraus abgeleiteten
+Machbarkeitshinweise wurden entfernt. Schulstufe und Bildungsgang waren nicht
+erfasst, und die Note änderte die Interessenrangliste nicht. Neue Fragebögen,
+Gesprächsprofile, lokale Exporte und Fallbeiträge verwenden keine Noten mehr.
+Die Beschreibungsversion ist `wsis-response-means-2026-12-01.1`; Interessenitems
+und Passungsberechnung bleiben unverändert. Dies ist eine Verfahrensänderung,
+kein empirischer Validierungsnachweis.
+
 Umgesetzt am 29.10.2026 (Versionen `wsis-subjects14-activities45-2026-10-29.1`,
 `wsis-basic-fit-2026-10-29.2`): Interessen als Freude an den 14 Schulfächern
 und 45 Tätigkeiten in 15 Bereichen ohne eigenes Schulfach, 12 davon mit den

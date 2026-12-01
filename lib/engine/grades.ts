@@ -1,14 +1,8 @@
-import type { Field } from '../taxonomy/fields.ts'
 import type { Grades } from './types.ts'
 
 /**
- * The maths grade, kept apart from the interest ranking. School grades
- * predict study grades far better than interest fit does (ρ = .46 against
- * .01 to .10; Trapmann et al., 2007; de Vries et al., 2024), and ability and
- * interest act largely independently. Only maths is asked, and only as a
- * band, as it is the one subject whose grade is worth a note for many fields
- * (Trapmann et al., 2007, ρ = .27). It is shown as a note on feasibility and
- * never enters the match.
+ * Legacy grade formats retained for older contributed cases and reports.
+ * The current questionnaire no longer asks grades or interprets feasibility.
  */
 
 export interface GradeScale {
@@ -59,17 +53,4 @@ export function bandRange(band: GradeBand, scale: GradeScaleId): [number, number
   const mid = s.pass + (s.best - s.pass) / 2
   const worst = s.best === s.max ? s.min : s.max
   return band === 'weak' ? [worst, s.pass] : band === 'sufficient' ? [s.pass, mid] : [mid, s.best]
-}
-
-/** How much a field must draw on maths before the maths grade is worth a note. */
-export const MATH_CENTRAL = 0.7
-
-/** What the maths grade says about one field. Descriptive only: no prediction of success, no effect on the ranking. */
-export function feasibility(field: Pick<Field, 'subjects'>, grades?: Grades | null): { math?: GradeBand } {
-  return grades?.math && (field.subjects.math ?? 0) >= MATH_CENTRAL ? { math: grades.math } : {}
-}
-
-/** The grading scale a site's visitors most likely know. */
-export function defaultGradeScale(site: string): GradeScaleId {
-  return site === 'ch' || site === 'de' || site === 'at' ? site : 'percent'
 }

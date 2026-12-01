@@ -19,8 +19,9 @@ Keine Normierung der Bevölkerung und keine Auswahl- oder Zulassungsdiagnostik.
   Tätigkeiten und mindestens zehn Fächer verlangen. Keine Ersetzung fehlender
   Werte. Der normale Produktmodus erlaubt zwei von drei je Bereich; diese
   abweichende Bedingung ist separat zu untersuchen.
-- Keine Persönlichkeitsfragen mehr. Der Bereich der letzten Mathematiknote wird
-  nur als Hinweis zur Machbarkeit gezeigt.
+- Keine Persönlichkeits- oder Notenfragen. Seit 1.12.2026 entfallen die
+  Mathematiknote und die davon abgeleiteten Machbarkeitshinweise, weil
+  Schulstufe und Bildungsgang nicht erfasst wurden.
 - Werte werden nicht erfragt; im Resultat dienen sie als Filter, den die
   Person setzt.
 - Keine persönlichen Exporte oder KI im ersten Messpilot. Ein späterer Test

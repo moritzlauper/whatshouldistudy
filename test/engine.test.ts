@@ -219,7 +219,7 @@ test('interest fit is profile shape only: the same shape at another level ranks 
   assert.deepEqual(rounded(high), rounded(low))
 })
 
-test('the maths grade informs and values filter: neither changes the fit', () => {
+test('legacy maths grades remain ignored and values filter without changing the fit', () => {
   const answers = careProfile()
   const plain = score({ summaries: [], answers })
   const more = score({ summaries: [], answers: { ...answers, grades: { scale: 'ch', math: 'weak' } } })
@@ -250,16 +250,14 @@ test('fields of similar fit form groups, alternatives come from other areas, rea
   assert.ok(physics.reasons.at(-1)!.k.endsWith('Low'), 'what does not fit comes last')
 })
 
-test('the maths grade gives a feasibility note for maths-heavy fields only', async () => {
-  const { feasibility, bandRange, cleanGrades } = await import('../lib/engine/grades.ts')
-  const { FIELD_BY_ID } = await import('../lib/taxonomy/fields.ts')
+test('legacy grade formats stay readable for older contributed cases', async () => {
+  const { bandRange, cleanGrades } = await import('../lib/engine/grades.ts')
   assert.deepEqual(bandRange('weak', 'ch'), [1, 4])
   assert.deepEqual(bandRange('sufficient', 'ch'), [4, 5])
   assert.deepEqual(bandRange('strong', 'ch'), [5, 6])
   assert.deepEqual(bandRange('strong', 'de'), [2.5, 1])
   assert.deepEqual(bandRange('weak', 'de'), [6, 4])
-  assert.equal(feasibility(FIELD_BY_ID.mathematics, { scale: 'ch', math: 'weak' }).math, 'weak')
-  assert.equal(feasibility(FIELD_BY_ID.psychology, { scale: 'ch', math: 'weak' }).math, undefined)
+  assert.deepEqual(cleanGrades({ scale: 'ch', math: 'weak' }), { scale: 'ch', math: 'weak' })
   assert.equal(cleanGrades({ scale: 'ch', math: 'great' }), null)
   assert.equal(cleanGrades({ scale: 'xx', math: 'weak' }), null)
 })

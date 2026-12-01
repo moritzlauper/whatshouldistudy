@@ -4,11 +4,11 @@
   "version": {
     "interests": "wsis-subjects14-activities45-2026-10-29.1",
     "scoring": "wsis-basic-fit-2026-10-29.2",
-    "description": "wsis-response-means-2026-10-14.1"
+    "description": "wsis-response-means-2026-12-01.1"
   },
   "sourceFiles": {
-    "lib/engine/questionnaire.ts": "1dddee0009e08f928a8cfc4eee2c854e246d4fba1778f9d2f0f72ee70dda3bf7",
-    "lib/engine/scoring.ts": "bac4f57787cbfe9aea66b0e93b0ef5e638cee59340d4476b26b43da595ea5113",
+    "lib/engine/questionnaire.ts": "08896a451e29b9ce156f2444fc8286223ce72840e262e7b20b6e034dc1e392bd",
+    "lib/engine/scoring.ts": "8a360ccac8e13747b90c0cd0af343be143f908d8ec17075bb6b3639584c11b41",
     "lib/engine/programme-fit.ts": "2c2cc65db25b2e21b2ae77737252d521ae593d0a5a3bf1537fe517b2eb710e14",
     "lib/engine/recency.ts": "b09f8d992ea59c21c64bb97f1dea97888104d69613f17f65e9d188e04bdb06d1",
     "lib/engine/topics.ts": "f4e33c10b99e7e8b80953ab314dc2edffa32fbcab6493ca50b69a91a96f6ee8e",
@@ -16,30 +16,30 @@
     "lib/engine/text.ts": "fca0b638b3efa81065ecdf200d90536f519cf0eaf4595baa8439835a4527e18f",
     "lib/engine/accumulate.ts": "054c22248955406b04e6a45c66767eace66b40e36b45c1fe98370bf46a6ebd3b",
     "lib/engine/music.ts": "7043532e27fb9672840b1b2a2f51624c7402b6210cd7e8628822d0108d625784",
-    "lib/engine/grades.ts": "3a8e1f5e95508501dd668f2629162410f96b27263f3db079db09a7f071b0d4d6",
+    "lib/engine/grades.ts": "35d9c290b13901d5ddb372e4e7bdbf11d06db4fa34fda6721ad805888324f341",
     "lib/taxonomy/fields.ts": "a15b86f2ca26ec86c51a1304fc1795ae030dc8b2f8aa9aa4196d5f7dd2c82f7d",
     "lib/taxonomy/field-onet.ts": "9f363f313f824aff831115d8a5a6f554e9f7da29d14cc334cc4dc2732bd8c943",
     "lib/taxonomy/onet-interests.ts": "4ed12b9eb884367a02b70436396e72cbfb42f65bae6c8a06fc7f1dc0326b8ab1",
-    "lib/assessment.ts": "ae9815f02b4ddbbc9973a916407b082524ec8b2ef205b4e098a461245a38c46d",
-    "lib/site/fit-text.ts": "461b2ffb2dff38f8693b19edc4b77b734b63f80b4d607ba08e71aef6a4f74942",
-    "app/ui/questionnaire-form.tsx": "a5982e1b4d76f16f51a1fc338083b5188aceee007812e5db7a41fd26c68cc66a",
-    "app/views/counselling.tsx": "08443cc5611e51db1b1d33e1ad8c398439ee410f5f5b1dc4a161a27ec28baa88",
-    "lib/site/assessment-text.ts": "7e58fba572137ef295d134c99a453d019de63216c9c6facff40e0f7c21b67fb4",
+    "lib/assessment.ts": "d4716e3ca25e21cd33809f9dd7e0dee4217ed62200100b1df4ad0bc65f413fad",
+    "lib/site/fit-text.ts": "9d6e376cde4052028d4698ec6887ea4118b7247e64b0e748bd9a9f114409aebe",
+    "app/ui/questionnaire-form.tsx": "1bcb3b9de50ddfb2866761e8b65ed150999cac635c23204dc48c52561dea6c45",
+    "app/views/counselling.tsx": "8d928aed33607ab4ea5e57126f4442ac520c4a799b0f00b7473575e1f1b481a4",
+    "lib/site/assessment-text.ts": "71fed288735573dab6687366739edc27154fa773d3af7a095f1abfb0d5b2c4e7",
     "lib/server/personal-fit.ts": "921d8f1682d2e29705a88237fb57934be0cf54263a17f9f9cc2c5816ab3f9353",
     "lib/server/content-analysis.ts": "2346175c2a220f57e14d80626303e8b94ce8fd8a88e7d156565d191bd186bcbc",
     "lib/engine/content-analysis.ts": "7c3abb2cc9124b9d113f3e21b8cee02548406aaa7da7bece23cbe78b019d7bb9",
     "lib/infomaniak.ts": "0e8dc79a22a718c2d94b5a0991b75e1b58b268e9d92dbfb68246b5e6e8893566",
-    "lib/site/dict.ts": "2c04a07c88554ac5e9d663b7c737e96c6960bfdf4a83fba06f672388b1927afa",
+    "lib/site/dict.ts": "12898fa27dc2afced2c4fd6cf150c577026e93e71d3737c24a7bf9fde9a2522c",
     "lib/site/regional.ts": "b890842a317d6d2c6803c3cd76248c75a55b16f6538ba5653155854d28b0dcfe"
   },
   "instruments": {
     "de-CH": {
-      "sha256": "20d7000f016a4163980d60de7869f1ca3dc431e79f58cfcfb79d4205bc97e432",
+      "sha256": "e88cd2222ad11e472541a59e89383c107c0d40609ebbfa53d95e86cb9ccb9a8d",
       "definition": {
         "version": {
           "interests": "wsis-subjects14-activities45-2026-10-29.1",
           "scoring": "wsis-basic-fit-2026-10-29.2",
-          "description": "wsis-response-means-2026-10-14.1"
+          "description": "wsis-response-means-2026-12-01.1"
         },
         "locale": "de-CH",
         "evidence": "cabin-net-items-and-own-items-translations-not-validated",
@@ -505,55 +505,16 @@
             }
           ],
           "interpretation": "enjoyment of each school subject; dimensions of the interest-fit profile correlation, matched to O*NET knowledge where a subject has its own area; at least 10 answered for a result"
-        },
-        "grades": {
-          "scales": {
-            "ch": {
-              "min": 1,
-              "max": 6,
-              "best": 6,
-              "pass": 4
-            },
-            "de": {
-              "min": 1,
-              "max": 6,
-              "best": 1,
-              "pass": 4
-            },
-            "at": {
-              "min": 1,
-              "max": 5,
-              "best": 1,
-              "pass": 4
-            },
-            "fr": {
-              "min": 0,
-              "max": 20,
-              "best": 20,
-              "pass": 10
-            },
-            "percent": {
-              "min": 0,
-              "max": 100,
-              "best": 100,
-              "pass": 50
-            }
-          },
-          "items": [
-            "math"
-          ],
-          "answer": "band: weak (below passing), sufficient (passing to halfway), strong (upper half)",
-          "interpretation": "Shown as a feasibility note for maths-heavy fields, never part of the ranking"
         }
       }
     },
     "de-DE": {
-      "sha256": "db3597063ea766a6e148f0c58ecf23fa7dc2e5b24479dea9f2072d421b4b06ee",
+      "sha256": "3dfb9053932cf5520fa90e70097c45ebff5434b5fa7b5a9708f5fa8a1db61aeb",
       "definition": {
         "version": {
           "interests": "wsis-subjects14-activities45-2026-10-29.1",
           "scoring": "wsis-basic-fit-2026-10-29.2",
-          "description": "wsis-response-means-2026-10-14.1"
+          "description": "wsis-response-means-2026-12-01.1"
         },
         "locale": "de-DE",
         "evidence": "cabin-net-items-and-own-items-translations-not-validated",
@@ -1019,55 +980,16 @@
             }
           ],
           "interpretation": "enjoyment of each school subject; dimensions of the interest-fit profile correlation, matched to O*NET knowledge where a subject has its own area; at least 10 answered for a result"
-        },
-        "grades": {
-          "scales": {
-            "ch": {
-              "min": 1,
-              "max": 6,
-              "best": 6,
-              "pass": 4
-            },
-            "de": {
-              "min": 1,
-              "max": 6,
-              "best": 1,
-              "pass": 4
-            },
-            "at": {
-              "min": 1,
-              "max": 5,
-              "best": 1,
-              "pass": 4
-            },
-            "fr": {
-              "min": 0,
-              "max": 20,
-              "best": 20,
-              "pass": 10
-            },
-            "percent": {
-              "min": 0,
-              "max": 100,
-              "best": 100,
-              "pass": 50
-            }
-          },
-          "items": [
-            "math"
-          ],
-          "answer": "band: weak (below passing), sufficient (passing to halfway), strong (upper half)",
-          "interpretation": "Shown as a feasibility note for maths-heavy fields, never part of the ranking"
         }
       }
     },
     "de-AT": {
-      "sha256": "0dc1b76df1885345bd0d2f7df307de22545814ce6e911f9e4b44f9e8ca0fc693",
+      "sha256": "80568882468ba83622b361d482f9c377dfcca08107cf47844ae8b960a4e2072f",
       "definition": {
         "version": {
           "interests": "wsis-subjects14-activities45-2026-10-29.1",
           "scoring": "wsis-basic-fit-2026-10-29.2",
-          "description": "wsis-response-means-2026-10-14.1"
+          "description": "wsis-response-means-2026-12-01.1"
         },
         "locale": "de-AT",
         "evidence": "cabin-net-items-and-own-items-translations-not-validated",
@@ -1533,55 +1455,16 @@
             }
           ],
           "interpretation": "enjoyment of each school subject; dimensions of the interest-fit profile correlation, matched to O*NET knowledge where a subject has its own area; at least 10 answered for a result"
-        },
-        "grades": {
-          "scales": {
-            "ch": {
-              "min": 1,
-              "max": 6,
-              "best": 6,
-              "pass": 4
-            },
-            "de": {
-              "min": 1,
-              "max": 6,
-              "best": 1,
-              "pass": 4
-            },
-            "at": {
-              "min": 1,
-              "max": 5,
-              "best": 1,
-              "pass": 4
-            },
-            "fr": {
-              "min": 0,
-              "max": 20,
-              "best": 20,
-              "pass": 10
-            },
-            "percent": {
-              "min": 0,
-              "max": 100,
-              "best": 100,
-              "pass": 50
-            }
-          },
-          "items": [
-            "math"
-          ],
-          "answer": "band: weak (below passing), sufficient (passing to halfway), strong (upper half)",
-          "interpretation": "Shown as a feasibility note for maths-heavy fields, never part of the ranking"
         }
       }
     },
     "en": {
-      "sha256": "c7e8ddf37abde2a4006d4e247ad512742b2755297f53e4280a3ec4f3e35e006e",
+      "sha256": "4d19e2cb793515132aac853773e725fa97c9500f469b3a93ffcd09e04116072b",
       "definition": {
         "version": {
           "interests": "wsis-subjects14-activities45-2026-10-29.1",
           "scoring": "wsis-basic-fit-2026-10-29.2",
-          "description": "wsis-response-means-2026-10-14.1"
+          "description": "wsis-response-means-2026-12-01.1"
         },
         "locale": "en",
         "evidence": "cabin-net-items-and-own-items-translations-not-validated",
@@ -2047,55 +1930,16 @@
             }
           ],
           "interpretation": "enjoyment of each school subject; dimensions of the interest-fit profile correlation, matched to O*NET knowledge where a subject has its own area; at least 10 answered for a result"
-        },
-        "grades": {
-          "scales": {
-            "ch": {
-              "min": 1,
-              "max": 6,
-              "best": 6,
-              "pass": 4
-            },
-            "de": {
-              "min": 1,
-              "max": 6,
-              "best": 1,
-              "pass": 4
-            },
-            "at": {
-              "min": 1,
-              "max": 5,
-              "best": 1,
-              "pass": 4
-            },
-            "fr": {
-              "min": 0,
-              "max": 20,
-              "best": 20,
-              "pass": 10
-            },
-            "percent": {
-              "min": 0,
-              "max": 100,
-              "best": 100,
-              "pass": 50
-            }
-          },
-          "items": [
-            "math"
-          ],
-          "answer": "band: weak (below passing), sufficient (passing to halfway), strong (upper half)",
-          "interpretation": "Shown as a feasibility note for maths-heavy fields, never part of the ranking"
         }
       }
     },
     "fr-CH": {
-      "sha256": "f9a05b7fa3e7480deed705d30cbbd43514bcd9c489e5a135df3f4ea52eb8ee0f",
+      "sha256": "819d0fa2a860062ab526227f94f7130fd998c7956ee65549d20ad5feb070fb04",
       "definition": {
         "version": {
           "interests": "wsis-subjects14-activities45-2026-10-29.1",
           "scoring": "wsis-basic-fit-2026-10-29.2",
-          "description": "wsis-response-means-2026-10-14.1"
+          "description": "wsis-response-means-2026-12-01.1"
         },
         "locale": "fr-CH",
         "evidence": "cabin-net-items-and-own-items-translations-not-validated",
@@ -2561,55 +2405,16 @@
             }
           ],
           "interpretation": "enjoyment of each school subject; dimensions of the interest-fit profile correlation, matched to O*NET knowledge where a subject has its own area; at least 10 answered for a result"
-        },
-        "grades": {
-          "scales": {
-            "ch": {
-              "min": 1,
-              "max": 6,
-              "best": 6,
-              "pass": 4
-            },
-            "de": {
-              "min": 1,
-              "max": 6,
-              "best": 1,
-              "pass": 4
-            },
-            "at": {
-              "min": 1,
-              "max": 5,
-              "best": 1,
-              "pass": 4
-            },
-            "fr": {
-              "min": 0,
-              "max": 20,
-              "best": 20,
-              "pass": 10
-            },
-            "percent": {
-              "min": 0,
-              "max": 100,
-              "best": 100,
-              "pass": 50
-            }
-          },
-          "items": [
-            "math"
-          ],
-          "answer": "band: weak (below passing), sufficient (passing to halfway), strong (upper half)",
-          "interpretation": "Shown as a feasibility note for maths-heavy fields, never part of the ranking"
         }
       }
     },
     "it-CH": {
-      "sha256": "c7affd7958540c8ab7687f96f0f119007c8c89193cc4982a0da2adfb8dd3a71c",
+      "sha256": "a764b37380f8b340b206dc19828e881c47e15cd679de22db5d7ff4325c071748",
       "definition": {
         "version": {
           "interests": "wsis-subjects14-activities45-2026-10-29.1",
           "scoring": "wsis-basic-fit-2026-10-29.2",
-          "description": "wsis-response-means-2026-10-14.1"
+          "description": "wsis-response-means-2026-12-01.1"
         },
         "locale": "it-CH",
         "evidence": "cabin-net-items-and-own-items-translations-not-validated",
@@ -3075,45 +2880,6 @@
             }
           ],
           "interpretation": "enjoyment of each school subject; dimensions of the interest-fit profile correlation, matched to O*NET knowledge where a subject has its own area; at least 10 answered for a result"
-        },
-        "grades": {
-          "scales": {
-            "ch": {
-              "min": 1,
-              "max": 6,
-              "best": 6,
-              "pass": 4
-            },
-            "de": {
-              "min": 1,
-              "max": 6,
-              "best": 1,
-              "pass": 4
-            },
-            "at": {
-              "min": 1,
-              "max": 5,
-              "best": 1,
-              "pass": 4
-            },
-            "fr": {
-              "min": 0,
-              "max": 20,
-              "best": 20,
-              "pass": 10
-            },
-            "percent": {
-              "min": 0,
-              "max": 100,
-              "best": 100,
-              "pass": 50
-            }
-          },
-          "items": [
-            "math"
-          ],
-          "answer": "band: weak (below passing), sufficient (passing to halfway), strong (upper half)",
-          "interpretation": "Shown as a feasibility note for maths-heavy fields, never part of the ranking"
         }
       }
     }

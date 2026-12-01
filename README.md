@@ -601,10 +601,12 @@ optional **contribute this case** action. It submits one snapshot of the current
 and the calculated field ranking, including any active value filters. Opening an old or shared
 result does not submit it. The separate counselling flow remains local. A case contains
 the answered item IDs and their 1–5 ratings (missing key = unanswered), subject ratings,
-optional maths grade band and scale, display locale, instrument/scoring versions,
+display locale, instrument/scoring versions,
 RIASEC scores in R/I/A/S/E/C order, code, source basis, quality indicators and the ordered
 fields with displayed scores and fit tiers. Import contents, payment details, names, the
-random questionnaire order seed and network identifiers are excluded. A random receipt
+random questionnaire order seed and network identifiers are excluded. Since 1 December 2026,
+school grades are no longer asked or displayed; new cases keep the legacy `grades` field
+as `null` and do not copy grades from older browser profiles. A random receipt
 deduplicates retries of a contribution. Distinct complete or edited snapshots are cases,
 not verified unique people. This voluntary sample is not a representative validation study.
 

@@ -4,11 +4,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalS
 import type { ReactNode } from 'react'
 import type { QuestionnaireAnswers } from '@/lib/engine/types.ts'
 import { instrumentText } from '@/lib/site/assessment-text.ts'
-import { bandText, fitText } from '@/lib/site/fit-text.ts'
 import { ASKED_SUBJECTS, interestList, isLikert, newOrderSeed, questionnaireReady } from '@/lib/engine/questionnaire.ts'
 import type { LikertItem } from '@/lib/engine/questionnaire.ts'
-import { GRADE_BANDS, GRADE_SCALE_IDS, defaultGradeScale } from '@/lib/engine/grades.ts'
-import type { GradeScaleId } from '@/lib/engine/grades.ts'
 import type { SubjectKey } from '@/lib/taxonomy/fields.ts'
 import { subjectLabel } from '@/lib/site/labels.ts'
 import { useSite } from './site-context.tsx'
@@ -25,9 +22,7 @@ import { useSite } from './site-context.tsx'
 type Step =
   | { part: 'interests'; item: LikertItem; round: number }
   | { part: 'subjects'; key: SubjectKey; round: number }
-  | { part: 'grade'; round: number }
   | { part: 'done'; round: number }
-type Grades = QuestionnaireAnswers['grades']
 
 /** Rounds of about a dozen questions, each with its own segment of the bar. */
 const ROUND = 12
@@ -44,7 +39,7 @@ function subscribeDesktop(change: () => void) {
 }
 /** About four seconds a question, for the time still to go. */
 const SECONDS_PER_STEP = 4
-const COLOR = { interests: 'var(--pink)', subjects: 'var(--lime)', grade: 'var(--sky)', done: 'var(--lime)' } as const
+const COLOR = { interests: 'var(--pink)', subjects: 'var(--lime)', done: 'var(--lime)' } as const
 
 function buildSteps(interests: LikertItem[]): Step[] {
   const rounds = Math.ceil(interests.length / ROUND)
@@ -53,8 +48,7 @@ function buildSteps(interests: LikertItem[]): Step[] {
   return [
     ...interests.map((item, i) => ({ part: 'interests' as const, item, round: Math.floor(i / size) })),
     ...ASKED_SUBJECTS.map((key) => ({ part: 'subjects' as const, key, round: rounds })),
-    { part: 'grade' as const, round: rounds + 1 },
-    { part: 'done' as const, round: rounds + 2 },
+    { part: 'done' as const, round: rounds + 1 },
   ]
 }
 
@@ -82,7 +76,6 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
   exit?: ReactNode
 }) {
   const { t, locale } = useSite()
-  const f = fitText(locale)
   const desktop = useSyncExternalStore(subscribeDesktop, desktopSnapshot, serverDesktopSnapshot)
   // Each person gets an item order of their own before the first answer.
   useEffect(() => {
@@ -197,11 +190,6 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
     if (desktop && answered(step)) go(index)
     else go(index + 1, true)
   }
-  const pickGrade = (g: Grades) => {
-    if (lock.current) return
-    onChange({ ...a, grades: g })
-    later(index + 1)
-  }
 
   // Keys 1 to 5 answer, the arrows go back and on; only while the card is on screen and nothing else has the keyboard.
   useEffect(() => {
@@ -237,19 +225,19 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
     const size = items.length
     const position = index >= first + size ? 1 : index <= first ? 0 : (index - first) / size
     // Reviewing an old answer changes focus, not the number of completed answers.
-    const fill = desktop ? steps[first].part === 'grade' ? (a.grades ? 1 : position) : items.filter(answered).length / size : position
+    const fill = desktop ? items.filter(answered).length / size : position
     return { r, color: COLOR[steps[first].part], fill }
   })
   const left = steps.slice(desktop ? 0 : index).filter((s) => (s.part === 'interests' || s.part === 'subjects') && !answered(s)).length
   const minutes = Math.max(1, Math.ceil((left * SECONDS_PER_STEP) / 60))
-  // The stages are the segments of the bar; the header names the part and, below it, «Etappe 2 von 6 · noch etwa 4 Min.».
-  const part = step.part === 'interests' ? t.q.tabs.interests : step.part === 'subjects' ? t.q.tabs.subjects : f.gradesCard
+  // The stages are the segments of the bar; the header names the part and its remaining time.
+  const part = step.part === 'interests' ? t.q.tabs.interests : t.q.tabs.subjects
   const label = step.part === 'done' ? (enough ? t.q.doneTitle : t.q.almost) : part
   // Arriving at a new stage: a short note that the last one is done, without a screen of its own to click away.
   const cheer = stepped && step.part !== 'done' && step.round > 0 && index === steps.findIndex((s) => s.round === step.round)
     ? t.q.stageDone(step.round) : undefined
   const itemText = (it: LikertItem) => t.q.items?.[it.id] ?? it.text
-  const spoken = step.part === 'interests' ? itemText(step.item) : step.part === 'subjects' ? subjectLabel(step.key, locale) : step.part === 'grade' ? f.gradesTitle : label
+  const spoken = step.part === 'interests' ? itemText(step.item) : step.part === 'subjects' ? subjectLabel(step.key, locale) : label
   const compact = desktop && view === 'card' && (step.part === 'interests' || step.part === 'subjects')
 
   // On a phone the card fills the small viewport (address bar shown, less the sticky header): it fits whether or not the browser bar folds away.
@@ -324,8 +312,6 @@ export function QuestionnaireForm({ answers: a, onChange, seed = true, ready, do
                 {enough && exit ? exit : <span className="hidden text-xs text-muted sm:inline">{t.q.keys}</span>}
               </>}
             />
-          ) : step.part === 'grade' ? (
-            <GradeStep answers={a} onPick={pickGrade} />
           ) : (
             <div className="flex flex-1 flex-col items-start justify-center gap-4">
               <div className="text-5xl" aria-hidden="true">{enough ? '🎉' : '✍️'}</div>
@@ -359,13 +345,23 @@ function DesktopQuestions({ steps, index, answers, skipped, itemText, onAnswer, 
   const columns = 'grid grid-cols-[minmax(0,1fr)_minmax(22rem,0.9fr)] items-center gap-5'
   return (
     <div data-question-block className="flex flex-1 flex-col">
-      <div className="mb-3 flex items-center justify-between gap-4">
-        <p className="text-sm font-semibold text-muted">{step.part === 'subjects' ? t.q.subjectAsk : t.q.hints.interests}</p>
+      <div className={`${start === 0 ? 'mb-2' : 'mb-3'} flex items-center justify-between gap-4`}>
+        {start === 0 ? (
+          <div className="flex items-center gap-3 text-accent">
+            <p className="text-sm font-bold">{t.q.keyboardStart}</p>
+            <span className="flex shrink-0 gap-1" aria-hidden="true">
+              {[1, 2, 3, 4, 5].map((n) => <kbd key={n} className="flex h-6 w-6 items-center justify-center rounded-md border border-accent/40 bg-accent-soft font-sans text-sm font-bold shadow-[0_2px_0_var(--accent)]">{n}</kbd>)}
+            </span>
+          </div>
+        ) : <p className="text-sm font-semibold text-muted">{step.part === 'subjects' ? t.q.subjectAsk : t.q.hints.interests}</p>}
         <p className="text-xs font-semibold tabular-nums text-muted">{t.q.blockProgress(completed, rows.length)}</p>
       </div>
-      <div className={`${columns} px-3 pb-2`} aria-hidden="true">
-        <span className="text-xs text-muted">{t.q.blockRange(start + 1, start + rows.length)}</span>
-        <div className="grid grid-cols-5 gap-2 text-center text-xs font-semibold text-muted">
+      <div className={`${columns} px-3 pb-2`}>
+        <div>
+          {start === 0 && <p className="text-sm font-semibold text-muted">{t.q.hints.interests}</p>}
+          <span className="text-xs text-muted">{t.q.blockRange(start + 1, start + rows.length)}</span>
+        </div>
+        <div className="grid grid-cols-5 gap-2 text-center text-xs font-semibold text-muted" aria-hidden="true">
           {labels.map((label, i) => <span key={i}><kbd className="mb-1 block font-sans text-sm font-bold text-ink">{i + 1}</kbd>{label}</span>)}
         </div>
       </div>
@@ -452,37 +448,9 @@ function Question({ prompt, text, labels, value, color, onAnswer, extra }: {
   )
 }
 
-/** The band of the last maths grade, on the scale the person knows; kept out of the ranking. */
-function GradeStep({ answers, onPick }: { answers: QuestionnaireAnswers; onPick: (g: Grades) => void }) {
-  const { locale, site, intl } = useSite()
-  const f = fitText(locale)
-  const [scale, setScale] = useState<GradeScaleId>(answers.grades?.scale ?? defaultGradeScale(site))
-  // Another scale means another band: nothing is chosen there until it is picked.
-  const chosen = answers.grades?.scale === scale ? answers.grades.math : undefined
-  return (
-    <div className="flex flex-1 flex-col">
-      <h3 className="text-balance font-display text-[1.45rem] leading-tight sm:text-4xl">{f.gradesTitle}</h3>
-      <p className="mt-2 text-sm text-muted">{f.gradesHint}</p>
-      <label className="mt-4 flex flex-wrap items-center gap-2 text-sm text-muted">
-        {f.scale}
-        <select value={scale} onChange={(e) => setScale(e.target.value as GradeScaleId)} className="input py-1">
-          {GRADE_SCALE_IDS.map((id) => <option key={id} value={id}>{f.scales[id]}</option>)}
-        </select>
-      </label>
-      <div className="mt-auto grid gap-2 pt-6 sm:grid-cols-4" role="radiogroup" aria-label={f.gradesTitle}>
-        {GRADE_BANDS.map((band) => (
-          <Choice key={band} label={f.bands[band]} sub={bandText(band, scale, intl)} on={chosen === band} color={COLOR.grade} onClick={() => onPick({ scale, math: band })} />
-        ))}
-        <Choice label={f.unknown} on={false} color={COLOR.grade} onClick={() => onPick(undefined)} />
-      </div>
-    </div>
-  )
-}
-
 /** Every question with its answer, to look over and to jump back to; the notes on the instrument live here, not in the way. */
 function Overview({ steps, answers, itemText, onPick }: { steps: Step[]; answers: QuestionnaireAnswers; itemText: (it: LikertItem) => string; onPick: (i: number) => void }) {
-  const { t, locale, intl } = useSite()
-  const f = fitText(locale)
+  const { t, locale } = useSite()
   const info = instrumentText(locale)
   const row = (i: number, text: string, value: string | undefined) => (
     <li key={i}>
@@ -492,7 +460,6 @@ function Overview({ steps, answers, itemText, onPick }: { steps: Step[]; answers
       </button>
     </li>
   )
-  const grade = answers.grades
   return (
     <div>
       <h3 className="font-display text-2xl">{t.q.tabs.interests}</h3>
@@ -504,9 +471,6 @@ function Overview({ steps, answers, itemText, onPick }: { steps: Step[]; answers
       <p className="mt-1 text-xs text-muted">{info.subjects}</p>
       <ol className="mt-2 divide-y-2 divide-soft-line">
         {steps.map((s, i) => (s.part === 'subjects' ? row(i, subjectLabel(s.key, locale), answers.subjects?.[s.key]?.enjoy?.toString()) : null))}
-      </ol>
-      <ol className="mt-6 divide-y-2 divide-soft-line">
-        {steps.map((s, i) => (s.part === 'grade' ? row(i, f.gradesTitle, grade ? `${f.bands[grade.math]} (${bandText(grade.math, grade.scale, intl)})` : undefined) : null))}
       </ol>
     </div>
   )

@@ -35,8 +35,8 @@ import { ASSESSMENT_VERSION } from './assessment-version.ts'
  * than RIASEC fit (Chu et al., 2025), the profile correlation is the best
  * single interpretable fit index, and distance measures add next to nothing
  * (Granillo-Velasquez et al., 2025). Everything else stays out of the number:
- * grades are a separate note on feasibility (grades.ts), values a filter the
- * person sets (`offers`), and data from exports appear as evidence only.
+ * values are a filter the person sets (`offers`), and data from exports
+ * appear as evidence only. Legacy school grades are ignored.
  *
  * Without the interest questions the data lead. That mode is an experiment,
  * labelled as such, with low confidence.
@@ -277,7 +277,7 @@ export function score(input: ScoreInput): Results {
   const musicSource = summaries.find((s) => s.music)
   if (musicSource?.music) big5 = { O: 0, C: 0, E: 0, A: 0, N: 0, ...musicBig5(musicSource.music) }
 
-  // Subjects: how much each is enjoyed, -1..1. Ability is the grades' part, shown separately.
+  // Subjects: how much each is enjoyed, -1..1; no assessment of ability.
   const subj: Partial<Record<string, number>> = {}
   for (const k of SUBJECT_KEYS) {
     const e = answers.subjects?.[k]?.enjoy

@@ -1,25 +1,8 @@
-import { bandRange } from '../engine/grades.ts'
-import type { GradeBand, GradeScaleId } from '../engine/grades.ts'
 import type { Locale } from './config.ts'
 
-/** Texts for the maths grade, groups of similar fit and the values filter, which are kept apart from the ranking. */
+/** Texts for interest profiles, groups of similar fit and the optional values filter. */
 const copy = {
   de: {
-    gradesTitle: 'Deine letzte Mathematiknote',
-    gradesHint: 'Ungefähr reicht. Die Note verändert die Rangliste nicht. Sie erscheint bei Fächern mit viel Mathematik als Hinweis zur Machbarkeit.',
-    scale: 'Notenskala',
-    scales: { ch: 'Schweiz (6 = beste)', de: 'Deutschland (1 = beste)', at: 'Österreich (1 = beste)', fr: 'Von 20 Punkten', percent: 'Prozent' } as Record<GradeScaleId, string>,
-    bands: { weak: 'Unter genügend', sufficient: 'Genügend bis gut', strong: 'Gut bis sehr gut' } as Record<GradeBand, string>,
-    unknown: 'Weiss nicht',
-    gradesCard: 'Mathematiknote',
-    gradesWhy: 'Schulnoten sagen Studiennoten deutlich besser voraus als Interessen. Deshalb steht die Note hier getrennt und verändert die Rangliste nicht.',
-    gradesMissing: 'Gib im Fragebogen unter «Schulfächer» an, in welchem Bereich deine letzte Mathematiknote lag. Dann siehst du bei Fächern mit viel Mathematik einen Hinweis zur Machbarkeit.',
-    math: {
-      strong: 'Mathematik ist hier zentral. Deine Mathematiknote ist dafür eine gute Grundlage.',
-      sufficient: 'Mathematik ist hier zentral. Schau dir die Anforderungen im ersten Jahr und allfällige Vorkurse genau an.',
-      weak: 'Mathematik ist hier zentral, und deine Mathematiknote liegt unter genügend. Schau dir die Anforderungen und Vorkurse genau an, bevor du dich entscheidest.',
-    } as Record<GradeBand, string>,
-    feasibility: 'Machbarkeit',
     review: 'Fragen nochmals durchgehen',
     tier: (n: number) => `Gruppe ${n}`,
     tierNote: 'Fächer in derselben Gruppe liegen weniger als 5 Punkte auseinander. Ihre Reihenfolge ist keine echte Rangfolge.',
@@ -42,21 +25,6 @@ const copy = {
     nextSteps: 'Wie weiter: Infotage und Probevorlesungen besuchen, fachspezifische Self-Assessments der Hochschulen machen und den Fragebogen in einigen Monaten wiederholen. Interessen verändern sich bis etwa 18 noch deutlich.',
   },
   en: {
-    gradesTitle: 'Your last maths grade',
-    gradesHint: 'Roughly is enough. The grade does not change the ranking. It appears as a note on feasibility for fields with a lot of maths.',
-    scale: 'Grading scale',
-    scales: { ch: 'Switzerland (6 = best)', de: 'Germany (1 = best)', at: 'Austria (1 = best)', fr: 'Out of 20', percent: 'Percent' } as Record<GradeScaleId, string>,
-    bands: { weak: 'Below a pass', sufficient: 'Pass to good', strong: 'Good to excellent' } as Record<GradeBand, string>,
-    unknown: 'Not sure',
-    gradesCard: 'Maths grade',
-    gradesWhy: 'School grades predict study grades far better than interests do. That is why the grade stands apart here and does not change the ranking.',
-    gradesMissing: 'Say in the questionnaire under «School subjects» which range your last maths grade was in, to see a note on feasibility for fields with a lot of maths.',
-    math: {
-      strong: 'Maths is central here. Your maths grade is a good basis for it.',
-      sufficient: 'Maths is central here. Look closely at the first-year requirements and any preparatory courses.',
-      weak: 'Maths is central here, and your maths grade is below a pass. Look closely at the requirements and preparatory courses before you decide.',
-    } as Record<GradeBand, string>,
-    feasibility: 'Feasibility',
     review: 'Go through the questions again',
     tier: (n: number) => `Group ${n}`,
     tierNote: 'Fields in the same group are less than 5 points apart. Their order is no real ranking.',
@@ -79,21 +47,6 @@ const copy = {
     nextSteps: 'Next steps: go to open days and trial lectures, take the universities’ subject-specific self-assessments, and repeat the questionnaire in a few months. Interests still change markedly until about 18.',
   },
   fr: {
-    gradesTitle: 'Ta dernière note de maths',
-    gradesHint: 'Une idée approximative suffit. La note ne change pas le classement. Elle apparaît comme indication de faisabilité dans les domaines avec beaucoup de maths.',
-    scale: 'Échelle de notes',
-    scales: { ch: 'Suisse (6 = meilleure)', de: 'Allemagne (1 = meilleure)', at: 'Autriche (1 = meilleure)', fr: 'Sur 20', percent: 'Pourcentage' } as Record<GradeScaleId, string>,
-    bands: { weak: 'Insuffisante', sufficient: 'Suffisante à bonne', strong: 'Bonne à excellente' } as Record<GradeBand, string>,
-    unknown: 'Je ne sais pas',
-    gradesCard: 'Note de maths',
-    gradesWhy: 'Les notes scolaires prédisent bien mieux les notes d’études que les intérêts. C’est pourquoi la note figure ici à part et ne change pas le classement.',
-    gradesMissing: 'Indique dans le questionnaire, sous « Matières », dans quelle plage se situait ta dernière note de maths. Tu verras alors une indication de faisabilité dans les domaines avec beaucoup de maths.',
-    math: {
-      strong: 'Les maths sont centrales ici. Ta note de maths est une bonne base.',
-      sufficient: 'Les maths sont centrales ici. Regarde de près les exigences de la première année et les éventuels cours préparatoires.',
-      weak: 'Les maths sont centrales ici et ta note de maths est insuffisante. Regarde de près les exigences et les cours préparatoires avant de décider.',
-    } as Record<GradeBand, string>,
-    feasibility: 'Faisabilité',
     review: 'Reprendre les questions',
     tier: (n: number) => `Groupe ${n}`,
     tierNote: 'Les domaines d’un même groupe sont à moins de 5 points les uns des autres. Leur ordre n’est pas un vrai classement.',
@@ -116,21 +69,6 @@ const copy = {
     nextSteps: 'Et ensuite : va aux journées d’information et aux cours d’essai, fais les auto-évaluations spécifiques des hautes écoles et refais le questionnaire dans quelques mois. Les intérêts évoluent encore nettement jusque vers 18 ans.',
   },
   it: {
-    gradesTitle: 'Il tuo ultimo voto di matematica',
-    gradesHint: 'Basta un’idea approssimativa. Il voto non cambia la classifica. Compare come indicazione sulla fattibilità nelle aree con molta matematica.',
-    scale: 'Scala dei voti',
-    scales: { ch: 'Svizzera (6 = migliore)', de: 'Germania (1 = migliore)', at: 'Austria (1 = migliore)', fr: 'Su 20', percent: 'Percentuale' } as Record<GradeScaleId, string>,
-    bands: { weak: 'Insufficiente', sufficient: 'Da sufficiente a buono', strong: 'Da buono a ottimo' } as Record<GradeBand, string>,
-    unknown: 'Non so',
-    gradesCard: 'Voto di matematica',
-    gradesWhy: 'I voti scolastici predicono i voti universitari molto meglio degli interessi. Per questo il voto compare qui a parte e non cambia la classifica.',
-    gradesMissing: 'Indica nel questionario, sotto «Materie», in quale fascia era il tuo ultimo voto di matematica. Vedrai così un’indicazione sulla fattibilità nelle aree con molta matematica.',
-    math: {
-      strong: 'Qui la matematica è centrale. Il tuo voto di matematica è una buona base.',
-      sufficient: 'Qui la matematica è centrale. Guarda bene i requisiti del primo anno e gli eventuali corsi preparatori.',
-      weak: 'Qui la matematica è centrale e il tuo voto di matematica è insufficiente. Guarda bene i requisiti e i corsi preparatori prima di decidere.',
-    } as Record<GradeBand, string>,
-    feasibility: 'Fattibilità',
     review: 'Riprendi le domande',
     tier: (n: number) => `Gruppo ${n}`,
     tierNote: 'Le aree dello stesso gruppo distano meno di 5 punti. Il loro ordine non è una vera classifica.',
@@ -155,10 +93,3 @@ const copy = {
 }
 
 export const fitText = (locale: Locale) => copy[locale.startsWith('de') ? 'de' : locale.startsWith('fr') ? 'fr' : locale.startsWith('it') ? 'it' : 'en']
-
-/** A band's grade range on its scale, worst grade first: «unter 4», «4–5», «5–6» in Swiss notation. */
-export function bandText(band: GradeBand, scale: GradeScaleId, intl: string): string {
-  const fmt = (x: number) => x.toLocaleString(intl, { maximumFractionDigits: 1 })
-  const [from, to] = bandRange(band, scale)
-  return `${fmt(from)}–${fmt(to)}`
-}

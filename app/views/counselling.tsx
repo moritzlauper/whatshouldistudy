@@ -11,16 +11,16 @@ import { basicLabel } from '@/lib/site/basic-labels.ts'
 import { riasecLabel, subjectLabel } from '@/lib/site/labels.ts'
 import { withBase } from '@/lib/site.ts'
 import { instrumentText } from '@/lib/site/assessment-text.ts'
-import { bandText, fitText } from '@/lib/site/fit-text.ts'
+import { fitText } from '@/lib/site/fit-text.ts'
 import { professionalText } from '@/lib/site/professional-text.ts'
 import { QuestionnaireForm } from '../ui/questionnaire-form.tsx'
 import { useSite } from '../ui/site-context.tsx'
 
 /** No store, server requests, imports, personal AI or automatic research collection. */
 export function CounsellingView() {
-  const { locale, r, t, conf, intl } = useSite()
+  const { locale, r, t, conf } = useSite()
   const text = instrumentText(locale)
-  const grade = fitText(locale)
+  const fit = fitText(locale)
   const info = professionalText(locale)
   const [answers, setAnswers] = useState<QuestionnaireAnswers>({})
   const [stage, setStage] = useState<'intro' | 'answers' | 'profile' | 'ended'>('intro')
@@ -83,15 +83,11 @@ export function CounsellingView() {
       {profile.flags.responsePattern && <p className="mt-3 font-semibold">{text.attention}</p>}
       <h2 className="mt-6 font-display text-2xl">{t.q.tabs.interests}</h2>
       <dl className="mt-3 grid gap-3 sm:grid-cols-2">{RIASEC_KEYS.map((key, i) => <div key={key} className="card-sm flex justify-between gap-4 p-4"><dt>{riasecLabel(key, locale).name}</dt><dd className="whitespace-nowrap font-bold">{value(profile.interestMeans[i])}</dd></div>)}</dl>
-      <h3 className="mt-5 font-bold">{grade.basicTitle}</h3>
+      <h3 className="mt-5 font-bold">{fit.basicTitle}</h3>
       <dl className="mt-3 grid gap-3 sm:grid-cols-2">{BASIC_KEYS.map(key => <div key={key} className="card-sm flex justify-between gap-4 p-4"><dt>{basicLabel(key, locale)}</dt><dd className="whitespace-nowrap font-bold">{value(profile.basicMeans[key])}</dd></div>)}</dl>
       {!!Object.keys(profile.subjects ?? {}).length && <>
         <h2 className="mt-6 font-display text-2xl">{t.q.tabs.subjects}</h2><p className="mt-2 text-sm text-muted">{text.subjects}</p>
         <ul className="mt-3 space-y-2">{ASKED_SUBJECTS.filter(key => profile.subjects?.[key]).map(key => <li key={key}><strong>{subjectLabel(key, locale)}</strong>: {t.q.enjoyHead} {profile.subjects?.[key]?.enjoy ?? '—'} / 5</li>)}</ul>
-      </>}
-      {profile.grades && <>
-        <h2 className="mt-6 font-display text-2xl">{grade.gradesCard}</h2><p className="mt-2 text-sm text-muted">{grade.gradesWhy}</p>
-        <p className="mt-3">{grade.bands[profile.grades.math]} ({bandText(profile.grades.math, profile.grades.scale, intl)}, {grade.scales[profile.grades.scale]})</p>
       </>}
       <div className="mt-7 print:hidden">
         <p className="text-sm text-muted">{text.exportNote}</p>

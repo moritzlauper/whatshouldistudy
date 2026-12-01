@@ -125,7 +125,7 @@ export async function HowView({ site, base, locale }: SiteProps) {
         <h2>3. Tes réponses complètent l’analyse</h2>
         <ul>
           <li><strong>Matières et activités :</strong> tu évalues tes 14 matières et 45 activités dans 15 domaines qu’aucune matière ne couvre, comme la médecine, le droit ou le conseil. 12 de ces domaines reprennent le CABIN-NET, un questionnaire librement utilisable issu de la recherche en orientation ; trois sont nos propres questions. Les six types RIASEC de Holland en sont un résumé. Si tu as répondu au questionnaire, le classement repose uniquement sur la correspondance des intérêts ; ton historique apparaît comme exemples sans modifier le classement.</li>
-          <li><strong>Note de maths et priorités :</strong> ta note de maths figure à part comme indication de faisabilité, et ce que tu recherches dans un métier est un filtre que tu choisis toi-même dans le résultat.</li>
+          <li><strong>Priorités :</strong> ce que tu recherches dans un métier est un filtre que tu choisis toi-même dans le résultat.</li>
         </ul>
         <h2>4. Ce que le résultat ne dit pas</h2>
         <ul>
@@ -159,7 +159,7 @@ export async function HowView({ site, base, locale }: SiteProps) {
         <h2>3. Le tue risposte completano l’analisi</h2>
         <ul>
           <li><strong>Materie e attività:</strong> valuti le tue 14 materie e 45 attività in 15 ambiti che nessuna materia copre, come medicina, diritto o consulenza. 12 di questi ambiti riprendono il CABIN-NET, un questionario di libero utilizzo della ricerca sull’orientamento; tre sono domande nostre. I sei tipi RIASEC di Holland ne sono una sintesi. Se hai risposto al questionario, la classifica si basa solo sulla compatibilità degli interessi; la cronologia compare come esempi senza cambiare la classifica.</li>
-          <li><strong>Voto di matematica e priorità:</strong> il voto di matematica compare a parte come indicazione sulla fattibilità, e ciò che cerchi in un lavoro è un filtro che scegli tu nel risultato.</li>
+          <li><strong>Priorità:</strong> ciò che cerchi in un lavoro è un filtro che scegli tu nel risultato.</li>
         </ul>
         <h2>4. Cosa non indica il risultato</h2>
         <ul>
@@ -330,7 +330,7 @@ export async function HowView({ site, base, locale }: SiteProps) {
           <strong>Interests:</strong> you rate your 14 school subjects and 45 activities in 15 areas no subject covers, such as medicine, law or counselling. 12 of these areas come from the CABIN-NET (Chu et al., 2025), a public-domain inventory from career research; three are our own. John Holland’s six RIASEC types are computed from them as a summary. Basic-interest fit predicts satisfaction better than RIASEC fit, but interest fit relates to satisfaction and persistence only weakly and to grades hardly at all (de Vries et al., 2024). It is a guide for exploring, not a forecast.
         </li>
         <li>
-          <strong>Maths grade and values:</strong> Your maths grade is shown separately as a note on feasibility, because grades predict study grades far better than interests do. What you want from work (salary, security, creativity, helping, impact) is a filter you set yourself in the result.
+          <strong>Values:</strong> What you want from work (salary, security, creativity, helping, impact) is a filter you set yourself in the result.
         </li>
       </ul>
       <p>

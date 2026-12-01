@@ -1,4 +1,4 @@
-import type { QuestionnaireAnswers, Results } from './engine/types.ts'
+import type { Grades, QuestionnaireAnswers, Results } from './engine/types.ts'
 import { ASSESSMENT_VERSION } from './engine/assessment-version.ts'
 import { ASKED_SUBJECTS, INTEREST_LIST, isLikert, longestRun, responseFlags } from './engine/questionnaire.ts'
 import { cleanGrades, GRADE_SCALE_IDS } from './engine/grades.ts'
@@ -18,7 +18,8 @@ export function questionnaireCase(answers: QuestionnaireAnswers, results: Result
   const questionnaire = results.riasec.from.includes('questionnaire')
   return {
     schema: CASE_SCHEMA, instrument: ASSESSMENT_VERSION.interests, scoring: ASSESSMENT_VERSION.scoring, locale,
-    interests, subjects, grades: cleanGrades(answers.grades),
+    // Retain the v1 field for older reports; new contributions never send a legacy school grade.
+    interests, subjects, grades: null as Grades | null,
     basis: questionnaire ? (results.sources.some(s => s.id !== 'questionnaire') ? 'both' : 'questionnaire') : 'data',
     code: results.riasec.code, riasec: results.riasec.profile,
     confidence: results.confidence, flat: !!results.quality?.flat, topTie: !!results.quality?.topTie,

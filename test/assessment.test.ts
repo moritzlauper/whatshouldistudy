@@ -28,10 +28,10 @@ test('session exports whitelist valid items and expose descriptive means, not ra
   const input = { ...answers, interests: { ...answers.interests, secret: 5 }, subjects: { ...answers.subjects, music: { enjoy: 5, grade: 2.5 }, secret: { enjoy: 4 } }, grades: { scale: 'ch', math: 'strong' }, values: { helping: 4 }, token: 'never-export', summaries: { takeout: { title: 'private' } } } as never
   const exported = sessionExport(input, 'de-CH')
   assert.deepEqual(cleanAnswers(input).subjects, { ...answers.subjects, music: { enjoy: 5 } })
-  assert.deepEqual(cleanAnswers(input).grades, { scale: 'ch', math: 'strong' })
+  assert.equal(cleanAnswers(input).grades, undefined, 'legacy grades are omitted from new profiles and exports')
   assert.equal(exported.definition.version.interests, ASSESSMENT_VERSION.interests)
   assert.equal(exported.definition.norms, null)
-  assert.doesNotMatch(JSON.stringify(exported), /never-export|private|secret|"summaries"|"fields"|"values"/)
+  assert.doesNotMatch(JSON.stringify(exported), /never-export|private|secret|"summaries"|"fields"|"values"|"grades"/)
   assert.equal(exported.profile?.interestMeans.length, 6)
   assert.equal(Object.keys(exported.profile?.basicMeans ?? {}).length, 15)
 })
@@ -39,6 +39,7 @@ test('session exports whitelist valid items and expose descriptive means, not ra
 test('all language definitions preserve IDs, response scales and explicit provenance', () => {
   for (const locale of ['de-CH', 'de-DE', 'de-AT', 'en', 'fr-CH', 'it-CH'] as const) {
     const form = instrumentDefinition(locale)
+    assert.equal('grades' in form, false, 'the current instrument no longer asks a maths grade')
     assert.equal(form.interests.items.length, INTEREST_ITEMS.length + 2)
     assert.equal(form.interests.labels.length, 5)
     assert.ok(form.interests.items.some(i => i.id === 'chk') && form.interests.items.some(i => i.id === 'chk2'))

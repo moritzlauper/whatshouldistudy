@@ -1,6 +1,5 @@
 import { ASSESSMENT_VERSION } from './engine/assessment-version.ts'
 import { ASKED_SUBJECTS, ATTENTION_ITEMS, INTEREST_ITEMS, INTEREST_LIST, ITEMS_PER_SCALE, LONGSTRING, MIN_PER_SCALE, careless, isLikert, profileShape, questionnaireReady, riasecSummary, scoreBasic, scoreSubjects } from './engine/questionnaire.ts'
-import { GRADE_SCALES, cleanGrades } from './engine/grades.ts'
 import type { QuestionnaireAnswers } from './engine/types.ts'
 import { dict } from './site/dict.ts'
 import type { Locale } from './site/config.ts'
@@ -30,7 +29,6 @@ export function instrumentDefinition(locale: Locale) {
       items: ASKED_SUBJECTS.map(id => ({ id, text: subjectLabel(id, locale) })),
       interpretation: 'enjoyment of each school subject; dimensions of the interest-fit profile correlation, matched to O*NET knowledge where a subject has its own area; at least 10 answered for a result',
     },
-    grades: { scales: GRADE_SCALES, items: ['math'], answer: 'band: weak (below passing), sufficient (passing to halfway), strong (upper half)', interpretation: 'Shown as a feasibility note for maths-heavy fields, never part of the ranking' },
   }
 }
 
@@ -38,12 +36,10 @@ export function instrumentDefinition(locale: Locale) {
 export function cleanAnswers(input: QuestionnaireAnswers): QuestionnaireAnswers {
   const pick = (keys: string[], values: Record<string, number> = {}) =>
     Object.fromEntries(keys.filter(k => isLikert(values[k])).map(k => [k, values[k]]))
-  const grades = cleanGrades(input.grades)
   return {
     interests: pick(INTEREST_LIST.map(i => i.id), input.interests),
     ...(Number.isInteger(input.order) && input.order! > 0 ? { order: input.order } : {}),
     subjects: Object.fromEntries(ASKED_SUBJECTS.flatMap(k => isLikert(input.subjects?.[k]?.enjoy) ? [[k, { enjoy: input.subjects![k]!.enjoy }]] : [])),
-    ...(grades ? { grades } : {}),
   }
 }
 
@@ -60,7 +56,6 @@ export function sessionProfile(input: QuestionnaireAnswers) {
     interestMeans: riasecSummary(basic, scoreSubjects(answers)).map(v => v * 4 + 1),
     basicMeans: Object.fromEntries(BASIC_KEYS.map(k => [k, basic[k] * 4 + 1])),
     subjects: answers.subjects,
-    grades: answers.grades,
     flags: { flat: profileShape(BASIC_KEYS.map(k => basic[k])).flat, responsePattern: careless(answers) },
   }
 }

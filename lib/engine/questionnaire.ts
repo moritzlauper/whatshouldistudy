@@ -8,7 +8,7 @@ import type { QuestionnaireAnswers } from './types.ts'
 /**
  * The questionnaire asks only what decides the result: how much someone
  * enjoys their school subjects, what they would like doing in areas no
- * subject covers, and roughly their last maths grade. Everything else would
+ * subject covers. Everything else would
  * lengthen it without changing the ranking.
  */
 

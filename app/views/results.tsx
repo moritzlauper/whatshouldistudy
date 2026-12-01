@@ -13,15 +13,14 @@ import { score, sourceProfile } from '@/lib/engine/scoring.ts'
 import { questionnaireProgress, resultsReady } from '@/lib/engine/questionnaire.ts'
 import { userTopics } from '@/lib/engine/topics.ts'
 import { SUMMARY_VERSION } from '@/lib/engine/accumulate.ts'
-import type { FieldMatch, Grades, Preferences, Results, SourceSummary } from '@/lib/engine/types.ts'
+import type { FieldMatch, Preferences, Results, SourceSummary } from '@/lib/engine/types.ts'
 import type { FieldStat } from '@/lib/programmes.ts'
 import { FIELDS, FIELD_BY_ID, RIASEC_KEYS, VALUE_KEYS } from '@/lib/taxonomy/fields.ts'
 import { BASIC_KEYS } from '@/lib/taxonomy/basic-interests.ts'
 import { basicLabel } from '@/lib/site/basic-labels.ts'
 import type { SubjectKey, ValueKey } from '@/lib/taxonomy/fields.ts'
 import { fieldBlurb, fieldCareers, fieldName, fmtNumber, groupLabel, riasecLabel, subjectLabel, valueLabel } from '@/lib/site/labels.ts'
-import { cleanGrades, feasibility } from '@/lib/engine/grades.ts'
-import { bandText, fitText } from '@/lib/site/fit-text.ts'
+import { fitText } from '@/lib/site/fit-text.ts'
 import { insightText, reasonText } from '@/lib/site/explain.ts'
 import { Hexagon } from '../ui/hexagon.tsx'
 import { Programmes, TopProgrammes } from '../ui/programmes.tsx'
@@ -107,7 +106,6 @@ export function ResultsView() {
   const prefs: Preferences = isShared ? { ...state.prefs, institutionType: undefined, ...(shared as Snapshot).prefs } : state.prefs
   // Values are a filter the person sets, not part of the fit. Preselected: what they rated essential.
   const [valueFilter, setValueFilter] = useState<ValueKey[] | null>(null)
-  const grades = isShared ? undefined : cleanGrades(state.answers.grades) ?? undefined
   // The step from analysis to result, for ads and the usage counters: that it happened, nothing of what it says.
   useEffect(() => {
     if (shared === null && own && !measured.current && resultsReady(state.answers, summaries.length)) {
@@ -190,7 +188,7 @@ export function ResultsView() {
       {top.some((m) => m.tier) && <p className="mt-2 max-w-2xl text-sm text-muted">{fitText(locale).tierNote}</p>}
       <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {top.map((m, i) => (
-          <FieldCard key={m.id} m={m} rank={i + 2} stat={stats[m.id]} color={CARD_COLORS[i % CARD_COLORS.length]} grades={grades} />
+          <FieldCard key={m.id} m={m} rank={i + 2} stat={stats[m.id]} color={CARD_COLORS[i % CARD_COLORS.length]} />
         ))}
       </div>
     </section>
@@ -229,7 +227,7 @@ export function ResultsView() {
         <ValueFilter active={activeValues} onChange={setValueFilter} hidden={results.fields.length - view.fields.length} empty={activeValues.length > 0 && !kept.length} />
       )}
 
-      {unlocked ? <TopMatch m={first} stat={stats[first.id]} grades={grades} sameTier={view.fields.filter((m) => m.tier === 1).length - 1} /> : <LockedTop shared={isShared} score={first.score} />}
+      {unlocked ? <TopMatch m={first} stat={stats[first.id]} sameTier={view.fields.filter((m) => m.tier === 1).length - 1} /> : <LockedTop shared={isShared} score={first.score} />}
 
       {/* Notes on how the answers were given: right after the first place, short. */}
       <QualityNotes results={results} />
@@ -280,7 +278,7 @@ export function ResultsView() {
       {!isShared && (
         <div className="mt-16">
           <ShareCard results={results} prefs={prefs} token={paid ? state.unlock!.token : undefined} />
-          {USAGE_STATS && (questionnaireProgress(state.answers).done > 0 || grades) &&
+          {USAGE_STATS && questionnaireProgress(state.answers).done > 0 &&
             <ContributeCase answers={state.answers} results={results} visible={view} filters={activeValues} />}
           {/* Only asked with imported data: it decides how searches and videos about one's own studies count. */}
           {Object.values(state.summaries).some(Boolean) && (
@@ -322,8 +320,6 @@ export function ResultsView() {
         </div>
         <BasicInterests results={results} />
       </section>
-
-      {!isShared && <GradesNote grades={grades} />}
 
       {results.insights.length > 0 && (
         <section className="mt-16">
@@ -536,7 +532,7 @@ function Evidence({ m, n }: { m: FieldMatch; n: number }) {
   )
 }
 
-function TopMatch({ m, stat, grades, sameTier }: { m: FieldMatch; stat?: FieldStat; grades?: Grades; sameTier: number }) {
+function TopMatch({ m, stat, sameTier }: { m: FieldMatch; stat?: FieldStat; sameTier: number }) {
   const k = useSite()
   const { t, r, locale, intl } = k
   const f = FIELD_BY_ID[m.id]
@@ -563,7 +559,6 @@ function TopMatch({ m, stat, grades, sameTier }: { m: FieldMatch; stat?: FieldSt
             ))}
           </ul>
           {m.tier === 1 && sameTier > 0 && <p className="mt-4 text-sm text-muted">{fitText(locale).sameTier(sameTier)}</p>}
-          <Feasibility m={m} grades={grades} />
           <div className="mt-6 grid gap-4">
             <Contributions m={m} />
             <Evidence m={m} n={8} />
@@ -899,7 +894,7 @@ function LockedTop({ shared = false, score }: { shared?: boolean; score: number 
   )
 }
 
-function FieldCard({ m, rank, stat, color, grades }: { m: FieldMatch; rank: number; stat?: FieldStat; color: string; grades?: Grades }) {
+function FieldCard({ m, rank, stat, color }: { m: FieldMatch; rank: number; stat?: FieldStat; color: string }) {
   const k = useSite()
   const { t, r, locale, intl } = k
   const f = FIELD_BY_ID[m.id]
@@ -932,7 +927,6 @@ function FieldCard({ m, rank, stat, color, grades }: { m: FieldMatch; rank: numb
         {open && (
           <div className="mt-3 grid gap-3 border-t-2 border-soft-line pt-3">
             <Components m={m} />
-            <Feasibility m={m} grades={grades} />
             <Evidence m={m} n={5} />
             {m.reasons.slice(1).map((x) => (
               <p key={x.k} className="text-xs text-muted">
@@ -965,40 +959,6 @@ function ScoreRing({ value }: { value: number }) {
         <tspan fontSize={13}>%</tspan>
       </text>
     </svg>
-  )
-}
-
-/** What the maths grade means for a maths-heavy field: shown beside the fit, never part of it. */
-function Feasibility({ m, grades }: { m: FieldMatch; grades?: Grades }) {
-  const { locale } = useSite()
-  const math = feasibility(FIELD_BY_ID[m.id], grades).math
-  if (!math) return null
-  const f = fitText(locale)
-  return (
-    <p className="mt-4 rounded-xl border-2 border-soft-line p-3 text-sm">
-      <span className="font-bold">{f.feasibility}: </span>
-      {f.math[math]}
-    </p>
-  )
-}
-
-/** The maths grade as entered, and why it stands apart from the ranking. */
-function GradesNote({ grades }: { grades?: Grades }) {
-  const { r, locale, intl } = useSite()
-  const f = fitText(locale)
-  return (
-    <section className="card-sm mt-6 p-4 text-sm sm:p-5">
-      <h2 className="font-bold">{f.gradesCard}</h2>
-      {grades ? (
-        <p className="mt-1">{f.bands[grades.math]} ({bandText(grades.math, grades.scale, intl)}, {f.scales[grades.scale]})</p>
-      ) : (
-        <p className="mt-1 text-muted">
-          {f.gradesMissing}{' '}
-          <Link href={`${r.start}#${r.anchors.questionnaire}`} className="font-semibold text-accent underline">→</Link>
-        </p>
-      )}
-      <p className="mt-2 text-xs text-muted">{f.gradesWhy}</p>
-    </section>
   )
 }
 
