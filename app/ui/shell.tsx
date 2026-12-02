@@ -48,7 +48,7 @@ export function Shell({ site, base, locale, children }: SiteProps & { children: 
   return (
     <SiteProvider site={site} base={base} locale={locale}>
       <SessionBoundary session={children}>
-      <header className="sticky top-0 z-30 border-b-2 border-line bg-bg/90 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b-2 border-line bg-bg">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <Link href={r.home} className="flex min-w-0 items-center gap-2" aria-label={t.misc.home(conf.name)}>
             <Logo />
