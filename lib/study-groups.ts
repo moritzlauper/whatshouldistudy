@@ -25,7 +25,8 @@ export function studyCells(event: unknown): string[] | null {
   if (!Array.isArray(event) || !event.every(x => typeof x === 'string' && x.length <= 64)) return null
   const [kind, a, b, c, d] = event as string[]
   switch (kind) {
-    case 'visit':
+    // Renamed from 'visit' when only segments with an answer change began to count: old browsers are refused.
+    case 'answering':
       return event.length === 3 && oneOf(a, ANSWER_BANDS) && oneOf(b, TIME_BANDS) ? [cell(kind,a,b)] : null
     case 'quality':
       return event.length === 2 && oneOf(a, ['eligible','flat','careless','incomplete']) ? [cell(kind,a)] : null

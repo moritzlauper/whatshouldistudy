@@ -99,13 +99,28 @@ test('profile tables hide rare combinations below the threshold', () => {
   assert.match(all.stdout, /lonely-field/)
 })
 
-test('Swiss programme table shows even a single recommendation with degree, institution and display rank', () => {
-  const row = { kind:'programme-rank', site:'ch', country:'CH', basis:'questionnaire', code:'SIA', placement:'top', rank:2, level:'master', id:'abc123', name:'Biostatistics', institution:'University of Zurich', count:1 }
-  const result = report(200,false,'','2026-12',null,true,[row,{ ...row, site:'global', name:'Other site only' }],['--programme-site=ch'])
+test('Swiss programme table shows a single recommendation with degree, institution and display rank only with --min=1', () => {
+  const row = { kind:'programme-rank', v:2, site:'ch', country:'CH', basis:'questionnaire', code:'SIA', placement:'top', rank:2, level:'master', id:'abc123', name:'Biostatistics', institution:'University of Zurich', count:1 }
+  const hidden = report(200,false,'','2026-12',null,true,[row],['--programme-site=ch'])
+  assert.doesNotMatch(hidden.stdout,/Biostatistics|SIA/)
+  const result = report(200,false,'','2026-12',null,true,[row,{ ...row, site:'global', name:'Other site only' }],['--programme-site=ch','--min=1'])
   assert.equal(result.status,0,result.stderr)
   assert.match(result.stdout,/Biostatistics/)
   assert.match(result.stdout,/University of Zurich/)
   assert.match(result.stdout,/master/)
   assert.match(result.stdout,/SIA/)
   assert.doesNotMatch(result.stdout,/Other site only/)
+})
+
+test('programme ranks hide small cells and keep the earlier counting method apart', () => {
+  const rank = (v: number | undefined, name: string, count: number) =>
+    ({ kind: 'programme-rank', ...(v ? { v } : {}), site: 'ch', country: 'CH', basis: 'questionnaire', code: 'IAS', placement: 'top', rank: 1, level: 'bachelor', name, institution: 'Uni', id: name, count })
+  const rows = [{ kind: 'event', event: 'result', count: 12 }, rank(2, 'Frequent', 6), rank(2, 'Rare', 1), rank(undefined, 'Old', 9)]
+  const result = report(200, false, '', '2026-12', null, false, rows, ['--programme-site=ch'])
+  assert.equal(result.status, 0, result.stderr)
+  assert.match(result.stdout, /Frequent/)
+  assert.doesNotMatch(result.stdout, /Rare|'Old'/)
+  assert.match(result.stdout, /1 rarer programme\/rank combinations hidden/)
+  assert.match(result.stdout, /1 rows from the earlier counting method/)
+  assert.doesNotMatch(result.stdout, /Programmes returned/)
 })

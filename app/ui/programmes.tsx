@@ -34,6 +34,7 @@ import { Burst } from './shapes.tsx'
 import { PayWithTwint } from './twint.tsx'
 import { measureCheckout } from '@/lib/measure.ts'
 import { useProgrammeImpressions } from './use-programme-impressions.ts'
+import { narrowingPrefs } from '@/lib/programme-impressions.ts'
 import { paywallParticipant } from '@/lib/paywall-experiment-client.ts'
 
 interface Teaser {
@@ -206,29 +207,40 @@ export function usePersonalComparison(programmes: RankedProgramme[], profile: Lo
  */
 /** The comparison's rows: kept beside the stored state, or those of an older version that kept them there. */
 export function useCompareRows(): ProgrammeChange[] | null {
+  return useCompareRowsState().rows
+}
+
+/** The rows, and whether they are still being read from browser storage. */
+function useCompareRowsState(): { rows: ProgrammeChange[] | null; pending: boolean } {
   const compare = useAppState().contentAnalysis?.compare
   const at = compare?.status === 'done' ? compare.at : null
   const inState = compare?.status === 'done' ? (compare.rows ?? null) : null
-  const [loaded, setLoaded] = useState<{ at: string; rows: ProgrammeChange[] } | null>(null)
+  const [loaded, setLoaded] = useState<{ at: string; rows: ProgrammeChange[] | null } | null>(null)
   useEffect(() => {
     if (!at || inState) return
     let current = true
-    void loadCompareRows(getState(), at).then((rows) => { if (current && rows) setLoaded({ at, rows }) })
+    void loadCompareRows(getState(), at)
+      .then((rows) => { if (current) setLoaded({ at, rows }) })
+      .catch(() => { if (current) setLoaded({ at, rows: null }) })
     return () => { current = false }
   }, [at, inState])
-  if (inState) return inState
-  return at && loaded?.at === at ? loaded.rows : null
+  if (inState) return { rows: inState, pending: false }
+  if (!at) return { rows: null, pending: false }
+  return loaded?.at === at ? { rows: loaded.rows, pending: false } : { rows: null, pending: true }
 }
 
-export function useAnalysisFits(): { fits: Map<string, PersonalFit>; rank: Map<string, number> } | null {
+/** Undefined while a stored comparison's rows are still being read, so lists can wait before counting their order. */
+export function useAnalysisFits(): { fits: Map<string, PersonalFit>; rank: Map<string, number> } | null | undefined {
   const state = useAppState()
   const compare = state.contentAnalysis
   const key = profileKeyOf(state)
-  const rows = useCompareRows()
+  const { rows, pending } = useCompareRowsState()
   return useMemo(() => {
     const stored = compare?.compare
     const done = compare?.enabled && stored?.status === 'done' ? stored : null
-    if (!done || done.key !== key || !rows) return null
+    if (!done || done.key !== key) return null
+    if (pending) return undefined
+    if (!rows) return null
     const fits = new Map<string, PersonalFit>()
     const rank = new Map<string, number>()
     for (const row of rows) {
@@ -236,7 +248,7 @@ export function useAnalysisFits(): { fits: Map<string, PersonalFit>; rank: Map<s
       if (row.after.reasons.length) fits.set(row.id, { id: row.id, fit: row.after.fit ?? 3, score: row.after.score, reasons: row.after.reasons, thin: false })
     }
     return fits.size ? { fits, rank } : null
-  }, [compare, key, rows])
+  }, [compare, key, rows, pending])
 }
 
 /** The ratings a list shows: the stored comparison's where it covers a programme, otherwise this list's own comparison. */
@@ -246,12 +258,12 @@ function listRatings(own: Map<string, PersonalFit> | null, stored: Map<string, P
 }
 
 /** The programmes the stored comparison does not cover: this list asks the AI about those only. */
-function notCovered<T extends { id: string }>(items: T[], analysis: { rank: Map<string, number> } | null): T[] {
+function notCovered<T extends { id: string }>(items: T[], analysis: { rank: Map<string, number> } | null | undefined): T[] {
   return analysis ? items.filter((p) => !analysis.rank.has(p.id)) : items
 }
 
 /** Where a programme's rating comes from: the stored comparison for the programmes it covers, otherwise this list's own comparison. */
-function ratingStatus(id: string, analysis: { fits: Map<string, PersonalFit>; rank: Map<string, number> } | null, own: (id: string) => PersonalStatus): PersonalStatus {
+function ratingStatus(id: string, analysis: { fits: Map<string, PersonalFit>; rank: Map<string, number> } | null | undefined, own: (id: string) => PersonalStatus): PersonalStatus {
   if (analysis?.rank.has(id)) return analysis.fits.has(id) ? 'rated' : 'off'
   return own(id)
 }
@@ -270,8 +282,10 @@ function withAnalysisOrder<T extends { id: string }>(items: T[], rank?: Map<stri
  * The top programmes. Every programme with a reading is ranked, not only the best
  * matches of the questionnaire, so a good fit is not left out for lack of a place.
  */
-export function TopProgrammes({ results, prefs, topics = [], token, unlocked, shared = false }: {
+export function TopProgrammes({ results, prefs, topics = [], token, unlocked, shared = false, valueFiltered = false }: {
   results: Results; prefs: Preferences; topics?: UserTopic[]; token: string | null; unlocked: boolean; shared?: boolean
+  /** The value filter removed fields from the result: the list is filtered and not counted. */
+  valueFiltered?: boolean
 }) {
   const { t, r, locale } = useSite()
   const [reply, setReply] = useState<{ key: string; data: RankResult | null; error?: boolean; locked?: boolean } | null>(null)
@@ -319,7 +333,8 @@ export function TopProgrammes({ results, prefs, topics = [], token, unlocked, sh
     return withAnalysisOrder(orderByNumber(pool, shownOf, fieldOrder), analysis?.rank).map((p) => ({ p, score: shownOf(p), personal: personalMap?.get(p.id) }))
   }, [pool, scoreOf, personalMap, hasScores, fieldOrder, analysis])
   const best = ranked.slice(0, shown)
-  useProgrammeImpressions(locked || shared || current?.data?.sample ? null : results, 'top', best.map(x => x.p), 0, token)
+  useProgrammeImpressions(locked || shared || current?.data?.sample || analysis === undefined ? null : results, 'top', best.map(x => x.p), 0, token,
+    valueFiltered || narrowingPrefs(prefs))
   // Each press shows the next step, up to the top 60; there is no button after that.
   const more = [10, 20, 40, 60].find((n) => n > shown)
   return (
@@ -362,7 +377,7 @@ export function TopProgrammes({ results, prefs, topics = [], token, unlocked, sh
   )
 }
 
-export function Programmes({ results, prefs, topics = [], hideFirst = true, shared = false }: { results: Results; prefs: Preferences; topics?: UserTopic[]; hideFirst?: boolean; shared?: boolean }) {
+export function Programmes({ results, prefs, topics = [], hideFirst = true, shared = false, valueFiltered = false }: { results: Results; prefs: Preferences; topics?: UserTopic[]; hideFirst?: boolean; shared?: boolean; valueFiltered?: boolean }) {
   const { t, r, site, locale, intl } = useSite()
   const [token, setToken] = useState<string | null>(null)
   const [teaserReply, setTeaserReply] = useState<{ key: string; data: Teaser } | null>(null)
@@ -405,7 +420,7 @@ export function Programmes({ results, prefs, topics = [], hideFirst = true, shar
         {teaser?.sample && <p className="on-color mt-5 rounded-2xl border-2 border-line bg-yellow px-4 py-3 text-sm font-semibold">⚠ {t.programmes.demo}</p>}
 
         {token || config?.payments === 'off' ? (
-          <Explorer token={token} fields={fields} prefs={prefs} topics={weights} onInvalid={() => setToken(null)} shared={shared} />
+          <Explorer token={token} fields={fields} prefs={prefs} topics={weights} onInvalid={() => setToken(null)} shared={shared} valueFiltered={valueFiltered} />
         ) : (
           <Locked teaser={teaser} config={config} hideFirst={hideFirst} onUnlocked={setToken} />
         )}
@@ -910,6 +925,7 @@ function Explorer({
   topics,
   onInvalid,
   shared,
+  valueFiltered = false,
 }: {
   token: string | null
   fields: Array<{ id: string; score: number }>
@@ -917,6 +933,7 @@ function Explorer({
   topics?: Record<string, number>
   onInvalid: () => void
   shared?: boolean
+  valueFiltered?: boolean
 }) {
   const { t, locale, intl, conf, site } = useSite()
   const [country, setCountry] = useState('')
@@ -953,7 +970,8 @@ function Explorer({
     return byMatch ? withAnalysisOrder(orderByNumber(items, shownOf), analysis?.rank) : items
   }, [data, byMatch, scoreOf, ownMap, hasScores, analysis])
   const pageItems = byMatch ? ordered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE) : ordered
-  useProgrammeImpressions(shared || !byMatch || data?.sample || readings.status === 'loading' ? null : results, 'explorer', pageItems, page * PAGE_SIZE, token)
+  useProgrammeImpressions(shared || !byMatch || data?.sample || readings.status === 'loading' || analysis === undefined ? null : results, 'explorer', pageItems, page * PAGE_SIZE, token,
+    valueFiltered || narrowingPrefs(prefs) || !!country || level !== 'any' || !!q || !!city)
   const [loading, setLoading] = useState(false)
 
   const query = useCallback(

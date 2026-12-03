@@ -5,6 +5,7 @@ import type { Price } from '@/lib/pricing.ts'
 import { paymentMode, signToken, verifyToken } from '@/lib/server/token.ts'
 import { countUsage } from '@/lib/server/usage.ts'
 import { eventCounter } from '@/lib/usage-stats.ts'
+import { USAGE_OPTOUT_HEADER } from '@/lib/usage-optout.ts'
 
 /**
  * SHA-256 of the buyer's address, normalised as Google asks for enhanced
@@ -43,8 +44,8 @@ export async function GET(req: Request) {
   }
   const signed = signToken(mode === 'stripe' ? sid : 'free')
   if (!signed) return NextResponse.json({ error: 'WSIS_TOKEN_SECRET is not set.' }, { status: 500 })
-  // Only paid sessions; a reload of the thank-you page counts again.
-  if (mode === 'stripe') after(() => countUsage([eventCounter('unlock')]))
+  // Only paid sessions; a reload of the thank-you page counts again. A browser with measurement switched off is not counted.
+  if (mode === 'stripe' && req.headers.get(USAGE_OPTOUT_HEADER) !== '1') after(() => countUsage([eventCounter('unlock')]))
   return NextResponse.json({ ...signed, ...sale }, { headers: { 'Cache-Control': 'no-store' } })
 }
 

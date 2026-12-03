@@ -63,14 +63,22 @@ test('counters and private report suppress sparse bins; thresholds ignore CLI mi
   assert.deepEqual(groupedReport('ch',counts).reliability,[])
 })
 
-test('active time caps idle gaps, buckets progress and emits once per active segment', () => {
+test('active time caps idle gaps, buckets progress and emits once per segment with an answer change', () => {
   const v=new ActiveVisit()
   assert.equal(v.finish(1,0),null)
-  v.interact(0); v.interact(600_000)
-  assert.deepEqual(v.finish(612_000,61),['visit','61','1–<3'])
+  v.interact(0); v.edit(); v.interact(600_000)
+  assert.deepEqual(v.finish(612_000,61),['answering','61','1–<3'])
   assert.equal(v.finish(630_000,61),null)
-  v.interact(800_000)
-  assert.deepEqual(v.finish(801_000,31),['visit','30–44','<1'])
+  v.interact(800_000); v.edit()
+  assert.deepEqual(v.finish(801_000,31),['answering','30–44','<1'])
+  // Clicking through a finished questionnaire to the result is not a segment.
+  v.interact(900_000)
+  assert.equal(v.finish(901_000,61),null)
+  // An edit without a preceding interaction does not carry into the next segment.
+  v.edit(); v.interact(950_000)
+  assert.equal(v.finish(951_000,61),null)
+  assert.deepEqual(studyCells(['answering','61','<1']),['answering|61|<1'])
+  assert.equal(studyCells(['visit','61','<1']),null)
 })
 
 test('write endpoint accepts only a single enumerated category; monthly API requires owner and suppresses small cells', () => {

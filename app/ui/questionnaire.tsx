@@ -54,7 +54,10 @@ export function Questionnaire({ active }: { active: boolean }) {
       seed={false}
       ready={ready}
       onChange={(next) => {
-        if (next.interests !== answers.interests || next.subjects !== answers.subjects) studyEdit(site,next,preference)
+        if (next.interests !== answers.interests || next.subjects !== answers.subjects) {
+          studyEdit(site,next,preference)
+          if (USAGE_STATS && active) visit.current.edit()
+        }
         update((s) => ({ ...s, answers: next }))
       }}
       done={<>

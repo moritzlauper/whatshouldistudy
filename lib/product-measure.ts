@@ -1,6 +1,7 @@
 import type { Results, SourceId } from './engine/types.ts'
 import { withBase } from './site.ts'
 import { parseImport, parseProfile, PROFILE_FIELDS, USAGE_STATS } from './usage-stats.ts'
+import { usageOptedOut } from './usage-optout.ts'
 import type { ProfileReport } from './usage-stats.ts'
 
 /** Only a source category; no cookies, identifiers, filenames or source contents. */
@@ -31,7 +32,7 @@ export function resultProfile(results: Results): ProfileReport | null {
 }
 
 function send(body: object) {
-  if (!USAGE_STATS) return
+  if (!USAGE_STATS || usageOptedOut()) return
   void fetch(withBase('/api/usage'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

@@ -176,10 +176,10 @@ export function ResultsView() {
       )}
       {/* Locked, the top list would only repeat the offer and the purchase box. */}
       {!selling && (
-        <TopProgrammes results={view} prefs={prefs} topics={topics} unlocked={unlocked} shared={isShared}
+        <TopProgrammes results={view} prefs={prefs} topics={topics} unlocked={unlocked} shared={isShared} valueFiltered={view !== results}
           token={isShared ? ((shared as Snapshot).token ?? null) : paid ? state.unlock!.token : null} />
       )}
-      <Programmes results={view} prefs={prefs} topics={topics} hideFirst={!unlocked} shared={isShared} />
+      <Programmes results={view} prefs={prefs} topics={topics} hideFirst={!unlocked} shared={isShared} valueFiltered={view !== results} />
     </>
   )
   const nextFields = (

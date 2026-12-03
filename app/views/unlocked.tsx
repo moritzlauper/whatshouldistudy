@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { getState, update } from '@/lib/store.ts'
 import { resultsReady } from '@/lib/engine/questionnaire.ts'
 import { measurePurchase } from '@/lib/measure.ts'
+import { USAGE_OPTOUT_HEADER, usageOptedOut } from '@/lib/usage-optout.ts'
 import type { Price } from '@/lib/pricing.ts'
 import { useSite } from '../ui/site-context.tsx'
 import { Burst } from '../ui/shapes.tsx'
@@ -21,7 +22,7 @@ export function UnlockedView() {
     if (done.current) return
     done.current = true
     const sid = new URLSearchParams(window.location.search).get('session_id') ?? ''
-    fetch(withBase(`/api/unlock?session_id=${encodeURIComponent(sid)}`))
+    fetch(withBase(`/api/unlock?session_id=${encodeURIComponent(sid)}`), { headers: usageOptedOut() ? { [USAGE_OPTOUT_HEADER]: '1' } : {} })
       .then(async (res) => {
         const j = (await res.json()) as { token?: string; expiresAt?: number; error?: string; price?: Price; emailHash?: string }
         if (!j.token || !j.expiresAt) throw new Error(j.error ?? t.misc.couldNotUnlock)

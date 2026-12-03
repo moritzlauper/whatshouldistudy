@@ -538,9 +538,10 @@ The CLI labels the first day as partial and distinguishes unavailable or expired
 history from an empty report. Monthly counters remain unchanged; summing Swiss
 days can differ from a UTC month around its boundaries.
 Both reports are ordered by frequency and require the admin secret as a Bearer header; it must
-not be placed in URLs or browser code. The script prints event, source and programme
-tables, plus profile codes and their first fields. `--min=N` (default 5) hides
-profile combinations counted fewer than N times. The same counters can be
+not be placed in URLs or browser code. The script prints event and source
+tables, profile codes and their first fields, and programme ranks per profile.
+`--min=N` (default 5) hides profile and programme-rank combinations counted
+fewer than N times. The same counters can be
 inspected in the Upstash console.
 
 - Imports: count recognised source types only after a successful upload,
@@ -548,12 +549,12 @@ inspected in the Upstash console.
   error text are sent.
 - Events: `result` counts each view of an own result (not shared links),
   `unlock` each paid Stripe session exchanged for a token in `/api/unlock`.
-  Both count page views, not people: a reload counts again.
-- Programmes: count catalogue IDs, names and institutions returned by the
-  existing teaser and paid programme endpoints. Counts distinguish `preview`
-  and `unlocked`. Only authorised responses count; bulk CSV requests over 100
-  items are excluded. Counts describe API output, not confirmed screen views
-  or unique people. Reloads, retries and filters can count again.
+  Both count page views, not people: a reload counts again. A browser with
+  measurement switched off sends a header so that its unlock is not counted.
+- Programmes returned by the API are no longer counted (since December 2026):
+  the teaser stopped counting in October and the lists load every match at
+  once, beyond the old 100-item limit. The report still prints the table for
+  older months that hold such counters.
 - Profiles: with each `result` event the browser sends the result's coarse
   profile class and its first three fields, to check whether interests lead to
   plausible fields. The class is whether the profile rests on the
@@ -573,7 +574,12 @@ inspected in the Upstash console.
   No individual event records, exact timestamps, IPs, user agents,
   cookies, visitor IDs or links of source types or programmes to single results are stored.
   Upstash receives server-side counter commands, not visitor requests.
-- No new consent prompt, browser storage access, or advertising integration.
+- Opt-out: the privacy page has a switch that stores `wsis:usage-optout` in
+  `localStorage`. While it is set, the browser sends none of these counters or
+  the questionnaire groups below (`lib/usage-optout.ts`). Nothing is stored
+  unless someone uses the switch. Use it in your own browsers to keep your
+  tests out of the statistics.
+- No new consent prompt or advertising integration.
   Existing Google measurement remains separately controlled. Hosting providers
   still process connection metadata: configure access-log retention separately.
   Cookie-free counters alone do not guarantee a consent exemption in every
@@ -585,10 +591,16 @@ inspected in the Upstash console.
 
 The usage report also lists concrete Bachelor and Master recommendations grouped by site
 (`ch` for the Swiss site), programme country, profile basis and code, list, displayed
-rank, degree, catalogue ID, name and institution. Counts reflect rendered recommendation
-rows. The top list and the match-sorted explorer have separate counters; opening another
-page or changing a rank may add an observation. Expansion counts newly displayed rows.
-Shared results, CSV downloads, demo data, other sort orders and locked teasers do not count.
+rank, degree, catalogue ID, name and institution. Each place counts once per mounted list,
+for the first programme rendered there, so a count is the number of result views with that
+programme at that place. Later reorders (personal comparison, a stored content analysis) add
+nothing; lists wait until a stored analysis has been read. Lists narrowed by the value filter,
+institution type, tuition limit, English-only or the explorer's own filters (country, level,
+search, city) are not counted. The top list and the match-sorted explorer have separate
+counters; the explorer counts when rendered, also below the fold. Expansion and further
+explorer pages count the new places. Shared results, CSV downloads, demo data, other sort
+orders and locked teasers do not count. Rows carry `v: 2`; rows from the first days of
+December 2026 counted every new programme/place pair and are left out of the report.
 The backend resolves programme metadata against the catalogue. Counts can start only
 after deployment; old API-output totals cannot reconstruct historical ranks.
 Use `npm run usage:report -- 2026-12 --programme-site=ch` to restrict this

@@ -1,6 +1,4 @@
-import { countUsage } from '@/lib/server/usage.ts'
-import { programmeCounters } from '@/lib/usage-stats.ts'
-import { after, NextResponse } from 'next/server'
+import { NextResponse } from 'next/server'
 import { rank, sanitizeRequest } from '@/lib/server/rank.ts'
 import { bearer, paymentMode, verifyToken } from '@/lib/server/token.ts'
 
@@ -10,8 +8,6 @@ export async function POST(req: Request) {
   const body = sanitizeRequest(await req.json().catch(() => null))
   if (!body) return NextResponse.json({ error: 'Send at least one field.' }, { status: 400 })
   const result = await rank(body)
-  // Bulk CSV requests are exports, not recommendation-list views.
-  const counters = (body.pageSize ?? 40) <= 100 ? programmeCounters(result.items, 'unlocked') : []
-  after(() => countUsage(counters))
+  // Not counted: the lists load every match at once. Displayed ranks are counted by /api/programme-impressions.
   return NextResponse.json(result, { headers: { 'Cache-Control': 'private, no-store' } })
 }

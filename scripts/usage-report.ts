@@ -68,14 +68,23 @@ try {
   console.table(rows.filter((r) => r.kind === 'event').map(({ event, count }) => ({ event, count })))
   console.log('Imported sources')
   console.table(rows.filter((r) => r.kind === 'import').map(({ source, count }) => ({ source, count })))
-  console.log('Programmes returned')
-  console.table(rows.filter((r) => r.kind === 'programme').map(({ name, institution, placement, count }) => ({ name, institution, placement, count })))
-  console.log('Bachelor / Master recommendations by profile and displayed rank (top list and match explorer)' + (programmeSite ? ' — site ' + programmeSite : ''))
-  const ranked = rows.filter(r => r.kind === 'programme-rank' && (!programmeSite || r.site === programmeSite)).sort((a,b) =>
+  // API output counters ended in December 2026; older months may still hold them.
+  const returned = rows.filter((r) => r.kind === 'programme')
+  if (returned.length) {
+    console.log('Programmes returned by the API (retired counter)')
+    console.table(returned.map(({ name, institution, placement, count }) => ({ name, institution, placement, count })))
+  }
+  // Version 2: the first programme per place and list view, unfiltered lists only. Version 1 rows count differently and stay apart.
+  const rankRows = rows.filter(r => r.kind === 'programme-rank' && (!programmeSite || r.site === programmeSite))
+  const current = rankRows.filter(r => r.v === 2)
+  const ranked = current.filter(r => Number(r.count) >= minCount).sort((a,b) =>
     String(a.site).localeCompare(String(b.site)) || String(a.basis).localeCompare(String(b.basis)) || String(a.code).localeCompare(String(b.code)) ||
     String(a.placement).localeCompare(String(b.placement)) || Number(a.rank) - Number(b.rank) || Number(b.count) - Number(a.count))
+  console.log(`Bachelor / Master recommendations by profile and displayed rank: unfiltered top list and match explorer, first programme per place and result view, at least ${minCount}` + (programmeSite ? ' (site ' + programmeSite + ')' : ''))
   if (ranked.length) console.table(ranked.map(({ site,country,basis,code,placement,rank,level,name,institution,id,count }) => ({ site,country,basis,code,placement,rank,level,name,institution,id,count })))
-  else console.log('No programme-by-profile rank counters recorded for this period.')
+  else console.log(current.length ? 'No combination reaches the threshold.' : 'No programme-by-profile rank counters recorded for this period.')
+  if (current.length > ranked.length) console.log(`${current.length - ranked.length} rarer programme/rank combinations hidden; lower the threshold with --min=N.`)
+  if (rankRows.length > current.length) console.log(`${rankRows.length - current.length} rows from the earlier counting method (every new programme/place pair, filtered lists included) not shown.`)
   const profiles = rows.filter((r) => r.kind === 'profile') as Array<{ basis: string; code: string; rank: number; field: string; count: number }>
   if (profiles.length) {
     // Place 1 is counted once per result, so its sum per code is the number of results with that code.

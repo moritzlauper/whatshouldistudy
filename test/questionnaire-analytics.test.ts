@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process'
 import { score } from '../lib/engine/scoring.ts'
 import { ASKED_SUBJECTS, INTEREST_LIST } from '../lib/engine/questionnaire.ts'
 import { questionnaireCase, validCase } from '../lib/questionnaire-case.ts'
-import { impressionCounters, validImpressions } from '../lib/programme-impressions.ts'
+import { impressionCounters, narrowingPrefs, validImpressions } from '../lib/programme-impressions.ts'
 import type { CatalogueEntry } from '../lib/programmes.ts'
 
 const answers = {
@@ -31,13 +31,17 @@ test('case links all submitted item ratings, missing subjects and the actual fie
 })
 
 test('programme rows join catalogue names and degrees to the displayed absolute ranks', () => {
-  const v = { site:'ch', country:'CH', basis:'both', code:'SEI', placement:'explorer' as const, items:[{ id:'one',rank:11 },{ id:'two',rank:12 },{ id:'three',rank:13 }] }
+  const v = { version:2 as const, site:'ch', country:'CH', basis:'both', code:'SEI', placement:'explorer' as const, items:[{ id:'one',rank:11 },{ id:'two',rank:12 },{ id:'three',rank:13 }] }
   assert.ok(validImpressions(v))
+  assert.equal(validImpressions({ ...v, version: undefined }),false,'browsers with the earlier counting method are refused')
   assert.equal(validImpressions({ ...v, items: [v.items[0],v.items[0]] }),false)
   assert.equal(validImpressions({ ...v, code:'private' }),false)
   const entries = ['one','two','three'].map((id,i)=>({ id, name: 'Course ' + i, institution:'University', level:['master','mas','bachelor'][i], fields:[], languages:[] })) as CatalogueEntry[]
   assert.deepEqual(impressionCounters(v,entries).map(k=>JSON.parse(k)).map(r=>[r.code,r.rank,r.level,r.name,r.institution]),
     [['SEI',11,'master','Course 0','University'],['SEI',13,'bachelor','Course 2','University']])
+  assert.ok(impressionCounters(v,entries).every(k=>JSON.parse(k).v===2))
+  assert.equal(narrowingPrefs({ level:'bachelor', countries:['CH'], maxTuitionEur:0, origin:'ch', englishOnly:false }),false)
+  assert.equal(narrowingPrefs({ level:'bachelor', countries:['CH'], maxTuitionEur:0, origin:'ch', englishOnly:false, institutionType:'fh' }),true)
 })
 
 test('retired case API refuses all new writes and restricts previous voluntary exports', () => {

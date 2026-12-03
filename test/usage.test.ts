@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { IMPORT_SOURCES, PROFILE_CODES, eventCounter, parseImport, parseProfile, parseUsage, profileCounters, programmeCounters, sourceCounter, usageDay, usagePeriods, validDay, validMonth } from '../lib/usage-stats.ts'
+import { IMPORT_SOURCES, PROFILE_CODES, eventCounter, parseImport, parseProfile, parseUsage, profileCounters, sourceCounter, usageDay, usagePeriods, validDay, validMonth } from '../lib/usage-stats.ts'
 
 test('imports accept only fixed categories and reject extra data', () => {
   for (const source of IMPORT_SOURCES) assert.deepEqual(parseImport({ source }), { source })
@@ -59,14 +59,6 @@ test('a shown result reports only its profile class and first fields', async () 
   assert.equal(resultProfile({ ...results, sources: [] })?.basis, 'questionnaire')
   assert.equal(resultProfile({ ...results, riasec: { ...results.riasec, from: ['footprint'] } })?.basis, 'data')
   assert.equal(resultProfile({ ...results, riasec: { profile: results.riasec.profile, code: '', from: [] }, sources: [] }), null)
-})
-
-test('programme counters strip derived interests, scores and tokens', () => {
-  const p = { id: 'test-1', name: 'Computer Science', institution: 'University', match: 95, matchedField: 'sensitive-field', topicHits: ['private interest'], token: 'secret' }
-  const counters = programmeCounters([p, p], 'unlocked')
-  assert.equal(counters.length, 1)
-  assert.deepEqual(JSON.parse(counters[0]), { kind: 'programme', placement: 'unlocked', id: 'test-1', name: 'Computer Science', institution: 'University' })
-  assert.equal(programmeCounters([], 'preview').length, 0)
 })
 
 test('report month cannot address other Redis keys', () => {

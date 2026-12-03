@@ -2,6 +2,15 @@
 
 Für die nächste Person oder den nächsten Agenten, die hier weiterarbeiten. Zuerst `AGENTS.md` lesen, die Regeln dort gelten (Paywall nicht umgehen, Next.js-Doku in `node_modules/next/dist/docs/`).
 
+## Nutzungszähler korrigiert, Messung abschaltbar (3.12.2026)
+
+- Anlass: Prüfung von `npm run usage:report -- 2026-12 --programme-site=ch`. Drei Tabellen massen etwas anderes, als ihr Titel sagt, eine blieb immer leer. Der Inhaber hat alle vier Vorschläge freigegeben.
+- Fragebogenabschnitte: Ein Abschnitt zählt nur noch, wenn darin eine Antwort gesetzt, geändert oder entfernt wurde (`ActiveVisit.edit()` in `lib/study-visit.ts`, Aufruf in `app/ui/questionnaire.tsx`). Vorher erzeugte jeder Klick auf «Mein Resultat» bei einem fertigen Bogen eine Zeile «61 | <1». Im Dezember waren das 10–14 Abschnitte. Die neuen Abschnitte heissen `answering` statt `visit`, alte Browser werden abgewiesen. Die Dezemberzähler unter `visit` bleiben in Redis, der Report zeigt sie nicht mehr.
+- Studiengangsränge: Jeder Platz zählt einmal pro Liste und Resultataufruf, für den ersten dort gezeigten Studiengang. Umsortierungen durch den persönlichen Vergleich zählen nicht mehr, und die Listen warten, bis eine gespeicherte Analyse gelesen ist. Gefilterte Listen (Wertefilter, Hochschultyp, Studiengeldgrenze, nur Englisch, Filter im Explorer) zählen nicht. Neue Zeilen tragen `v: 2`, der Server weist Meldungen ohne `version: 2` ab, und der Report blendet ältere Zeilen aus. `--min` gilt jetzt auch für diese Tabelle. Beleg für die alte Zählweise: Im Explorer hatte Platz 1 im Dezember 16 Zählungen, Platz 3 nur 13.
+- «Programmes returned»: `/api/programmes` zählt nicht mehr. Die Listen laden mit `pageSize: 2000`, gezählt wurde nur bis 100. Der Report zeigt die Tabelle nur noch für Monate, die solche Zähler enthalten.
+- Abschalten der Messung: Ein Schalter auf der Datenschutzseite (`app/ui/usage-optout.tsx`, `lib/usage-optout.ts`) setzt `wsis:usage-optout` im localStorage. Dann sendet der Browser keine Nutzungs-, Ranglisten- oder Fragebogenzähler, und `/api/unlock` zählt den Austausch nicht (Header `x-wsis-usage-optout`). Der Datenschutztext in DE/EN/FR/IT nennt die API-Zähler nicht mehr und sagt, dass aus dem Browserspeicher nur dieser Schalter gelesen wird. Der Inhaber sollte die Messung in jedem eigenen Browser einmal ausschalten. Die 12 IAS-Resultate im Dezember haben alle dieselben drei ersten Felder und stammen vermutlich von einer Person.
+- Geprüft: Typecheck, Testsuite (376 bestanden, einer übersprungen), Validierungsmanifest gültig. Im Browser lokal mit eingeschalteter Messung und ohne Redis: Der Schalter setzt und entfernt den Eintrag. Eine Antwort ergibt beim Verlassen der Seite genau einen Abschnitt `answering`, nur «Überspringen» oder ausgeschaltete Messung ergeben keinen. Die Ranglistenzähler sind nur mit Unit-Tests geprüft, nicht im Browser.
+
 ## Suchergebnis: Titel und Untertext (02.12.2026)
 
 - Google zeigte «wasstudieren: Welches Studium passt zu mir?» mit einem Untertext aus dem Seiteninhalt, weil unsere Beschreibung zu lang war (200–300 Zeichen, Google schneidet bei etwa 155 ab) und die Suchanfrage nicht enthielt.

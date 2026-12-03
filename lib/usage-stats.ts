@@ -49,10 +49,6 @@ export function parseUsage(value: unknown): { source: ImportSource } | { event: 
   return parseImport(value)
 }
 
-/** Only public catalogue metadata may become aggregate counter keys. */
-export function programmeCounters(items: Array<{ id: string; name: string; institution: string }>, placement: 'preview' | 'unlocked'): string[] {
-  return [...new Map(items.map((p) => [p.id, JSON.stringify({ kind: 'programme', placement, id: p.id, name: p.name, institution: p.institution })])).values()]
-}
 /** One counter per place, so the report can show place 1 alone or the first three together. */
 export const profileCounters = (p: ProfileReport) =>
   p.fields.map((field, i) => JSON.stringify({ kind: 'profile', basis: p.basis, code: p.code, rank: i + 1, field }))
