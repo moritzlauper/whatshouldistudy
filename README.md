@@ -547,10 +547,15 @@ inspected in the Upstash console.
 - Imports: count recognised source types only after a successful upload,
   sign-in or GitHub import. No filenames, contents, questionnaire answers or
   error text are sent.
-- Events: `result` counts each view of an own result (not shared links),
-  `unlock` each paid Stripe session exchanged for a token in `/api/unlock`.
-  Both count page views, not people: a reload counts again. A browser with
-  measurement switched off sends a header so that its unlock is not counted.
+- Events: `result` counts an own result (not shared links) once per page
+  load: opening the same result again in the tab, for example with «Mein
+  Resultat» or back from a programme page, adds nothing (in-memory, nothing is
+  stored). `unlock` counts each paid Stripe session exchanged for a token in
+  `/api/unlock`. Neither counts people: a reload or a new tab counts again. A
+  browser with measurement switched off sends a header so that its unlock is
+  not counted. Until 3 December 2026 every visit to the result page counted;
+  in December 2026, 12 of 32 results were one IAS profile with identical first
+  fields, most likely one person reopening the result.
 - Programmes returned by the API are no longer counted (since December 2026):
   the teaser stopped counting in October and the lists load every match at
   once, beyond the old 100-item limit. The report still prints the table for
@@ -562,8 +567,8 @@ inspected in the Upstash console.
   `flat`/`careless` instead of the code. The server accepts only these
   allowlisted values (`parseProfile` in `lib/usage-stats.ts`) and counts one
   `{kind: 'profile', basis, code, rank, field}` counter per place. No answers,
-  scores, source types or programmes are attached. Counts describe page views
-  of results, not people, and carry no empirical validity on their own (see
+  scores, source types or programmes are attached. Counts describe results per
+  page load, not people, and carry no empirical validity on their own (see
   `docs/validation/PILOT_PROTOCOL.md`). For the same check without any
   visitor data, `pnpm validation:profiles` runs synthetic profiles through the
   scoring.
@@ -591,9 +596,9 @@ inspected in the Upstash console.
 
 The usage report also lists concrete Bachelor and Master recommendations grouped by site
 (`ch` for the Swiss site), programme country, profile basis and code, list, displayed
-rank, degree, catalogue ID, name and institution. Each place counts once per mounted list,
-for the first programme rendered there, so a count is the number of result views with that
-programme at that place. Later reorders (personal comparison, a stored content analysis) add
+rank, degree, catalogue ID, name and institution. Each place counts once per result and page
+load, for the first programme rendered there, so a count is the number of results with that
+programme at that place; a list mounted again for the same result adds nothing. Later reorders (personal comparison, a stored content analysis) add
 nothing; lists wait until a stored analysis has been read. Lists narrowed by the value filter,
 institution type, tuition limit, English-only or the explorer's own filters (country, level,
 search, city) are not counted. The top list and the match-sorted explorer have separate

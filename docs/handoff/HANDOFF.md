@@ -2,6 +2,14 @@
 
 Für die nächste Person oder den nächsten Agenten, die hier weiterarbeiten. Zuerst `AGENTS.md` lesen, die Regeln dort gelten (Paywall nicht umgehen, Next.js-Doku in `node_modules/next/dist/docs/`).
 
+## Resultatzähler: dasselbe Resultat zählt pro Tab einmal (3.12.2026)
+
+- Anlass: Frage des Inhabers, warum im Dezember nur IAS im Report steht. Mit `--min=1` verteilen sich die 32 Resultate auf 13 Codes (IAS 12, SCA 4, SAE 4, SAC 2, AIE 2, acht weitere je 1). Nur IAS erreicht die Schwelle 5. Alle 12 IAS haben dieselben drei Felder (Chemie, Biologie, Molekularbiologie), ebenso je die 4 SCA und SAE.
+- Ursache: `measureResultShown` zählte jeden Aufruf der Resultatseite. Wer mehrmals auf «Mein Resultat» klickt oder von einer Studiengangsseite zurückkommt, zählte jedes Mal. So hob eine einzelne Person einen Code über die Schwelle, die genau das verhindern soll.
+- Neu: Ein Resultat (Profilbasis, Code, drei Felder) zählt pro Seitenaufruf einmal, gemerkt nur im Arbeitsspeicher (`lib/product-measure.ts`). Die Ranglistenzähler (`app/ui/use-programme-impressions.ts`) merken sich die Plätze jetzt für den ganzen Tab statt pro eingehängter Liste, mit dem Resultat im Schlüssel. Neuladen oder ein neuer Tab zählt weiterhin neu, weil nichts gespeichert wird. Der Datenschutztext bleibt richtig. Version der Ranglistenzähler unverändert, weil es noch keine v2-Zeilen gab.
+- Die Novemberzahlen (186 Resultate, SEI 32) sind vermutlich ebenso überhöht. Nachträglich lässt sich das nicht bereinigen.
+- Geprüft: Typecheck, Testsuite (377 bestanden, einer übersprungen), neuer Test `test/result-measure.test.ts`. Nicht im Browser geprüft.
+
 ## Nutzungszähler korrigiert, Messung abschaltbar (3.12.2026)
 
 - Anlass: Prüfung von `npm run usage:report -- 2026-12 --programme-site=ch`. Drei Tabellen massen etwas anderes, als ihr Titel sagt, eine blieb immer leer. Der Inhaber hat alle vier Vorschläge freigegeben.

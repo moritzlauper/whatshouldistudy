@@ -80,7 +80,7 @@ try {
   const ranked = current.filter(r => Number(r.count) >= minCount).sort((a,b) =>
     String(a.site).localeCompare(String(b.site)) || String(a.basis).localeCompare(String(b.basis)) || String(a.code).localeCompare(String(b.code)) ||
     String(a.placement).localeCompare(String(b.placement)) || Number(a.rank) - Number(b.rank) || Number(b.count) - Number(a.count))
-  console.log(`Bachelor / Master recommendations by profile and displayed rank: unfiltered top list and match explorer, first programme per place and result view, at least ${minCount}` + (programmeSite ? ' (site ' + programmeSite + ')' : ''))
+  console.log(`Bachelor / Master recommendations by profile and displayed rank: unfiltered top list and match explorer, first programme per place, result and page load, at least ${minCount}` + (programmeSite ? ' (site ' + programmeSite + ')' : ''))
   if (ranked.length) console.table(ranked.map(({ site,country,basis,code,placement,rank,level,name,institution,id,count }) => ({ site,country,basis,code,placement,rank,level,name,institution,id,count })))
   else console.log(current.length ? 'No combination reaches the threshold.' : 'No programme-by-profile rank counters recorded for this period.')
   if (current.length > ranked.length) console.log(`${current.length - ranked.length} rarer programme/rank combinations hidden; lower the threshold with --min=N.`)
@@ -93,7 +93,7 @@ try {
       const key = `${p.basis} ${p.code}`
       codes.set(key, { basis: p.basis, code: p.code, results: (codes.get(key)?.results ?? 0) + p.count })
     }
-    console.log(`Profile codes (results per code, at least ${minCount})`)
+    console.log(`Profile codes (results per code, at least ${minCount}; until 3 Dec 2026 every reopening of a result counted again)`)
     console.table([...codes.values()].filter((c) => c.results >= minCount).sort((a, b) => b.results - a.results))
     const shown = profiles.filter((p) => p.count >= minCount)
       .sort((a, b) => a.basis.localeCompare(b.basis) || a.code.localeCompare(b.code) || a.rank - b.rank || b.count - a.count)
