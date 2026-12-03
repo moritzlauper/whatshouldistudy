@@ -2,6 +2,14 @@
 
 Für die nächste Person oder den nächsten Agenten, die hier weiterarbeiten. Zuerst `AGENTS.md` lesen, die Regeln dort gelten (Paywall nicht umgehen, Next.js-Doku in `node_modules/next/dist/docs/`).
 
+## Suchergebnis: Titel und Untertext (02.12.2026)
+
+- Google zeigte «wasstudieren: Welches Studium passt zu mir?» mit einem Untertext aus dem Seiteninhalt, weil unsere Beschreibung zu lang war (200–300 Zeichen, Google schneidet bei etwa 155 ab) und die Suchanfrage nicht enthielt.
+- Neu, in `lib/site/dict.ts` (`meta`): Titel «Studienwahl: Was soll ich studieren oder was passt zu mir?» (58 Zeichen), ohne Markennamen. Beschreibung je Seite, etwa 125 bis 155 Zeichen, mit «Was soll ich studieren?» und «Ohne Konto». Für Schweiz, Deutschland, Österreich, dazu Französisch und Italienisch Schweiz.
+- Nicht geändert: die englische globale Seite (Titel mit «whatshouldistudy») und der Sitename «wasstudieren.ch» in der Suchzeile. Die Suchzeile kommt aus dem WebSite-Eintrag (`name` in `app/ui/json-ld.tsx`).
+- Ausgeliefert geprüft (Dev-Server): Titel und Beschreibung für `/schweiz`, `/fr`, `/it` stimmen, `robots.txt` erlaubt die Startseite.
+- Platzierung: Ein besserer Titel verbessert den Auftritt in der Liste, nicht den Rang. Sichtbarkeit braucht Inhalte, Verlinkungen und Zeit. Offen für den Inhaber: Search Console mit dem Schweizer Hostnamen einrichten, Sitemap einreichen und die Startseite zur Indexierung anmelden. Das braucht deinen Zugang.
+
 ## Mathematiknote entfernt (1.12.2026)
 
 - Auf Wunsch des Inhabers: Ohne Schulstufe und Bildungsgang ist die Note nicht ausreichend eingeordnet. Sie änderte die Interessenrangliste ohnehin nicht. Die Notenfrage, Auswahl der Notenskala, sechste Etappe und Übersichtzeile sind entfernt; nach den 14 Schulfächern folgt direkt der Abschluss.

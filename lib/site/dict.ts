@@ -1630,9 +1630,9 @@ const deCH: Dict = {
   },
   tr: (s: string): string => DE_MESSAGES.reduce((acc, [re, to]) => acc.replace(re, to), s),
   meta: {
-    title: `${CH_NAME}: Welches Studium passt zu mir?`,
+    title: 'Studienwahl: Was soll ich studieren oder was passt zu mir?',
     description:
-      'Finde Studiengänge an Schweizer Hochschulen: mit einem kurzen Fragebogen oder zusätzlich deinen Daten. Passende Fächer gratis, dein bester Studiengang und ein freiwilliger KI-Vergleich im vollen Report.',
+      'Was soll ich studieren? Ein kurzer Fragebogen zu Interessen und Schulfächern zeigt Studiengänge an Schweizer Hochschulen, die zu dir passen. Ohne Konto.',
     keywords: ['Was soll ich studieren', 'Welches Studium passt zu mir', 'Studienwahl Test', 'Studiengänge Schweiz', 'Fachhochschule oder Uni', 'ETH Studium', 'Studienberatung', 'RIASEC', 'Big Five'],
     start: 'Finde deinen Studiengang',
     startDesc: 'Beantworte einen kurzen Fragebogen und ergänze danach auf Wunsch Daten aus YouTube, Google, Instagram, TikTok oder GitHub. Alles läuft in deinem Browser.',
@@ -1717,9 +1717,9 @@ const DE_OVERRIDES: DeepPartial<Dict> = {
     whereLocalSub: 'Hochschulen mit Studiengängen in diesem Fach.',
   },
   meta: {
-    title: `${DE_NAME}: Welches Studium passt zu mir?`,
+    title: 'Studienwahl: Was soll ich studieren oder was passt zu mir?',
     description:
-      'Finde dein Studienfach aus dem, was du wirklich schaust, suchst und likest: YouTube, Google, Instagram, TikTok und GitHub plus ein kurzer Fragebogen. Dazu passende Studiengänge in der Schweiz, Frankreich, UK, den Niederlanden und weiteren Ländern, für Deutschland der direkte Weg zur Studiensuche. Deine Daten bleiben in deinem Browser.',
+      'Was soll ich studieren? Ein kurzer Fragebogen zu Interessen und Schulfächern zeigt Studiengänge, die zu dir passen, auch im Ausland. Ohne Konto.',
     keywords: ['Was soll ich studieren', 'Welches Studium passt zu mir', 'Studienwahltest', 'Studiengänge Deutschland', 'Uni oder FH', 'Studienorientierung', 'RIASEC', 'Big Five'],
     results: 'Dein Ergebnis',
     fieldsDesc: (n: number) => `${n} Studienfächer erklärt: was du lernst, wem sie liegen, wohin sie führen und wo du in Deutschland danach suchst.`,
@@ -1770,9 +1770,9 @@ const AT_OVERRIDES: DeepPartial<Dict> = {
     whereLocalSub: 'Hochschulen mit Studien in diesem Fach.',
   },
   meta: {
-    title: `${AT_NAME}: Welches Studium passt zu mir?`,
+    title: 'Studienwahl: Was soll ich studieren oder was passt zu mir?',
     description:
-      'Finde dein Studienfach aus dem, was du wirklich schaust, suchst und likest: YouTube, Google, Instagram, TikTok und GitHub plus ein kurzer Fragebogen. Dazu passende Studien in Österreich, der Schweiz, Frankreich, UK, den Niederlanden und weiteren Ländern. Deine Daten bleiben in deinem Browser.',
+      'Was soll ich studieren? Ein kurzer Fragebogen zu Interessen und Schulfächern zeigt Studien in Österreich und Nachbarländern, die zu dir passen. Ohne Konto.',
     keywords: ['Was soll ich studieren', 'Welches Studium passt zu mir', 'Studienwahl Test', 'Studieren in Österreich', 'Uni oder FH', 'Studienberatung', 'RIASEC', 'Big Five'],
     results: 'Dein Ergebnis',
     fieldsDesc: (n: number) => `${n} Studienfächer erklärt: was du lernst, wem sie liegen, wohin sie führen und wo du in Österreich danach suchst.`,
@@ -2145,7 +2145,7 @@ const frCH = mergeDeep(en, {
   trust: { openSource: 'Open source', nothingStored: 'Tu choisis les données envoyées à l’IA', viewCode: 'Voir le code sur GitHub', footer: 'Open source (MIT) sur GitHub', point: 'Open source : chaque ligne de code est publique', startTitle: 'Tes fichiers restent sur ton appareil', startNote: 'Les fichiers sont lus uniquement dans ce navigateur ; rien n’est téléversé. Une analyse IA est facultative et demande ton accord.' },
   tr: (s: string): string => FR_MESSAGES.reduce((text, [pattern, replacement]) => text.replace(pattern, replacement), s),
   meta: {
-    title: `${CH_FR_IT_NAME} : Qu’étudier ?`, description: 'Trouve les domaines d’études qui te correspondent à partir de tes activités numériques et d’un bref questionnaire. Tes données restent dans ton navigateur.',
+    title: 'Choix d’études : qu’étudier et qu’est-ce qui me convient ?', description: 'Qu’étudier ? Un bref questionnaire sur tes intérêts et tes matières montre les formations suisses qui te correspondent. Sans compte.',
     keywords: ['Qu’étudier', 'Orientation universitaire', 'Études en Suisse', 'Choix des études', 'EPF ou HES'],
     start: 'Trouver mon domaine', startDesc: 'Réponds à un bref questionnaire, puis ajoute tes données si tu le souhaites. Tout se passe dans ton navigateur.',
     results: 'Ton résultat', fields: 'Domaines d’études', fieldsDesc: (n: number) => `${n} domaines d’études : matières, profils et hautes écoles en Suisse.`,
@@ -2517,7 +2517,7 @@ const itCH = mergeDeep(en, {
   trust: { openSource: 'Open source', nothingStored: 'Scegli tu cosa inviare all’IA', viewCode: 'Vedi il codice su GitHub', footer: 'Open source (MIT) su GitHub', point: 'Open source: ogni riga di codice è pubblica', startTitle: 'I tuoi file restano sul tuo dispositivo', startNote: 'I file vengono letti solo in questo browser; nulla viene caricato. L’analisi IA è facoltativa e richiede il tuo consenso.' },
   tr: (s: string): string => IT_MESSAGES.reduce((text, [pattern, replacement]) => text.replace(pattern, replacement), s),
   meta: {
-    title: `${CH_FR_IT_NAME}: cosa dovrei studiare?`, description: 'Scopri le aree di studio adatte a te grazie alle tue attività digitali e a un breve questionario. I tuoi dati restano nel browser.',
+    title: 'Scelta di studi: cosa studiare e cosa fa per me?', description: 'Cosa studiare? Un breve questionario su interessi e materie scolastiche mostra i corsi svizzeri adatti a te. Senza account.',
     keywords: ['Cosa studiare', 'Orientamento universitario', 'Studiare in Svizzera', 'Scelta degli studi', 'Politecnico o SUP'],
     start: 'Trova la mia area', startDesc: 'Rispondi a un breve questionario, poi aggiungi i tuoi dati se vuoi. Tutto avviene nel browser.',
     results: 'Il tuo risultato', fields: 'Aree di studio', fieldsDesc: (n: number) => `${n} aree di studio: contenuti, profili e scuole universitarie in Svizzera.`,
