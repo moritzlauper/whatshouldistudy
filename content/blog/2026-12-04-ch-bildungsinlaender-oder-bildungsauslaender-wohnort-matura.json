@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-04",
+  "site": "ch",
+  "fields": [
+    "computer-science"
+  ],
+  "sources": [
+    {
+      "title": "MINT-Fächer an den Hochschulen 2024, BFS",
+      "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/28645991/master"
+    },
+    {
+      "title": "Hochschulstatistik 2022, BFS",
+      "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/31068673/master"
+    },
+    {
+      "title": "Die meisten ausländischen Studenten kommen aus drei Ländern (nau.ch)",
+      "url": "https://www.nau.ch/politik/international/die-meisten-auslandischen-studenten-kommen-aus-drei-landern-67101760"
+    },
+    {
+      "title": "Studiengebühren Universität Bern",
+      "url": "https://www.unibe.ch/studium/organisatorisches/semestereinschreibung/gebuehren/index_ger.html"
+    },
+    {
+      "title": "Um Defizite aufzufangen: Studiengebühren an den Schweizer Hochschulen steigen | cash",
+      "url": "https://www.cash.ch/news/top-news/um-defizite-aufzufangen-studiengebuhren-an-den-schweizer-hochschulen-steigen-894369"
+    },
+    {
+      "title": "Swiss Scholarships for International Students 2026 | ibani",
+      "url": "https://www.ibani.com/en/guides/scholarships-financial-aid-international-students-switzerland"
+    },
+    {
+      "title": "17 Prozent internationale Studierende an den Hochschulen - Studierende an den Schweizer Hochschulen 2013: Analysebericht | Medienmitteilung | Portal Statistik Schweiz",
+      "url": "https://www.bfs.admin.ch/bfs/de/home/statistiken/bildung-wissenschaft.assetdetail.39194.html"
+    },
+    {
+      "title": "Studierende und Abschlüsse auf Tertiärstufe in der Schweiz",
+      "url": "https://www.swissstats.bfs.admin.ch/data/webviewer/appId/ch.admin.bfs.swissstat/article/issue221521582200-01/package"
+    }
+  ],
+  "de": {
+    "slug": "bildungsinlaender-oder-bildungsauslaender-wohnort-matura",
+    "title": "Bildungsinländer oder Bildungsausländer? Warum bei der Matura der Wohnort zählt",
+    "description": "Wer in der Schweiz als Bildungsausländer gilt, entscheidet der Ort der Zulassung, nicht der Pass. Was das für Gebühren und deine Studienwahl bedeutet.",
+    "body": "Wer an einer Schweizer Hochschule studieren will, stösst früher oder später auf das Wort Bildungsausländer. Es klingt nach Pass, meint aber etwas anderes. Das Bundesamt für Statistik (BFS) unterscheidet nach dem Ort, an dem du deine Hochschulzugangsberechtigung erworben hast. [Bildungsausländer](https://dam-api.bfs.admin.ch/hub/api/dam/assets/28645991/master) sind ausländische Staatsangehörige, die ihre Zulassung im Ausland gemacht haben.\n\nSchweizer Staatsangehörige gelten dagegen immer als Bildungsinländer. Dasselbe gilt für Ausländerinnen und Ausländer, die ihre Matura in der Schweiz abgelegt haben. Für die Statistik ist also die Schule massgebend und nicht die Staatsbürgerschaft.\n\nDie Unterscheidung ist älter als die heutigen Gebührenregeln. Das BFS zählte im Studienjahr 2013 rund 30’800 internationale Studierende an den Schweizer Hochschulen. Davon hatten 17% ihren Zulassungsausweis ausserhalb der Schweiz erworben. Die Mehrzahl, nämlich 63%, stammte aus den Nachbarländern Frankreich, Italien, Österreich, Liechtenstein und Deutschland. Nur rund 20% kamen von ausserhalb Europas.\n\n## Was die Zahlen zeigen\n\nIm Studienjahr 2024/25 waren laut einer Auswertung von nau.ch zu BFS-Daten rund 63’200 ausländische Personen an Schweizer Hochschulen eingeschrieben. Zwei Drittel von ihnen kamen aus EU-Staaten. Die grössten Gruppen bildeten Deutsche, Franzosen und Italiener. Zusammen machten sie 12% aller Studierenden aus.\n\nDie BFS-Hochschulstatistik 2022 zeigt einen klaren Unterschied nach Studienstufe. An den Fachhochschulen waren weniger als 10% der Bachelorstudierenden Bildungsausländer. Auf Masterstufe lag der Anteil bei 36%.\n\nWer im Bachelor einsteigt, ist also meistens Bildungsinländer. Im Master ist der Anteil deutlich höher. Das sollte dich nicht abschrecken, aber du solltest wissen, in welche Gruppe du fällst, bevor du einen Masterplan festlegst.\n\nDie Statistik nach Staatsangehörigkeit zeigt ein ähnliches Bild. Im Studienjahr 2019/20 lag der Anteil ausländischer Studierender auf Bachelorstufe bei 17%. An den universitären Hochschulen waren es 21%, an den Fachhochschulen und Pädagogischen Hochschulen 15%. Auf Doktoratsstufe lag der Anteil bei 56%. Das BFS erklärt den hohen Anteil an den Universitäten damit, dass diese Studiengänge für Bildungsausländer sehr attraktiv sind.\n\n## Der Wohnort bei der Matura zählt\n\nBei den Gebühren gelten eigene Regeln, und dort wird es konkret. Die Universität Bern macht die Einordnung am Wohnsitz fest. Der Zuschlag gilt, wenn dein zivilrechtlicher Wohnsitz zum Zeitpunkt des Erwerbs der Zulassung weder in der Schweiz noch in Liechtenstein lag. Wer bereits vor dem Herbstsemester 2026 eingeschrieben war, zahlt den bisherigen Satz, bis das laufende Studium abgeschlossen ist. Die [Gebührenregelung der Universität Bern](https://www.unibe.ch/studium/organisatorisches/semestereinschreibung/gebuehren/index_ger.html) beschreibt die Details.\n\nDie Regel stellt also zwei Fragen: Wo wohnst du, und wann war das? Massgebend ist der Zeitpunkt, an dem du die Zulassung erworben hast. Der Zeitpunkt der Einschreibung zählt nicht.\n\nDie Statistik und die Gebührenregel sind also nicht dasselbe. Ein Schweizer Maturand, der bei der Zulassung in Deutschland wohnte, zählt für das BFS als Bildungsinländer. An der Universität Bern kann er trotzdem unter den Zuschlag fallen. Ob das bei dir zutrifft, klärst du am besten direkt mit der Hochschule.\n\nAn der ETH Zürich und an der EPFL gilt seit 2025 ein anderer Satz. Für Studierende ohne Schweizer oder EU-Pass stieg die Gebühr von CHF 730 auf CHF 2’190 pro Semester, wie [cash](https://www.cash.ch/news/top-news/um-defizite-aufzufangen-studiengebuhren-an-den-schweizer-hochschulen-steigen-894369) berichtet. Pro Jahr sind das 2’920 Franken mehr. Nach Angaben von ibani bleiben Studierende auf dem tieferen Satz, die bei der Zulassung in der Schweiz wohnten. Dasselbe gilt für EU- und EFTA-Staatsangehörige mit passender Bewilligung.\n\nAuch an der Berner Fachhochschule steigen die Gebühren ab Herbst 2026. Das ist ein Kostenthema und wird hier nur am Rande erwähnt.\n\n## Was Eltern und Lehrpersonen wissen sollten\n\nEltern und Lehrpersonen schauen bei Anmeldeformularen oft zuerst auf die Staatsangehörigkeit. Die Gebühren- und Zulassungsregeln fragen aber nach dem Wohnsitz bei der Matura. Wer Schülerinnen und Schüler begleitet, die im Ausland zur Schule gingen oder dort wohnten, sollte die Unterlagen zum Wohnsitz früh zusammensuchen. Die Frage gehört direkt an die Hochschule, bevor die Anmeldung läuft.\n\n## Was du jetzt prüfen kannst\n\nFür deine Situation lohnt sich eine kurze Abklärung in vier Schritten:\n\n- Wo erwirbst du deine Zulassung, also in welchem Land und an welcher Schule?\n- Wo lag dein zivilrechtlicher Wohnsitz zu diesem Zeitpunkt?\n- Welche Staatsangehörigkeiten hast du?\n- Welche Gebührenregel gilt an der Hochschule, die dich interessiert?\n\nWer noch nicht weiss, welches Fach zu ihm passt, kann mit dem [kostenlosen Fragebogen](start) auf wasstudieren beginnen. Wer sich für Informatik interessiert, findet auf der [Fachseite Informatik](field:computer-science) passende Studiengänge.\n\nEin Umzug nach der Matura ändert an dieser Einordnung nichts, weil die Regel auf den Zeitpunkt der Zulassung schaut. Wer im Ausland Matura macht, sollte deshalb früh festhalten, wo der Wohnsitz damals lag."
+  }
+}

@@ -26,5 +26,6 @@ import p22 from './2026-11-23-ch-mappe-test-vorspiel-fristen-kunst-musikstudien-
 import p23 from './2026-11-25-ch-ingenieur-werden-gesucht-lohn-haengt-an-der-branche.json' with { type: 'json' }
 import p24 from './2026-11-27-ch-jus-studieren-schweiz-anmeldung-herbststart-anwaltspatent.json' with { type: 'json' }
 import p25 from './2026-11-29-ch-pibs-direkt-nach-matura-fh-mit-praxis-ab-2027-nur-mint.json' with { type: 'json' }
+import p26 from './2026-12-04-ch-bildungsinlaender-oder-bildungsauslaender-wohnort-matura.json' with { type: 'json' }
 
-export const POSTS = [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, p23, p24, p25] as Post[]
+export const POSTS = [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, p23, p24, p25, p26] as Post[]
