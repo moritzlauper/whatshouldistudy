@@ -1,3 +1,5 @@
+import { sameSite } from './official-facts.ts'
+
 /**
  * Pure helpers for finding a programme's own page on its institution's site
  * (scrapers/discover-programme-pages.ts): comparing names, reading a page's title and
@@ -78,4 +80,42 @@ export function verifiedProgrammeTitle(p: { name: string; level: string }, title
     professional: /\b(medicine|dentistry|veterinary|medecine|medisin)\b/,
   }
   return evidence[p.level]?.test(text) ?? false
+}
+
+/** Linked pages that belong to another kind of study than the degree itself. */
+const OTHER_STUDY = /\b(minor|nebenfach|doktorat|doctorat|doctorate|phd|weiterbildung|continuing)\b/
+
+/**
+ * Where a short overview page links to the programme's own page elsewhere on the institution's site, as UZH does:
+ * «Weitere Informationen zum Bachelor Geographie» on uzh.ch points to geo.uzh.ch. The link text has to name the
+ * programme and its level, and neither the other level nor a minor or doctorate; null when no link does.
+ */
+export function programmeLink(html: string, pageUrl: string, programme: { name: string; level: string }): string | null {
+  const core = coreName(programme.name)
+  const other: 'bachelor' | 'master' = programme.level === 'master' ? 'bachelor' : 'master'
+  if (core.length < 4 || (programme.level !== 'bachelor' && programme.level !== 'master')) return null
+  const decode = (s: string) => s
+    .replace(/&#x([0-9a-f]+);/gi, (_, n: string) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+  const page = new URL(pageUrl)
+  const docOf = (u: URL) => `${u.host.replace(/^www\./, '')}${u.pathname.replace(/\/$/, '')}`
+  for (const m of html.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+    let target: URL
+    try {
+      target = new URL(decode(m[1]).trim(), page)
+    } catch {
+      continue
+    }
+    if (!/^https?:$/.test(target.protocol) || docOf(target) === docOf(page) || /\.(pdf|docx?|xlsx?|pptx?|zip)$/i.test(target.pathname)) continue
+    if (!sameSite(page.href, target.href)) continue
+    const text = plain(decode(m[2].replace(/<[^>]+>/g, ' ')))
+    if (!` ${text} `.includes(` ${core} `) || OTHER_STUDY.test(text)) continue
+    const levels = levelsIn(text)
+    if (!levels.has(programme.level as 'bachelor' | 'master') || levels.has(other)) continue
+    target.hash = ''
+    return target.href
+  }
+  return null
 }

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { coreName, headingsOf, levelsIn, namesProgramme, NOT_A_PROGRAMME, plain, sitemapLocs, STUDY_PATH } from '../lib/page-match.ts'
+import { coreName, headingsOf, levelsIn, namesProgramme, NOT_A_PROGRAMME, plain, programmeLink, sitemapLocs, STUDY_PATH } from '../lib/page-match.ts'
 
 test('names are compared in plain letters, without the level word or the brackets', () => {
   assert.equal(plain('Historische und Kulturwissenschaften (fächerübergreifend)'), 'historische und kulturwissenschaften facherubergreifend')
@@ -40,4 +40,24 @@ test('events, news and single people are not a programme page', () => {
   assert.equal(NOT_A_PROGRAMME.test('/veranstaltungen/masterfeier-sek-i'), true)
   assert.equal(NOT_A_PROGRAMME.test('/news/2026/diplomfeier'), true)
   assert.equal(NOT_A_PROGRAMME.test('/studium/film'), false)
+})
+
+test('an overview page leads to the programme’s own page only by a link naming the programme and its level', () => {
+  const page = 'https://www.uzh.ch/de/studies/programs/bachelor/psychology.html'
+  const psy = { name: 'Bachelor Psychologie', level: 'bachelor' }
+  const html = (links: string) => `<p>Was ist Psychologie?</p>${links}`
+  // UZH: the self link and the breadcrumb come first, the institute's page under «Weiterführende Informationen».
+  assert.equal(
+    programmeLink(html('<a href="/de/studies/programs/bachelor/psychology.html#top">Psychologie</a><a href="/de/studies/programs/bachelor.html">Studienprogramme Bachelor</a><a href=" https://www.psychologie.uzh.ch/de/studium/bscmsc/bachelor.html">Bachelor Psychologie</a>'), page, psy),
+    'https://www.psychologie.uzh.ch/de/studium/bscmsc/bachelor.html',
+  )
+  assert.equal(programmeLink(html('<a href="https://www.geo.uzh.ch/de/bachelor/geography-bachelor.html">Weitere Informationen zum <b>Bachelor Geographie</b></a>'), page, { name: 'Bachelor Geographie', level: 'bachelor' }), 'https://www.geo.uzh.ch/de/bachelor/geography-bachelor.html')
+  assert.equal(programmeLink(html('<a href="https://www.oec.uzh.ch/en/studies/master/it/ds.html">Master&#039;s degree program Data Science</a>'), page, { name: 'Master Data Science', level: 'master' }), 'https://www.oec.uzh.ch/en/studies/master/it/ds.html')
+  // A minor, the other level, another site, a document or the subject alone are not the programme's page.
+  assert.equal(programmeLink(html('<a href="https://www.geo.uzh.ch/de/minors/sds-minor.html">Weitere Informationen zum Minor Spatial Data Science</a>'), page, { name: 'Master Spatial Data Science', level: 'master' }), null)
+  assert.equal(programmeLink(html('<a href="https://www.psychologie.uzh.ch/de/studium/bscmsc/master.html">Master Psychologie</a>'), page, psy), null)
+  assert.equal(programmeLink(html('<a href="https://www.psychologie.ch/bachelor">Bachelor Psychologie</a>'), page, psy), null)
+  assert.equal(programmeLink(html('<a href="https://www.psychologie.uzh.ch/curriculum.pdf">Bachelor Psychologie</a>'), page, psy), null)
+  assert.equal(programmeLink(html('<a href="https://www.psychologie.uzh.ch/de.html">Psychologie</a>'), page, psy), null)
+  assert.equal(programmeLink(html('<a href="https://www.psychologie.uzh.ch/de/studium/bscmsc/bachelor.html">Bachelor Psychologie</a>'), page, { name: 'Medizin', level: 'professional' }), null)
 })

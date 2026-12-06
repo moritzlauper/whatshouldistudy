@@ -119,3 +119,27 @@ test('facts workflow covers the shared country list and persists per-country pro
   for (const name of ['us-scorecard', 'fr-parcoursup', 'uk-discoveruni', 'nl-duo', 'no-dbh', 'fi-opintopolku', 'au-cricos', 'kr-academyinfo']) assert.ok(run.includes(`'${name}'`))
   assert.equal(PROGRAMME_COUNTRIES.includes('CH'), true)
 })
+
+test('a thin overview page is read together with the programme page it links to, a full page alone', async () => {
+  const overview = '<title>Psychologie | UZH</title><p>Was ist Psychologie? Die Psychologie erforscht das Erleben und Verhalten.</p><a href="https://www.psychologie.uzh.ch/de/studium/bscmsc/bachelor.html">Bachelor Psychologie</a>'
+  const institute = `<p>${'Major 120 ECTS und Minor 60 ECTS, Beginn nur im Herbstsemester, Propädeutikum im ersten Jahr. '.repeat(4)}</p>`
+  const requested: string[] = []
+  const read = (async (url: string) => {
+    requested.push(url)
+    if (url.includes('psychologie.uzh.ch')) return { status: 200, text: institute }
+    return { status: 200, text: url.endsWith('long.html') ? `${overview}<p>${'x '.repeat(2500)}</p>` : overview }
+  }) as Parameters<typeof programmePageText>[1]
+  const psy = { name: 'Bachelor Psychologie', level: 'bachelor' }
+  const thin = await programmePageText('https://www.uzh.ch/de/studies/programs/bachelor/psychology.html', read, undefined, psy)
+  assert.match(thin.text, /^Psychologie \| UZH[\s\S]*Was ist Psychologie/)
+  assert.match(thin.text, /Linked page of this programme \(https:\/\/www\.psychologie\.uzh\.ch\/de\/studium\/bscmsc\/bachelor\.html\):\nMajor 120 ECTS/)
+  assert.equal(requested.length, 2)
+  // Without the programme (a page shared by several), or on a full page, nothing else is read.
+  requested.length = 0
+  assert.doesNotMatch((await programmePageText('https://www.uzh.ch/de/studies/programs/bachelor/psychology.html', read)).text, /Linked page/)
+  assert.doesNotMatch((await programmePageText('https://www.uzh.ch/de/studies/programs/bachelor/long.html', read, undefined, psy)).text, /Linked page/)
+  assert.equal(requested.length, 2)
+  // A linked page that cannot be read leaves the overview's text as it was.
+  const failing = (async (url: string) => (url.includes('psychologie.uzh.ch') ? { status: 403, text: '' } : { status: 200, text: overview })) as Parameters<typeof programmePageText>[1]
+  assert.equal((await programmePageText('https://www.uzh.ch/de/studies/programs/bachelor/psychology.html', failing, undefined, psy)).text, (await programmePageText('https://www.uzh.ch/de/studies/programs/bachelor/psychology.html', failing)).text)
+})

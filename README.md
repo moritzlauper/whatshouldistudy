@@ -722,6 +722,14 @@ the page text is not. Named specialisations and distinctive statements require
 literal source evidence; incomplete or duplicate response batches are retried
 once and otherwise retain previous readings. Spending is capped per run (`--max-usd`).
 
+A short overview page (under 4,000 characters of text) that links to the programme's
+own page on the same site is read together with it, as UZH's `uzh.ch/studies` pages
+link to the institutes (`programmeLink` in `lib/page-match.ts`). The link text must
+name the programme and its level, and not a minor, doctorate or the other level. The
+hash covers both texts, so these programmes are read again once. The workflow input
+`institution` (for example `Universität Zürich`) limits a run to one institution's
+pages and keeps all other readings.
+
 Distinctive points are translated into DE/FR/IT/EN, and `/api/facts` selects the
 reader's language. Original statements remain private alongside their translations.
 Legacy points without translations are omitted

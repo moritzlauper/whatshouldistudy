@@ -43,6 +43,10 @@ on:
         required: false
         default: false
         type: boolean
+      institution:
+        description: 'Only read the pages of this institution, by its name in the data (e.g. Universität Zürich). Empty = all. Other readings stay.'
+        required: false
+        default: ''
       ensemble:
         description: 'Also rate the interest profile with three models in three runs each (Haiku, Sonnet, Opus 5.5); about 6 US cents per page, within max_usd'
         required: false
@@ -152,13 +156,15 @@ jobs:
           REREAD: ${{ inputs.reread }}
           TRANSLATE_ONLY: ${{ inputs.translate_only }}
           ENSEMBLE: ${{ inputs.ensemble }}
+          INSTITUTION: ${{ inputs.institution }}
         run: |
           EXTRA=""
           if [ "$REREAD" = "true" ]; then EXTRA="--reread"; fi
           if [ "$ENSEMBLE" = "true" ]; then EXTRA="$EXTRA --ensemble"; fi
           if [ "$TRANSLATE_ONLY" = "true" ]; then EXTRA="--translate-only"; fi
           node scrapers/programme-facts.ts --data data-in --previous facts-prev/facts.json \
-            --out facts-out/facts.json --country "$COUNTRY" --limit "$LIMIT" --max-usd "$MAX_USD" --pages page-index/pages.json $EXTRA
+            --out facts-out/facts.json --country "$COUNTRY" --limit "$LIMIT" --max-usd "$MAX_USD" --pages page-index/pages.json $EXTRA \
+            ${INSTITUTION:+--institution "$INSTITUTION"}
 
       - name: Store the readings
         env:

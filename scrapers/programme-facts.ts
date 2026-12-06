@@ -12,8 +12,15 @@
  * and spread are kept with the reading. A page is rated again only when its
  * text changed. All calls count against the same --max-usd cap.
  *
+ * A short overview page that links to the programme's own page on the same site
+ * is read together with that page (scrapers/lib/programme-page-text.ts). The
+ * hash covers both, so such a programme is read again once the link is found.
+ *
+ * --institution limits which pages this run reads to one institution, by its
+ * name in the data. All other readings are kept as they are.
+ *
  *   node scrapers/programme-facts.ts --data <dir> --previous <file> --out <file>
- *        [--country CH] [--limit 20] [--max-usd 3] [--reread] [--ensemble]
+ *        [--country CH] [--limit 20] [--max-usd 3] [--reread] [--ensemble] [--institution <name>]
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -93,6 +100,7 @@ async function main() {
   // Read every page again, also those whose text did not change (after a change to the prompt).
   const reread = process.argv.includes('--reread')
   const ensemble = process.argv.includes('--ensemble')
+  const institution = arg('--institution', '').trim()
   const translateOnly = process.argv.includes('--translate-only')
   if (!outFile || (translateOnly ? !previousFile : !dataDir)) throw new Error('usage: --data <dir> --out <file> [--previous <file>] [--country CH] [--limit N] [--max-usd 3]; or --translate-only --previous <file> --out <file>')
   if (!factsAiConfigured()) throw new Error('ANTHROPIC_API_KEY is required')
@@ -117,6 +125,7 @@ async function main() {
 
   // A programme gets its own page: the checked one, else the feed's link. A homepage describes no programme.
   const candidates = rows
+    .filter((r) => !institution || r.institution === institution)
     .flatMap((r) => {
       const url = programmePage(r, index)
       if (!url) return []
@@ -124,7 +133,8 @@ async function main() {
     })
     .sort((a, b) => (index.attempts[a.r.id] ?? '').localeCompare(index.attempts[b.r.id] ?? '') || (previous[a.r.id]?.at ?? '').localeCompare(previous[b.r.id]?.at ?? '') || a.r.id.localeCompare(b.r.id))
     .slice(0, limit)
-  log(`${country}: ${candidates.length} programmes with a page of their own, of ${rows.length} in the data`)
+  log(`${country}: ${candidates.length} programmes with a page of their own${institution ? ` at ${institution}` : ''}, of ${rows.length} in the data`)
+  if (institution && !candidates.length) throw new Error(`No programme pages for ${institution}; keeping previous readings`)
 
   const byUrl = new Map<string, typeof candidates>()
   for (const c of candidates) byUrl.set(c.url, [...(byUrl.get(c.url) ?? []), c])
@@ -148,7 +158,8 @@ async function main() {
       continue
     }
     const discovered = members.find(({ r }) => index.pages[r.id]?.url === url)?.r
-    const res = await programmePageText(url, get, discovered)
+    // Only a page read for one programme may follow that programme's link.
+    const res = await programmePageText(url, get, discovered, members.length === 1 ? members[0].r : undefined)
     stats.pages++
     const text = res.status === 200 ? res.text.slice(0, MAX_CHARS) : ''
     if (text.length < MIN_CHARS) {
