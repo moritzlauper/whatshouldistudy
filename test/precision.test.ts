@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { textTopics } from '../lib/engine/classifier.ts'
 import { combinedScore, localFit, orderByNumber, aiPersonalFit, shownScore, toPersonalFit, validatedTopics, type ProgrammeFacts } from '../lib/engine/programme-fit.ts'
 import { exactBatch } from '../lib/ai-batch.ts'
-import { pageText } from '../lib/official-facts.ts'
+import { pageText, robotsCrawlDelay } from '../lib/official-facts.ts'
 import { completeSentence, FACTS_VERSION, normaliseFact } from '../scrapers/lib/facts.ts'
 import { bfhList, bfhOffers, studyFacts, toProgramme, unifrDetail, zhawList } from '../scrapers/ch-hochschulen.ts'
 import { preserveInstitutions } from '../scrapers/lib/completeness.ts'
@@ -128,6 +128,32 @@ test('the shared crawler checks robots before pages and redirected targets', asy
   assert.equal((await read('https://x.ch/start')).status, 403)
   assert.equal((await read('https://x.ch/public')).text, 'public')
   assert.deepEqual(calls, ['/robots.txt', '/start', '/public'])
+})
+
+test('robots.txt Crawl-delay: only the rules for every crawler count, capped at a minute', () => {
+  assert.equal(robotsCrawlDelay('User-agent: *\nCrawl-Delay: 4\nDisallow: /wp-admin/'), 4)
+  assert.equal(robotsCrawlDelay('User-agent: Bingbot\nCrawl-delay: 10\n\nUser-agent: *\nDisallow: /x'), 0)
+  assert.equal(robotsCrawlDelay('User-agent: Googlebot\nUser-agent: *\nCrawl-delay: 0.5'), 0.5)
+  assert.equal(robotsCrawlDelay('User-agent: *\nCrawl-delay: 3600'), 60)
+  assert.equal(robotsCrawlDelay('User-agent: *\nCrawl-delay: soon'), 0)
+  assert.equal(robotsCrawlDelay(''), 0)
+})
+
+test('the shared crawler waits the Crawl-delay per site, and only on that site', async () => {
+  const at: Record<string, number[]> = {}
+  const request = (async (url: string | URL | Request) => {
+    const u = new URL(String(url))
+    if (u.pathname === '/robots.txt') return new Response(u.host === 'slow.at' ? 'User-agent: *\nCrawl-delay: 0.3\n' : '')
+    ;(at[u.host] ??= []).push(Date.now())
+    return new Response('page')
+  }) as typeof fetch
+  const read = siteReader(0, request)
+  await read('https://slow.at/a')
+  await read('https://fast.ch/a')
+  await read('https://fast.ch/b')
+  await read('https://slow.at/b')
+  assert.ok(at['slow.at'][1] - at['slow.at'][0] >= 280, `slow.at waited ${at['slow.at'][1] - at['slow.at'][0]} ms`)
+  assert.ok(at['fast.ch'][0] - at['slow.at'][0] < 200, 'another site does not wait for slow.at')
 })
 
 test('robots outages stop crawling, while an absent robots file allows a public page', async () => {

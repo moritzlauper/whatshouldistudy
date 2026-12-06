@@ -8,7 +8,8 @@
  * Only universities listed here are read. Add one only with a written
  * agreement; the replies are kept in the private outreach repository.
  * Same rules as scrapers/ch-hochschulen.ts: facts only, no texts, robots.txt
- * respected, one request every 1.5 seconds (scrapers/lib/site-fetch.ts).
+ * respected, one request every 1.5 seconds or the site's Crawl-delay if longer
+ * (scrapers/lib/site-fetch.ts).
  */
 import type { Level } from '../../lib/programmes.ts'
 import { absolute, decode, durationIn, languagesIn, text } from '../ch-hochschulen.ts'

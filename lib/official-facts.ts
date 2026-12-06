@@ -62,6 +62,30 @@ export function robotsAllow(robots: string, url: string): boolean {
   return best ? best[0] : true
 }
 
+/** The Crawl-delay robots.txt asks of any crawler (the rules for `*`), in seconds; 0 without one. At most a minute. */
+export function robotsCrawlDelay(robots: string): number {
+  let applies = false
+  let inAgents = false
+  for (const raw of robots.split(/\r?\n/)) {
+    const line = raw.replace(/#.*/, '').trim()
+    const m = /^([a-z-]+)\s*:\s*(.*)$/i.exec(line)
+    if (!m) continue
+    const key = m[1].toLowerCase()
+    if (key === 'user-agent') {
+      if (!inAgents) applies = false
+      inAgents = true
+      if (m[2].trim() === '*') applies = true
+      continue
+    }
+    inAgents = false
+    if (applies && key === 'crawl-delay') {
+      const seconds = Number(m[2].trim())
+      if (Number.isFinite(seconds) && seconds > 0) return Math.min(seconds, 60)
+    }
+  }
+  return 0
+}
+
 // Named entities on university pages: accents of German, French and Italian, and punctuation.
 const ENTITIES: Record<string, string> = {
   nbsp: ' ', amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', shy: '', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', laquo: '«', raquo: '»', ndash: '–', mdash: '—', hellip: '…', middot: '·', bull: '•',

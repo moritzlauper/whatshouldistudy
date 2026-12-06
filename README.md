@@ -715,7 +715,8 @@ and in emails, never on a public page.
 Haiku 5.5 at Anthropic read public programme pages for CH, FR, GB, NL, NO, FI, AU,
 KR and US (`scrapers/programme-facts.ts`,
 rules and prompt in `scrapers/lib/facts.ts`). robots.txt is respected, one request
-goes out every 1.5 seconds, including robots and redirects. A reading is refreshed
+goes out every 1.5 seconds, including robots and redirects, and per site no faster
+than its `Crawl-delay` asks (at most a minute). A reading is refreshed
 when the page text or the reader version changes: the hash and version are kept,
 the page text is not. Named specialisations and distinctive statements require
 literal source evidence; incomplete or duplicate response batches are retried
