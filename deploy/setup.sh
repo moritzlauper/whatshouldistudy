@@ -13,8 +13,6 @@ if ! command -v docker >/dev/null; then
   curl -fsSL https://get.docker.com | $SUDO sh
   [ -n "$SUDO" ] && $SUDO usermod -aG docker "$USER"
 fi
-# Right after installing, the docker group only applies to new logins.
-DOCKER="docker"; docker info >/dev/null 2>&1 || DOCKER="$SUDO docker"
 
 # Only deploy/ is needed on the server.
 if [ ! -d "$DIR/.git" ]; then
@@ -23,6 +21,11 @@ if [ ! -d "$DIR/.git" ]; then
 fi
 cd "$DIR"
 git pull --quiet --ff-only
+# Pull without login, as in update.sh: another app's expired ghcr.io login makes GHCR refuse the image.
+export DOCKER_CONFIG="$DIR/deploy/.docker"
+mkdir -p "$DOCKER_CONFIG"
+# Right after installing, the docker group only applies to new logins.
+DOCKER="docker"; docker info >/dev/null 2>&1 || DOCKER="$SUDO env DOCKER_CONFIG=$DOCKER_CONFIG docker"
 [ -f "$HOME/.env.production" ] && mv "$HOME/.env.production" deploy/.env.production
 if [ ! -s deploy/.env.production ]; then echo "deploy/.env.production fehlt: zuerst vom Mac kopieren."; exit 1; fi
 chmod 600 deploy/.env.production

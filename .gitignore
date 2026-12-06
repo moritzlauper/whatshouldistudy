@@ -11,3 +11,7 @@ next-env.d.ts
 # result to the data branch)
 /scrapers/out
 /scrapers/cache
+
+# Own server (deploy/update.sh)
+deploy/.docker/
+deploy/.failed-image

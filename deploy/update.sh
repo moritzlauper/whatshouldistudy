@@ -5,6 +5,10 @@
 # is rolled back and skipped until a newer one arrives.
 set -eu
 cd "$(dirname "$0")/.."
+# Pull without login: a ghcr.io login of another app on the server expires, and GHCR then
+# refuses even this public image.
+export DOCKER_CONFIG="$PWD/deploy/.docker"
+mkdir -p "$DOCKER_CONFIG"
 compose="docker compose -f deploy/compose.yml"
 image=ghcr.io/moritzlauper/whatshouldistudy:latest
 force=no; [ "${1:-}" = "--force" ] && force=yes
