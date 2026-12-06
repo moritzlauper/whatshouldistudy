@@ -1,0 +1,68 @@
+name: wsis-image
+
+# Builds the Docker image for the own server and pushes it to GHCR. The server pulls it with
+# deploy/update.sh and never builds itself (deploy/README.md). The build only needs the public
+# NEXT_PUBLIC_* values and read access to the facts store, both in the secret WSIS_BUILD_ENV;
+# Stripe, mail and token secrets stay on the server.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - 'private-reports/**'
+      - 'test/**'
+      - '**/*.md'
+  workflow_dispatch:
+
+concurrency:
+  group: wsis-image
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build env
+        env:
+          BUILD_ENV: ${{ secrets.WSIS_BUILD_ENV }}
+        run: |
+          if [ -z "$BUILD_ENV" ]; then
+            echo "::error::Secret WSIS_BUILD_ENV fehlt (deploy/README.md)"
+            exit 1
+          fi
+          umask 077
+          printf '%s\n' "$BUILD_ENV" > "$RUNNER_TEMP/build.env"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ghcr.io/moritzlauper/whatshouldistudy:latest
+            ghcr.io/moritzlauper/whatshouldistudy:${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          secret-files: env=${{ runner.temp }}/build.env
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Remove build env
+        if: always()
+        run: rm -f "$RUNNER_TEMP/build.env"
