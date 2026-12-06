@@ -1,3 +1,4 @@
+import path from 'node:path'
 import type { NextConfig } from 'next'
 
 /**
@@ -5,11 +6,15 @@ import type { NextConfig } from 'next'
  * mounts it under a path instead, for running it as a zone inside another site.
  */
 const basePath = (process.env.WSIS_BASE_PATH || '').replace(/\/+$/, '')
+const standalone = process.env.WSIS_STANDALONE === '1'
 
 const nextConfig: NextConfig = {
   // The Docker image for the own server (deploy/) needs a self-contained server.js;
   // Vercel builds without this switch.
-  output: process.env.WSIS_STANDALONE === '1' ? 'standalone' : undefined,
+  output: standalone ? 'standalone' : undefined,
+  // On the own server ISR pages stay in memory only (cache-handler.mjs explains why).
+  cacheHandler: standalone ? path.join(process.cwd(), 'cache-handler.mjs') : undefined,
+  cacheMaxMemorySize: standalone ? 0 : undefined,
   basePath: basePath || undefined,
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
   // The analysis runs entirely in the browser; the server only handles
