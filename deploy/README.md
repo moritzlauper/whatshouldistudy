@@ -12,21 +12,9 @@ Die Seite läuft als Docker-Container mit dem Standalone-Server von Next.js. Cad
 
 ## Einmalige Einrichtung
 
-1. Auf dem Server prüfen, ob Docker läuft und ob Port 80 oder 443 schon belegt ist (zum Beispiel durch formsly):
+`deploy/setup.sh` erledigt die Einrichtung auf einem Ubuntu- oder Debian-Server: Es installiert bei Bedarf git, cron und Docker, klont das Repo nach `~/whatshouldistudy`, übernimmt die Env-Datei, startet den Container und trägt den Cron für automatische Updates ein. Sind Port 80 und 443 frei, startet es auch Caddy. Sind sie belegt (zum Beispiel durch formsly), zeigt es den Prozess an; dann gehört der Inhalt von `deploy/Caddyfile` in den bestehenden Proxy mit Ziel `127.0.0.1:3100`. Der Build braucht kurzzeitig rund 2 GB Arbeitsspeicher, der laufende Container rund 100 MB.
 
-   ```sh
-   docker --version; docker compose version; free -h; sudo ss -tlnp | grep -E ':(80|443|3100) '
-   ```
-
-   Fehlt Docker, installiert es `curl -fsSL https://get.docker.com | sudo sh` (danach `sudo usermod -aG docker $USER` und neu einloggen). Der Build braucht kurzzeitig rund 2 GB Arbeitsspeicher, der laufende Container rund 100 MB.
-
-2. Repo klonen:
-
-   ```sh
-   git clone https://github.com/moritzlauper/whatshouldistudy.git ~/whatshouldistudy
-   ```
-
-3. Auf dem Mac in `deploy/.env.production` die vier leeren Werte eintragen und die Datei auf den Server kopieren:
+1. Auf dem Mac in `deploy/.env.production` die vier leeren Werte eintragen:
 
    | Variable | Woher |
    |---|---|
@@ -35,35 +23,23 @@ Die Seite läuft als Docker-Container mit dem Standalone-Server von Next.js. Cad
    | `SMTP_PASSWORD` | Passwort des Infomaniak-Postfachs aus `SMTP_USER` |
    | `WSIS_TOKEN_SECRET` | Derselbe Wert wie auf Vercel. Ein anderer Wert macht die Freischaltungen aller bisherigen Käufer ungültig. |
 
-   ```sh
-   scp ~/codespace/whatshouldistudy/deploy/.env.production SERVER:whatshouldistudy/deploy/.env.production
-   ssh SERVER chmod 600 whatshouldistudy/deploy/.env.production
-   ```
-
-4. Proxy wählen. Sind 80 und 443 frei, übernimmt der mitgelieferte Caddy:
+2. Env-Datei und Skript ins Home-Verzeichnis des Servers kopieren:
 
    ```sh
-   echo COMPOSE_PROFILES=proxy > ~/whatshouldistudy/deploy/.env
+   scp ~/codespace/whatshouldistudy/deploy/.env.production ~/codespace/whatshouldistudy/deploy/setup.sh SERVER:
    ```
 
-   Läuft schon ein Caddy auf dem Server, kommt der Inhalt von `deploy/Caddyfile` in dessen Konfiguration; er leitet dann auf `127.0.0.1:3100` weiter. Bei nginx braucht es pro Domain einen `proxy_pass http://127.0.0.1:3100` mit `proxy_set_header Host $host`.
-
-5. Bauen und starten, dann lokal auf dem Server prüfen:
+3. Auf dem Server:
 
    ```sh
-   ~/whatshouldistudy/deploy/deploy.sh --force
-   curl -s -o /dev/null -w '%{http_code}\n' -H 'Host: wasstudieren.ch' http://127.0.0.1:3100/
+   sh setup.sh
    ```
 
-6. Automatische Updates bei jedem Push auf `main` (`crontab -e`):
-
-   ```
-   */10 * * * * $HOME/whatshouldistudy/deploy/deploy.sh >> $HOME/wsis-deploy.log 2>&1
-   ```
+   Am Schluss gibt das Skript für vier Domains den HTTP-Status aus. Steht dort 200, kann der DNS umgestellt werden. Spätere Pushes auf `main` baut `deploy/deploy.sh` alle zehn Minuten nach, `deploy/deploy.sh --force` baut sofort neu (zum Beispiel nach einer Änderung an der Env-Datei).
 
 ## DNS umstellen
 
-Beim Registrar für alle sieben Domains den Eintrag `@` und `www` als A-Record auf `194.182.188.91` setzen und die Vercel-Einträge (A `76.76.21.21`, CNAME `cname.vercel-dns.com`, allfällige AAAA) entfernen. Domains: whatshouldistudy.com, whatshouldistudy.ch, whatshouldistudy.de, whatshouldistudy.at, wasstudieren.ch, wasstudieren.at, findemeinstudium.de.
+Beim Registrar für alle sieben Domains den Eintrag `@` und `www` als A-Record auf `194.182.188.91` setzen und die Vercel-Einträge entfernen (heute A `216.198.79.1` und `64.29.17.1`, früher auch `76.76.21.21` oder CNAME `cname.vercel-dns.com`, allfällige AAAA). Alle sieben liegen bei METANET: whatshouldistudy.com, whatshouldistudy.ch, whatshouldistudy.de, whatshouldistudy.at, wasstudieren.ch, wasstudieren.at, findemeinstudium.de.
 
 Sobald eine Domain auf den Server zeigt, holt Caddy das Zertifikat. Bis der DNS überall umgestellt ist, beantwortet Vercel die übrigen Anfragen, die Seite fällt also nicht aus. Danach kurz einen Testkauf mit dem Stripe-Webhook prüfen.
 
