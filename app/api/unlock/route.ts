@@ -8,7 +8,11 @@ import { USAGE_OPTOUT_HEADER } from '@/lib/usage-optout.ts'
 
 /** Exchanges a paid Checkout session for an unlock token, plus what the page needs to count the sale. */
 export async function GET(req: Request) {
-  const sid = new URL(req.url).searchParams.get('session_id') ?? ''
+  const params = new URL(req.url).searchParams
+  const sid = params.get('session_id') ?? ''
+  // renew=1 replaces a stored token the server no longer accepts (lib/unlock-renew.ts). Stripe is asked as after a
+  // purchase, but it is no sale: nothing is counted and no price goes back for measurement.
+  const renew = params.get('renew') === '1'
   const mode = paymentMode()
   if (mode === 'off') return NextResponse.json({ error: 'Payments are not configured.' }, { status: 503 })
 
@@ -28,8 +32,8 @@ export async function GET(req: Request) {
   const signed = signToken(mode === 'stripe' ? sid : 'free')
   if (!signed) return NextResponse.json({ error: 'WSIS_TOKEN_SECRET is not set.' }, { status: 500 })
   // Only paid sessions; a reload of the thank-you page counts again. A browser with measurement switched off is not counted.
-  if (mode === 'stripe' && req.headers.get(USAGE_OPTOUT_HEADER) !== '1') after(() => countUsage([eventCounter('unlock')]))
-  return NextResponse.json({ ...signed, ...sale }, { headers: { 'Cache-Control': 'no-store' } })
+  if (mode === 'stripe' && !renew && req.headers.get(USAGE_OPTOUT_HEADER) !== '1') after(() => countUsage([eventCounter('unlock')]))
+  return NextResponse.json(renew ? signed : { ...signed, ...sale }, { headers: { 'Cache-Control': 'no-store' } })
 }
 
 /** Checks a token from a shared link; nothing is stored. */

@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { getState, loadCompareRows, studentId, unlockToken, update, useAppState } from '@/lib/store.ts'
+import { renewedUnlockToken } from '@/lib/unlock-renew.ts'
 import { orgsText } from '@/lib/site/orgs-text.ts'
 import { reportOfferText } from '@/lib/site/report-offer.ts'
 import { withdrawalText } from '@/lib/site/withdrawal-text.ts'
@@ -386,7 +387,11 @@ export function Programmes({ results, prefs, topics = [], hideFirst = true, shar
   const weights = useMemo(() => (topics.length ? topicWeights(topics) : undefined), [topics])
   const topicMap = useMemo(() => new Map(topics.map((x) => [x.key, x])), [topics])
 
-  useEffect(() => setToken(unlockToken()), [])
+  useEffect(() => {
+    setToken(unlockToken())
+    // Only differs from the stored token when the server refused it and a new one was issued.
+    renewedUnlockToken().then((renewed) => { if (renewed) setToken(renewed) }).catch(() => {})
+  }, [])
 
   const teaserKey = JSON.stringify({ fields, prefs, topics: weights })
   const teaser = teaserReply?.key === teaserKey ? teaserReply.data : null
