@@ -4,7 +4,7 @@
 // shared server's disk was full. This handler keeps pages in memory only and drops the least
 // recently used ones beyond MAX_BYTES; a dropped page is simply rendered again.
 
-const MAX_BYTES = 128 * 1024 * 1024
+const MAX_BYTES = 96 * 1024 * 1024
 const cache = new Map()
 let total = 0
 

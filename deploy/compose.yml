@@ -18,6 +18,10 @@ services:
       - "127.0.0.1:3100:3000"
     # The server is shared with other apps: a leak restarts this container instead of starving them.
     mem_limit: 768m
+    # formsly and its Supabase have priority on this server: this app gets at most one of the two
+    # cores, and under memory pressure the kernel ends it first.
+    cpus: 1.0
+    oom_score_adj: 500
     logging:
       driver: json-file
       options:
