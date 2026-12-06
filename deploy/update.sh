@@ -23,13 +23,15 @@ if [ "$force" = no ] && [ "$latest" = "$(cat deploy/.failed-image 2>/dev/null ||
 fi
 
 before=$(docker inspect -f '{{.Id}}' whatshouldistudy-web-1 2>/dev/null || true)
-if [ "$force" = yes ]; then $compose up -d --force-recreate web; else $compose up -d web; fi
+# Quiet unless something fails: this runs every five minutes.
+recreate=""; [ "$force" = yes ] && recreate="--force-recreate"
+out=$($compose up -d $recreate web 2>&1) || { echo "$out"; exit 1; }
 after=$(docker inspect -f '{{.Id}}' whatshouldistudy-web-1)
 [ "$before" = "$after" ] && exit 0
 
 short=$(echo "$latest" | cut -d: -f2 | cut -c1-12)
 for _ in $(seq 1 20); do
-  if curl -fsS -o /dev/null -H 'Host: whatshouldistudy.com' http://127.0.0.1:3100/; then
+  if curl -fs -o /dev/null -H 'Host: whatshouldistudy.com' http://127.0.0.1:3100/; then
     log "läuft mit Image $short"
     rm -f deploy/.failed-image
     docker image prune -f --filter "label=org.opencontainers.image.source=https://github.com/moritzlauper/whatshouldistudy" >/dev/null
