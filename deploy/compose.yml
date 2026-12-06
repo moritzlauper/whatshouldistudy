@@ -1,0 +1,42 @@
+# whatshouldistudy on the own server, started from the repository folder:
+#   docker compose -f deploy/compose.yml up -d --build
+# The app listens on 127.0.0.1:3100. With COMPOSE_PROFILES=proxy (in deploy/.env) a Caddy
+# container serves the domains with HTTPS; without it an existing proxy on the server points to 3100.
+services:
+  web:
+    build:
+      context: ..
+      secrets: [env]
+    image: whatshouldistudy:latest
+    env_file: .env.production
+    environment:
+      VERCEL_GIT_REPO_OWNER: moritzlauper
+      VERCEL_GIT_REPO_SLUG: whatshouldistudy
+      NEXT_PUBLIC_VERCEL_ANALYTICS: "0"
+    ports:
+      - "127.0.0.1:3100:3000"
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    profiles: [proxy]
+    depends_on: [web]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      WSIS_UPSTREAM: web:3000
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    restart: unless-stopped
+
+secrets:
+  env:
+    file: .env.production
+
+volumes:
+  caddy-data:
+  caddy-config:

@@ -7,6 +7,9 @@ import type { NextConfig } from 'next'
 const basePath = (process.env.WSIS_BASE_PATH || '').replace(/\/+$/, '')
 
 const nextConfig: NextConfig = {
+  // The Docker image for the own server (deploy/) needs a self-contained server.js;
+  // Vercel builds without this switch.
+  output: process.env.WSIS_STANDALONE === '1' ? 'standalone' : undefined,
   basePath: basePath || undefined,
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
   // The analysis runs entirely in the browser; the server only handles

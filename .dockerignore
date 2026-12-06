@@ -1,0 +1,13 @@
+.git
+.next
+node_modules
+.env*
+!.env.example
+deploy/.env*
+private-reports
+docs
+test
+*.md
+.vercel
+.claude
+.agents

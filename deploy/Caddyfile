@@ -1,0 +1,25 @@
+# The seven domains of whatshouldistudy; proxy.ts picks the country by host.
+# WSIS_UPSTREAM is web:3000 in the bundled Caddy container, 127.0.0.1:3100 for a Caddy on the host.
+whatshouldistudy.com, whatshouldistudy.ch, whatshouldistudy.de, whatshouldistudy.at, wasstudieren.ch, wasstudieren.at, findemeinstudium.de {
+	encode zstd gzip
+
+	# The two language redirects of the former Vercel firewall: German-speaking browsers
+	# on the English .ch and .de domains go to the German site of the country.
+	@de_ch {
+		host whatshouldistudy.ch
+		header_regexp Accept-Language ^de
+	}
+	redir @de_ch https://wasstudieren.ch 302
+	@de_de {
+		host whatshouldistudy.de
+		header_regexp Accept-Language ^de
+	}
+	redir @de_de https://findemeinstudium.de 302
+
+	reverse_proxy {$WSIS_UPSTREAM:127.0.0.1:3100}
+}
+
+# www goes to the domain without www, as on Vercel.
+www.whatshouldistudy.com, www.whatshouldistudy.ch, www.whatshouldistudy.de, www.whatshouldistudy.at, www.wasstudieren.ch, www.wasstudieren.at, www.findemeinstudium.de {
+	redir https://{labels.1}.{labels.0}{uri} permanent
+}
