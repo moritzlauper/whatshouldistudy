@@ -24,10 +24,10 @@ export function UnlockedView() {
     const sid = new URLSearchParams(window.location.search).get('session_id') ?? ''
     fetch(withBase(`/api/unlock?session_id=${encodeURIComponent(sid)}`), { headers: usageOptedOut() ? { [USAGE_OPTOUT_HEADER]: '1' } : {} })
       .then(async (res) => {
-        const j = (await res.json()) as { token?: string; expiresAt?: number; error?: string; price?: Price; emailHash?: string }
+        const j = (await res.json()) as { token?: string; expiresAt?: number; error?: string; price?: Price }
         if (!j.token || !j.expiresAt) throw new Error(j.error ?? t.misc.couldNotUnlock)
         update((s) => ({ ...s, unlock: { token: j.token!, expiresAt: j.expiresAt! } }))
-        if (j.price) measurePurchase({ id: sid, amount: j.price.amount, currency: j.price.currency, emailHash: j.emailHash })
+        if (j.price) measurePurchase({ id: sid, amount: j.price.amount, currency: j.price.currency })
         const state = getState()
         const ready = resultsReady(state.answers, Object.values(state.summaries).filter(Boolean).length)
         router.replace(ready ? `${r.results}#${r.anchors.programmes}` : r.start)

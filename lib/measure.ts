@@ -4,8 +4,8 @@ import { SITE_URL } from './site.ts'
 import { CH_FR_IT_URL, LOCAL_SITES, SITES } from './site/config.ts'
 
 /**
- * Ad measurement: Google Analytics 4 and Google Ads conversions through the
- * Google tag (gtag.js) with Consent Mode v2, plus Vercel Web Analytics for
+ * Measurement: Google Analytics 4 through the Google tag (gtag.js) with
+ * Consent Mode v2, plus Vercel Web Analytics for
  * cookieless page counts. Everything is optional: without the ids nothing loads.
  *
  * Events carry the step, the price and the Stripe session id, never anything
@@ -16,12 +16,6 @@ import { CH_FR_IT_URL, LOCAL_SITES, SITES } from './site/config.ts'
 
 // Literal process.env reads: Next inlines NEXT_PUBLIC_ values only when written out.
 export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID ?? ''
-export const ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? ''
-const LABELS = {
-  purchase: process.env.NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL ?? '',
-  lead: process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL ?? '',
-  checkout: process.env.NEXT_PUBLIC_GOOGLE_ADS_CHECKOUT_LABEL ?? '',
-}
 /**
  * Where consent is still missing (EU/EEA and UK before a choice, or after a refusal):
  * advanced loads the Google tag denied, so it sends cookieless pings Google
@@ -30,7 +24,7 @@ const LABELS = {
 export const CONSENT_MODE: 'basic' | 'advanced' = process.env.NEXT_PUBLIC_CONSENT_MODE === 'basic' ? 'basic' : 'advanced'
 export const VERCEL_ANALYTICS = process.env.NEXT_PUBLIC_VERCEL_ANALYTICS === '1'
 /** The id gtag.js is loaded with; further destinations are added with config. */
-export const TAG_ID = GA4_ID || ADS_ID
+export const TAG_ID = GA4_ID
 export const GOOGLE_TAG = !!TAG_ID
 
 export type Consent = 'granted' | 'denied'
@@ -98,7 +92,7 @@ export function onConsent(fn: () => void): () => void {
   }
 }
 
-const consentState = (c: Consent) => ({ ad_storage: c, ad_user_data: c, ad_personalization: c, analytics_storage: c })
+const consentState = (c: Consent) => ({ analytics_storage: c })
 
 /** Removes Google's cookies (_ga, _gid, _gcl_*) from this host and its parent domains. */
 export function clearGoogleCookies() {
@@ -138,12 +132,10 @@ export function startGoogleTag(consent: Consent) {
   }
   const g = window.gtag
   g('consent', 'default', { ...consentState('denied'), wait_for_update: 500 })
-  g('set', 'ads_data_redaction', true)
   if (consent === 'granted') g('consent', 'update', consentState('granted'))
   g('js', new Date())
   // Page views are sent by hand on every route change, with a cleaned address.
   if (GA4_ID) g('config', GA4_ID, { send_page_view: false, linker: { domains: linkDomains() } })
-  if (ADS_ID) g('config', ADS_ID, { send_page_view: false, allow_enhanced_conversions: true })
 }
 
 export function updateConsent(c: Consent) {
@@ -152,8 +144,8 @@ export function updateConsent(c: Consent) {
   window.gtag?.('consent', 'update', consentState(c))
 }
 
-/** Query parameters that may reach analytics: campaign tags and ad click ids. Everything else (OAuth codes, Stripe sessions) stays out. */
-const KEEP = /^(utm_[a-z_]+|gclid|gbraid|wbraid|gad_source|gad_campaignid)$/
+/** Only campaign tags may reach analytics. Everything else (including ad click ids, OAuth codes and Stripe sessions) stays out. */
+const KEEP = /^utm_[a-z_]+$/
 
 export function cleanUrl(href: string): string {
   const u = new URL(href)
@@ -180,10 +172,6 @@ function event(name: string, params: Record<string, unknown> = {}) {
   window.gtag?.('event', name, params)
 }
 
-function conversion(label: string, params: Record<string, unknown> = {}) {
-  if (ADS_ID && label) event('conversion', { send_to: `${ADS_ID}/${label}`, ...params })
-}
-
 const item = (p: Price) => ({ item_id: 'full-report', item_name: 'Full programme report', price: p.amount, quantity: 1 })
 
 /** A source was connected or an export dropped. Only which kind, never what came out. */
@@ -200,19 +188,14 @@ export function measureResult() {
     // Counted once per page load then.
   }
   event('generate_lead', { lead_source: 'analysis' })
-  conversion(LABELS.lead)
 }
 
 export function measureCheckout(p: Price) {
   event('begin_checkout', { currency: p.currency, value: p.amount, items: [item(p)] })
-  conversion(LABELS.checkout, { value: p.amount, currency: p.currency })
 }
 
-/** A paid unlock. The Stripe session id deduplicates reloads in GA4 and Google Ads. */
-export function measurePurchase(p: { id: string; amount: number; currency: string; emailHash?: string }) {
+/** A paid unlock. The Stripe session id deduplicates reloads in GA4. */
+export function measurePurchase(p: { id: string; amount: number; currency: string }) {
   const price = { currency: p.currency, amount: p.amount }
-  // Enhanced conversions: the address is hashed on our server and sent only while ad data use is allowed.
-  if (p.emailHash && current === 'granted') window.gtag?.('set', 'user_data', { sha256_email_address: p.emailHash })
   event('purchase', { transaction_id: p.id, currency: p.currency, value: p.amount, items: [item(price)] })
-  conversion(LABELS.purchase, { transaction_id: p.id, value: p.amount, currency: p.currency })
 }

@@ -749,8 +749,8 @@ const en = {
     whereLocalSub: 'Universities that teach this field, from official statistics.',
   },
   consent: {
-    ask: 'May we measure which ads bring people here? Google Analytics and Google Ads set cookies for that. Your history, your answers and your result never go into it.',
-    info: 'We use Google Analytics and Google Ads to measure which ads bring people here. Your history, your answers and your result never go into it.',
+    ask: 'May we use Google Analytics to understand how people find and use this site? It sets cookies for that. Your history, your answers and your result never go into it.',
+    info: 'We use Google Analytics to understand how people find and use this site. Your history, your answers and your result never go into it.',
     accept: 'Allow',
     ok: 'OK',
     deny: 'Refuse',
@@ -1532,8 +1532,8 @@ const deCH: Dict = {
     whereLocalSub: 'Hochschulen mit Bachelor- oder Master-Studierenden in diesem Fach, laut Bundesamt für Statistik.',
   },
   consent: {
-    ask: 'Dürfen wir messen, welche Werbung Leute hierher bringt? Google Analytics und Google Ads setzen dafür Cookies. Dein Verlauf, deine Antworten und dein Resultat fliessen nie ein.',
-    info: 'Wir messen mit Google Analytics und Google Ads, welche Werbung Leute hierher bringt. Dein Verlauf, deine Antworten und dein Resultat fliessen nie ein.',
+    ask: 'Dürfen wir mit Google Analytics verstehen, wie Leute diese Seite finden und nutzen? Dafür setzt Google Analytics Cookies. Dein Verlauf, deine Antworten und dein Resultat fliessen nie ein.',
+    info: 'Wir nutzen Google Analytics, um zu verstehen, wie Leute diese Seite finden und nutzen. Dein Verlauf, deine Antworten und dein Resultat fliessen nie ein.',
     accept: 'Erlauben',
     ok: 'OK',
     deny: 'Ablehnen',
@@ -1788,8 +1788,8 @@ const frCH = mergeDeep(en, {
   work: WORK_FR,
   contentAi: CONTENT_AI.fr,
   consent: {
-    ask: 'Pouvons-nous mesurer quelles publicités amènent des visiteurs ici ? Google Analytics et Google Ads utilisent pour cela des cookies. Ton historique, tes réponses et ton résultat n’y entrent jamais.',
-    info: 'Nous mesurons avec Google Analytics et Google Ads quelles publicités amènent des visiteurs ici. Ton historique, tes réponses et ton résultat n’y entrent jamais.',
+    ask: 'Pouvons-nous utiliser Google Analytics pour comprendre comment les visiteurs trouvent et utilisent ce site ? Google Analytics utilise des cookies pour cela. Ton historique, tes réponses et ton résultat n’y entrent jamais.',
+    info: 'Nous utilisons Google Analytics pour comprendre comment les visiteurs trouvent et utilisent ce site. Ton historique, tes réponses et ton résultat n’y entrent jamais.',
     accept: 'Autoriser',
     ok: 'OK',
     deny: 'Refuser',
@@ -2162,8 +2162,8 @@ const itCH = mergeDeep(en, {
   work: WORK_IT,
   contentAi: CONTENT_AI.it,
   consent: {
-    ask: 'Possiamo misurare quali annunci portano visitatori qui? Google Analytics e Google Ads usano dei cookie per farlo. La tua cronologia, le tue risposte e il tuo risultato non vi entrano mai.',
-    info: 'Con Google Analytics e Google Ads misuriamo quali annunci portano visitatori qui. La tua cronologia, le tue risposte e il tuo risultato non vi entrano mai.',
+    ask: 'Possiamo usare Google Analytics per capire come le persone trovano e usano questo sito? Google Analytics usa cookie per farlo. La tua cronologia, le tue risposte e il tuo risultato non vi entrano mai.',
+    info: 'Usiamo Google Analytics per capire come le persone trovano e usano questo sito. La tua cronologia, le tue risposte e il tuo risultato non vi entrano mai.',
     accept: 'Consenti',
     ok: 'OK',
     deny: 'Rifiuta',

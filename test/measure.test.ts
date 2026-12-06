@@ -18,11 +18,11 @@ test('consent: a stored choice wins over the country default', () => {
   assert.equal(effectiveConsent('granted', 'opt-in'), 'granted')
 })
 
-test('measured addresses keep campaign parameters and click ids only', () => {
+test('measured addresses keep campaign parameters only', () => {
   assert.equal(cleanUrl('https://whatshouldistudy.ch/unlocked?session_id=cs_live_123'), 'https://whatshouldistudy.ch/unlocked')
   assert.equal(
     cleanUrl('https://whatshouldistudy.ch/?utm_source=google&gclid=abc&ref=x&gad_source=1#r=shared'),
-    'https://whatshouldistudy.ch/?utm_source=google&gclid=abc&gad_source=1',
+    'https://whatshouldistudy.ch/?utm_source=google',
   )
   assert.equal(cleanUrl('https://whatshouldistudy.com/start?added=youtube#sources'), 'https://whatshouldistudy.com/start')
 })

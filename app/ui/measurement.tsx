@@ -26,7 +26,7 @@ function cleanVercel(e: BeforeSendEvent): BeforeSendEvent | null {
   return unmeasured(new URL(e.url).pathname) ? null : { ...e, url: cleanUrl(e.url) }
 }
 
-/** Loads the Google tag as far as the visitor's country and choice allow, sends page views and asks or informs once. */
+/** Loads the Google Analytics tag as far as the visitor's country and choice allow, sends page views and asks or informs once. */
 export function Measurement() {
   const { site } = useSite()
   const config = useConfig(site)

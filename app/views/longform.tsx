@@ -403,7 +403,7 @@ export function PrivacyView({ site, base, locale }: SiteProps) {
         )}
         {GOOGLE_TAG && (
           <>
-            <p>Pour savoir quelles publicités amènent des visiteurs et combien d’entre eux achètent le rapport, nous utilisons Google Analytics et Google Ads de Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irlande). Google dépose pour cela des cookies et apprend quelles pages tu consultes et si tu affiches un résultat, commences un achat ou paies, avec le montant et la devise. S’y ajoutent ton adresse IP et des informations sur le navigateur et l’appareil. Lors d’un achat, un hachage (SHA-256) de ton adresse e-mail est transmis à Google Ads afin d’attribuer l’achat à une annonce. L’adresse elle-même n’est pas transmise.</p>
+            <p>Pour comprendre comment le site est utilisé et comment les visiteurs le trouvent, nous utilisons Google Analytics de Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irlande). Google dépose pour cela des cookies et apprend quelles pages tu consultes et si tu affiches un résultat, commences un achat ou paies, avec le montant et la devise. S’y ajoutent ton adresse IP et des informations sur le navigateur et l’appareil.</p>
             <p>Ton historique, tes sources, tes réponses, tes domaines et ton résultat n’entrent jamais dans cette mesure. Nous n’utilisons pas les données de l’interface YouTube à des fins publicitaires.</p>
             <p>La mesure dépend de l’endroit où tu te trouves. Depuis l’UE, l’EEE et le Royaume-Uni, nous ne déposons des cookies Google qu’avec ton consentement (art. 6, al. 1, let. a RGPD).{' '}
               {CONSENT_MODE === 'advanced'
@@ -452,7 +452,7 @@ export function PrivacyView({ site, base, locale }: SiteProps) {
         )}
         {GOOGLE_TAG && (
           <>
-            <p>Per sapere quali annunci portano visitatori e quanti di loro acquistano il report, usiamo Google Analytics e Google Ads di Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irlanda). Google imposta a questo scopo dei cookie e viene a sapere quali pagine visiti e se guardi un risultato, inizi un acquisto o paghi, con importo e valuta. A ciò si aggiungono il tuo indirizzo IP e informazioni su browser e dispositivo. In caso di acquisto, a Google Ads viene inviato un hash (SHA-256) del tuo indirizzo e-mail, per attribuire l’acquisto a un annuncio. L’indirizzo stesso non viene trasmesso.</p>
+            <p>Per capire come viene usato il sito e come le persone lo trovano, usiamo Google Analytics di Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irlanda). Google imposta a questo scopo dei cookie e viene a sapere quali pagine visiti e se guardi un risultato, inizi un acquisto o paghi, con importo e valuta. A ciò si aggiungono il tuo indirizzo IP e informazioni su browser e dispositivo.</p>
             <p>La tua cronologia, le tue fonti, le tue risposte, le tue aree e il tuo risultato non entrano mai in questa misurazione. Non usiamo i dati dell’interfaccia di YouTube per la pubblicità.</p>
             <p>La misurazione dipende da dove ti trovi. Dall’UE, dal SEE e dal Regno Unito impostiamo i cookie di Google solo con il tuo consenso (art. 6 par. 1 lett. a GDPR).{' '}
               {CONSENT_MODE === 'advanced'
@@ -479,7 +479,7 @@ export function PrivacyView({ site, base, locale }: SiteProps) {
         <h2>Lokale Daten, Serveranfragen und Anbieter</h2>
         <p>
           Deine Antworten bleiben standardmässig im Browser. Wir speichern keine Kopie deiner Exportdateien. Zusammenfassungen und eingelesene YouTube-Exporte liegen im Speicher deines Browsers. Ein Klick auf «Alle meine Daten löschen» entfernt sie. Der Hoster Vercel führt technische Protokolle, und wenn du bezahlst, speichert Stripe die Zahlung. Die freiwillige KI-Verarbeitung bei Infomaniak ist unten beschrieben.
-          {GOOGLE_TAG && ' Dazu bekommt Google Messdaten zu unserer Werbung, wie unten unter «Cookies und Messung» beschrieben.'}
+          {GOOGLE_TAG && ' Dazu bekommt Google Messdaten zur Nutzung der Website, wie unten unter «Cookies und Messung» beschrieben.'}
         </p>
 
         <h2>Open Source</h2>
@@ -543,7 +543,7 @@ export function PrivacyView({ site, base, locale }: SiteProps) {
         {GOOGLE_TAG && (
           <>
             <p>
-              Um zu sehen, welche Werbung Leute hierher bringt und wie viele davon den Report kaufen, nutzen wir Google Analytics und Google Ads von Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irland). Google setzt dafür Cookies und erfährt, welche Seiten du aufrufst und ob du ein Resultat ansiehst, den Kauf beginnst oder bezahlst, mit Betrag und Währung. Dazu kommen deine IP-Adresse und Angaben zu Browser und Gerät. Bei einem Kauf geht ausserdem ein Hash deiner E-Mail-Adresse (SHA-256) an Google Ads, damit Google den Kauf einer Anzeige zuordnen kann. Die Adresse selbst geht nicht an Google.
+              Um zu verstehen, wie die Website genutzt wird und wie Leute sie finden, nutzen wir Google Analytics von Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irland). Google setzt dafür Cookies und erfährt, welche Seiten du aufrufst und ob du ein Resultat ansiehst, den Kauf beginnst oder bezahlst, mit Betrag und Währung. Dazu kommen deine IP-Adresse und Angaben zu Browser und Gerät.
             </p>
             <p>
               Dein Verlauf, deine Quellen, deine Antworten, deine Fächer und dein Resultat fliessen nie in diese Messung ein. Daten aus der YouTube-Schnittstelle nutzen wir nicht für Werbung.
@@ -651,7 +651,7 @@ export function PrivacyView({ site, base, locale }: SiteProps) {
       {GOOGLE_TAG && (
         <>
           <p>
-            To see which ads bring people here and how many of them buy the report, we use Google Analytics and Google Ads by Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland). Google sets cookies for this and learns which pages you open and whether you view a result, start checkout or pay, with amount and currency, along with your IP address and browser and device details. When you buy, a hash of your email address (SHA-256) also goes to Google Ads so Google can match the purchase to an ad. The address itself does not.
+            To understand how the site is used and how people find it, we use Google Analytics by Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland). Google sets cookies for this and learns which pages you open and whether you view a result, start checkout or pay, with amount and currency, along with your IP address and browser and device details.
           </p>
           <p>Your history, your sources, your answers, your fields and your result never go into this measurement. Data from the YouTube API is not used for advertising.</p>
           <p>
