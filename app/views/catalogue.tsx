@@ -18,7 +18,7 @@ import { countryLabel, fieldBlurb, fieldCareers, fieldName, fmtMoney, fmtNumber,
 import { FIELDS, FIELD_BY_ID, GROUP_LABELS } from '@/lib/taxonomy/fields.ts'
 import type { FieldGroup } from '@/lib/taxonomy/fields.ts'
 import { CatalogueRow, languageName } from '../ui/catalogue-row.tsx'
-import { CatalogueSearch, MoreAt } from '../ui/catalogue-search.tsx'
+import { CatalogueSearch, MoreAt, TypeCard } from '../ui/catalogue-search.tsx'
 import { InstitutionGate, LevelSection } from '../ui/institution-filter.tsx'
 import { JsonLd, breadcrumbLd } from '../ui/json-ld.tsx'
 import { Burst, Sparkle } from '../ui/shapes.tsx'
@@ -208,8 +208,8 @@ export async function CountryView({ site, base, locale: selectedLocale, country:
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {types.map(([type, n]) => {
               const admission = admissionText(cc, type, lang(locale))
-              return (
-                <div key={type} className="card-sm p-5">
+              const body = (
+                <>
                   <div className="flex items-center gap-3">
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-line text-xl" style={{ background: TYPE_STYLE[type].color }} aria-hidden="true">
                       {TYPE_STYLE[type].glyph}
@@ -224,7 +224,13 @@ export async function CountryView({ site, base, locale: selectedLocale, country:
                       <span className="font-bold text-ink">{ct.admission}:</span> {admission}
                     </p>
                   )}
-                </div>
+                  {!LINK_ONLY[cc] && <p className="mt-3 text-sm font-bold text-accent">{ct.search.showType} →</p>}
+                </>
+              )
+              return LINK_ONLY[cc] ? (
+                <div key={type} className="card-sm p-5">{body}</div>
+              ) : (
+                <TypeCard key={type} type={type} className="card-sm p-5 transition">{body}</TypeCard>
               )
             })}
           </div>

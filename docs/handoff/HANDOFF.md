@@ -2,6 +2,13 @@
 
 Für die nächste Person oder den nächsten Agenten, die hier weiterarbeiten. Zuerst `AGENTS.md` lesen, die Regeln dort gelten (Paywall nicht umgehen, Next.js-Doku in `node_modules/next/dist/docs/`).
 
+## Hochschultypen auf der Länderseite sind anklickbar (10.12.2026)
+
+- Die vier Karten (Universität, Fachhochschule, ETH, Pädagogische Hochschule) auf `/studiengaenge` (Länderseite) sind jetzt Schaltflächen. Ein Klick füllt die Suche darunter mit diesem Typ: Chip «Hochschultyp: … ×» zum Entfernen, Liste und Zählung gefiltert. Tastatur: Enter und Leertaste.
+- Server: `searchCatalogue` nimmt `institutionType` (`lib/server/catalogue.ts`), die API liest `type` und lässt nur bekannte Typen zu (`app/api/catalogue/route.ts`). Die Suchkomponente sendet den Typ (`app/ui/catalogue-search.tsx`, Ereignis `catalogue-type`, Karte `TypeCard`).
+- Offen: Die Zahl auf der Karte (aus den Gesamtzahlen der Datenerzeugung) zählt nur Vollzeitstudiengänge; die Liste zählt zusätzlich Weiterbildungen (MAS, DAS, CAS) des Typs. Beispiel: Universität 33 auf der Karte, 36 in der Liste. Eine Angleichung braucht eine Zählung der Weiterbildungen je Typ in den Daten.
+- Geprüft im Browser bei 390 px: alle vier Karten klickbar, Chip und Zählung stimmen, Entfernen stellt die volle Suche wieder her, Enter auf einer Karte funktioniert, keine Fehler. tsc, Manifest und Testsuite ohne Fehlschlag.
+
 ## Deployments, Bots, Klagenfurt, UZH-Lesungen (6.12.2026)
 
 - Deployments: Vom 2. bis 6.12. endete jedes Produktions-Deployment nach zwei Sekunden mit «fatal: bad object 81f8162». Der Ignored Build Step verglich mit dem Commit des letzten erfolgreichen Deployments, einem Blog-Commit des Bots, der danach beim Überschreiben von `main` wegfiel. Jetzt baut Vercel, sobald `git diff` nicht fehlerfrei «keine Änderung» meldet. Der verlorene Artikel vom 1.12. ist wiederhergestellt. Live waren in dieser Zeit weder der deckende Header (Commit aefb9b9) noch die Zähleränderungen vom 3.12. Vor einem Force-Push auf `main` zuerst die Bot-Commits holen.

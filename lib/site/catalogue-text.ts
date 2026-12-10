@@ -33,6 +33,7 @@ const en = {
   filters: { type: 'Institution type', allTypes: 'All institution types', allPlaces: 'All locations', reset: 'Reset filters', none: 'No programmes match these filters. Choose a different type or location, or reset the filters.' },
   search: {
     label: 'Search programmes',
+    showType: 'Show programmes',
     placeholder: 'Subject, university or city',
     allLevels: 'All degrees',
     allInstitutions: 'All universities',
@@ -174,6 +175,7 @@ const deCH: CatalogueText = {
   filters: { type: 'Hochschultyp', allTypes: 'Alle Hochschultypen', allPlaces: 'Alle Orte', reset: 'Zurücksetzen', none: 'Keine Studiengänge für diese Filter. Wähle einen anderen Hochschultyp oder Ort oder setze die Filter zurück.' },
   search: {
     label: 'Studiengänge durchsuchen',
+    showType: 'Studiengänge anzeigen',
     placeholder: 'Fach, Hochschule oder Ort',
     allLevels: 'Alle Abschlüsse',
     allInstitutions: 'Alle Hochschulen',
@@ -310,6 +312,7 @@ const frCH: CatalogueText = {
   filters: { type: 'Type d’établissement', allTypes: 'Tous les types', allPlaces: 'Tous les lieux', reset: 'Réinitialiser', none: 'Aucune filière ne correspond à ces filtres. Choisis un autre type ou lieu, ou réinitialise les filtres.' },
   search: {
     label: 'Rechercher une filière',
+    showType: 'Voir les formations',
     placeholder: 'Domaine, haute école ou lieu',
     allLevels: 'Tous les diplômes',
     allInstitutions: 'Toutes les hautes écoles',
@@ -426,6 +429,7 @@ const itCH: CatalogueText = {
   filters: { type: 'Tipo di istituto', allTypes: 'Tutti i tipi', allPlaces: 'Tutti i luoghi', reset: 'Reimposta', none: 'Nessun corso corrisponde ai filtri. Scegli un altro tipo o luogo, oppure reimposta i filtri.' },
   search: {
     label: 'Cerca un corso di studio',
+    showType: 'Vedi i corsi',
     placeholder: 'Materia, istituto o luogo',
     allLevels: 'Tutti i titoli',
     allInstitutions: 'Tutte le scuole universitarie',

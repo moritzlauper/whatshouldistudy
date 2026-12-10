@@ -14,6 +14,8 @@ export interface CatalogueQuery {
   level?: Level
   /** Only this institution, by its exact name. */
   institution?: string
+  /** Only this kind of institution: uni, eth, fh, ph. */
+  institutionType?: string
   locale: Locale
   page: number
 }
@@ -50,6 +52,7 @@ export async function searchCatalogue(query: CatalogueQuery): Promise<CatalogueR
   shard.programmes.forEach((p, i) => {
     if (query.field && !p.fields.includes(query.field)) return
     if (query.institution && p.institution !== query.institution) return
+    if (query.institutionType && p.institutionType !== query.institutionType) return
     if (!words.every((w) => text[i].includes(w))) return
     levels[p.level] = (levels[p.level] ?? 0) + 1
     if (query.level && p.level !== query.level) return
