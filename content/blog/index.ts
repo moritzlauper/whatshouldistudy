@@ -31,5 +31,6 @@ import p27 from './2026-12-04-ch-bildungsinlaender-oder-bildungsauslaender-wohno
 import p28 from './2026-12-05-ch-tierarzt-werden-vetmed-studium-schweiz-bern-zuerich.json' with { type: 'json' }
 import p29 from './2026-12-07-ch-architektur-studieren-schweiz-drei-wege-praktikum-frueh.json' with { type: 'json' }
 import p30 from './2026-12-09-ch-matu2027-informatik-wirtschaft-grundlagenfach-studienwahl.json' with { type: 'json' }
+import p31 from './2026-12-11-ch-soziale-arbeit-studieren-anmeldung-praxis-schweiz-2027.json' with { type: 'json' }
 
-export const POSTS = [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, p23, p24, p25, p26, p27, p28, p29, p30] as Post[]
+export const POSTS = [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, p23, p24, p25, p26, p27, p28, p29, p30, p31] as Post[]
