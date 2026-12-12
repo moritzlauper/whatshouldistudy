@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T21:21:02.317Z",
+  "generatedAt": "2026-12-12T20:01:58.655Z",
   "jobs": [
     {
       "id": "SwissMedicalNetwork1:744000166661209",
@@ -15,7 +15,7 @@
       "employment": "Teilzeit",
       "postedAt": "2026-12-11T13:54:18.356Z",
       "validThrough": "2027-01-09T23:00:00.000Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -32,7 +32,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-10T10:58:09.375Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine",
         "administration"
@@ -50,7 +50,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-07-02T13:22:23.778Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -67,7 +67,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-25T08:54:34.551Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -84,7 +84,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-16T13:30:50.709Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -101,7 +101,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-07-22T12:08:56.062Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -118,7 +118,7 @@
       "entry": "unknown",
       "employment": "Werkvertrag",
       "postedAt": "2026-12-08T12:21:51.692Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "therapy"
       ]
@@ -135,7 +135,7 @@
       "entry": "unknown",
       "employment": "Contrat",
       "postedAt": "2026-12-01T13:27:51.229Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "therapy"
       ]
@@ -153,7 +153,7 @@
       "employment": "Teilzeit",
       "postedAt": "2026-11-23T09:46:05.479Z",
       "validThrough": "2027-01-21T23:00:00.000Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -171,7 +171,7 @@
       "employment": "Temps complet",
       "postedAt": "2026-11-20T09:14:51.025Z",
       "validThrough": "2027-01-18T23:00:00.000Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -188,7 +188,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-08-25T13:53:45.953Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -205,7 +205,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-08-18T13:05:26.054Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine",
         "administration"
@@ -223,7 +223,7 @@
       "entry": "experienced",
       "employment": "Full-time",
       "postedAt": "2026-11-19T11:03:21.999Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "administration"
       ]
@@ -240,7 +240,7 @@
       "entry": "experienced",
       "employment": "Vollzeit",
       "postedAt": "2026-11-19T10:57:36.150Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "people",
         "administration"
@@ -258,7 +258,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-11-23T13:44:49.059Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -275,7 +275,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-11-23T13:43:32.721Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -292,7 +292,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-17T13:32:45.621Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -309,7 +309,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-12-03T13:09:58.399Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -326,7 +326,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-11-27T08:24:32.482Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -343,7 +343,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-12-10T07:56:36.176Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "administration"
       ]
@@ -360,7 +360,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-12-03T13:36:20.203Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -377,7 +377,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-11-17T12:58:21.752Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "administration"
       ]
@@ -394,7 +394,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-11-16T09:27:29.784Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "administration"
       ]
@@ -411,7 +411,7 @@
       "entry": "unknown",
       "employment": "Full-time",
       "postedAt": "2026-11-06T12:01:21.808Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": []
     },
     {
@@ -426,7 +426,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-12-01T13:28:36.371Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -443,7 +443,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-11-23T06:24:59.765Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine",
         "care"
@@ -461,7 +461,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-08-17T13:47:01.278Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -478,7 +478,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-12-09T07:15:38.162Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -495,7 +495,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-11-27T07:39:29.554Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -512,7 +512,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-11-27T07:38:52.294Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -530,7 +530,7 @@
       "employment": "Stage",
       "postedAt": "2026-11-26T13:08:32.551Z",
       "validThrough": "2027-01-29T23:00:00.000Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": []
     },
     {
@@ -546,7 +546,7 @@
       "employment": "Stage",
       "postedAt": "2026-11-26T13:07:51.916Z",
       "validThrough": "2027-01-29T23:00:00.000Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "design"
       ]
@@ -563,7 +563,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-11-26T06:58:01.598Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -580,7 +580,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-11-11T14:20:13.369Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": []
     },
     {
@@ -595,7 +595,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-12-10T11:54:19.982Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": []
     },
     {
@@ -611,7 +611,7 @@
       "employment": "Full-time",
       "postedAt": "2026-10-07T12:20:07.268Z",
       "validThrough": "2026-12-30T23:00:00.000Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "environment"
       ]
@@ -628,7 +628,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-07-20T13:59:58.265Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -645,7 +645,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-12-09T09:22:44.883Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -662,7 +662,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-12-07T10:18:43.131Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "science",
         "hospitality"
@@ -680,7 +680,7 @@
       "entry": "unknown",
       "employment": "Contrat",
       "postedAt": "2026-12-01T13:51:30.973Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -697,7 +697,7 @@
       "entry": "unknown",
       "employment": "Contrat",
       "postedAt": "2026-12-01T12:06:13.390Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -714,7 +714,7 @@
       "entry": "training",
       "employment": "Contrat",
       "postedAt": "2026-11-19T11:14:25.748Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "administration"
       ]
@@ -731,7 +731,7 @@
       "entry": "training",
       "employment": "Contrat",
       "postedAt": "2026-11-19T10:38:13.841Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "hospitality"
       ]
@@ -748,7 +748,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-11-19T08:14:07.849Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -765,7 +765,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-10-22T14:35:24.164Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -782,7 +782,7 @@
       "entry": "unknown",
       "employment": "Contrat",
       "postedAt": "2026-09-16T10:00:51.986Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine",
         "therapy"
@@ -800,7 +800,7 @@
       "entry": "training",
       "employment": "Contrat",
       "postedAt": "2026-09-10T07:41:49.832Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -817,7 +817,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-08-10T10:29:05.161Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -834,7 +834,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-07T11:41:04.476Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": []
     },
     {
@@ -849,7 +849,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-19T08:35:28.847Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -866,7 +866,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-11-11T10:21:33.692Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -883,7 +883,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-12-10T17:46:20.819Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -900,9 +900,26 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-12-10T10:45:34.773Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "hospitality"
+      ]
+    },
+    {
+      "id": "SwissMedicalNetwork1:744000166787599",
+      "sourceId": "SwissMedicalNetwork1",
+      "title": "Produkt Owner: Informationssysteme der ambulanten Zentren",
+      "company": "Swiss Medical Network",
+      "city": "Opfikon",
+      "country": "CH",
+      "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000166787599-produkt-owner-informationssysteme-der-ambulanten-zentren",
+      "workplace": "hybrid",
+      "entry": "unknown",
+      "employment": "Vollzeit",
+      "postedAt": "2026-12-12T12:10:15.782Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
+      "occupationIds": [
+        "business"
       ]
     },
     {
@@ -917,7 +934,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-09-23T13:53:06.061Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -934,7 +951,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-09-21T05:54:58.360Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -951,7 +968,7 @@
       "entry": "unknown",
       "employment": "Contrat",
       "postedAt": "2026-12-08T13:37:49.943Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -968,7 +985,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-05T15:38:32.748Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -985,7 +1002,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-10-26T09:59:34.737Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "administration"
       ]
@@ -1002,7 +1019,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-24T13:52:57.973Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care",
         "administration"
@@ -1020,7 +1037,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-09-29T07:51:45.602Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1037,7 +1054,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-12-01T08:33:08.164Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1054,7 +1071,7 @@
       "entry": "unknown",
       "employment": "Contrat",
       "postedAt": "2026-11-26T13:54:24.649Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1071,7 +1088,7 @@
       "entry": "training",
       "employment": "Contrat",
       "postedAt": "2026-11-19T10:38:02.134Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "hospitality"
       ]
@@ -1088,7 +1105,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-11-19T10:15:21.099Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1105,7 +1122,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-11-19T09:23:34.088Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1122,7 +1139,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-11-19T09:01:40.269Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1139,7 +1156,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-10-27T11:14:39.347Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1156,7 +1173,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-08-10T10:51:34.293Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1173,7 +1190,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-23T11:01:33.323Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1190,7 +1207,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-23T11:01:11.645Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1207,7 +1224,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-11-17T08:40:30.695Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1224,7 +1241,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-12-10T10:43:21.368Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "engineering"
       ]
@@ -1241,7 +1258,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-12-03T16:10:02.330Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1258,7 +1275,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-12-03T16:09:39.723Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1275,7 +1292,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-11-26T10:08:19.370Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1293,7 +1310,7 @@
       "employment": "Teilzeit",
       "postedAt": "2026-11-24T14:15:38.179Z",
       "validThrough": "2027-02-21T23:00:00.000Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1310,7 +1327,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-23T15:23:52.520Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1327,7 +1344,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-11-18T06:16:19.263Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1344,7 +1361,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-10-12T06:51:48.172Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1361,7 +1378,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-09-01T07:19:52.992Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1378,7 +1395,7 @@
       "entry": "training",
       "employment": "Vollzeit",
       "postedAt": "2026-08-31T13:56:16.785Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1395,7 +1412,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-06-19T13:44:48.306Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1412,7 +1429,7 @@
       "entry": "unknown",
       "employment": "Full-time",
       "postedAt": "2026-11-25T09:09:50.446Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1429,7 +1446,7 @@
       "entry": "unknown",
       "employment": "Full-time",
       "postedAt": "2026-11-18T13:11:21.668Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1446,7 +1463,7 @@
       "entry": "unknown",
       "employment": "Full-time",
       "postedAt": "2026-11-06T10:53:23.098Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1463,7 +1480,7 @@
       "entry": "unknown",
       "employment": "Full-time",
       "postedAt": "2026-11-03T09:53:08.641Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1480,7 +1497,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-12-07T07:05:23.613Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1497,7 +1514,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-07-27T07:38:55.991Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1514,7 +1531,7 @@
       "entry": "experienced",
       "employment": "Teilzeit",
       "postedAt": "2026-12-11T09:53:19.949Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1531,7 +1548,7 @@
       "entry": "experienced",
       "employment": "Vollzeit",
       "postedAt": "2026-12-11T09:50:16.646Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1548,7 +1565,7 @@
       "entry": "experienced",
       "employment": "Teilzeit",
       "postedAt": "2026-12-11T09:46:29.857Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1565,7 +1582,7 @@
       "entry": "experienced",
       "employment": "Vollzeit",
       "postedAt": "2026-12-11T09:44:27.251Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1582,7 +1599,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-11T09:39:08.481Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care",
         "administration"
@@ -1600,7 +1617,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-11T09:32:21.871Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "hospitality"
       ]
@@ -1617,7 +1634,7 @@
       "entry": "experienced",
       "employment": "Vollzeit",
       "postedAt": "2026-12-11T08:47:17.680Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1634,7 +1651,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-12-10T10:44:17.937Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1651,7 +1668,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-10T10:41:32.933Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1668,7 +1685,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-10T09:38:14.003Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1685,7 +1702,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-12-09T13:30:46.061Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": []
     },
     {
@@ -1700,7 +1717,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-09T10:51:53.994Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": []
     },
     {
@@ -1715,7 +1732,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-09T10:51:33.978Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": []
     },
     {
@@ -1730,7 +1747,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-09T10:51:03.089Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care",
         "therapy"
@@ -1748,7 +1765,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-09T10:50:01.994Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "therapy"
       ]
@@ -1765,7 +1782,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-09T10:49:33.113Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "therapy"
       ]
@@ -1782,7 +1799,7 @@
       "entry": "training",
       "employment": "Vollzeit",
       "postedAt": "2026-12-08T15:57:36.686Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1799,7 +1816,7 @@
       "entry": "training",
       "employment": "Vollzeit",
       "postedAt": "2026-12-08T15:57:08.869Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1816,7 +1833,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-12-08T15:30:33.856Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care",
         "people"
@@ -1834,7 +1851,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-08T15:18:36.157Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1851,7 +1868,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-08T15:13:33.059Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1868,7 +1885,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-08T15:00:29.491Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1885,7 +1902,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-08T14:42:09.785Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1902,7 +1919,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-08T14:30:16.331Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1919,10 +1936,27 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-07-15T09:44:10.255Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "software",
         "business"
+      ]
+    },
+    {
+      "id": "SwissMedicalNetwork1:744000166787549",
+      "sourceId": "SwissMedicalNetwork1",
+      "title": "Medizintechnik Ingenieur, spezialisiert auf medizinische Bildgebung",
+      "company": "Swiss Medical Network",
+      "city": "Zürich",
+      "country": "CH",
+      "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000166787549-medizintechnik-ingenieur-spezialisiert-auf-medizinische-bildgebung",
+      "workplace": "hybrid",
+      "entry": "unknown",
+      "employment": "Vollzeit",
+      "postedAt": "2026-12-12T12:08:59.964Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
+      "occupationIds": [
+        "engineering"
       ]
     },
     {
@@ -1937,7 +1971,7 @@
       "entry": "training",
       "employment": "Vollzeit",
       "postedAt": "2026-12-09T13:54:44.787Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "marketing"
       ]
@@ -1954,7 +1988,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-08T09:51:45.659Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -1971,7 +2005,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-04T15:43:54.374Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": []
     },
     {
@@ -1986,7 +2020,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-02T14:28:05.711Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -2003,7 +2037,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-02T07:39:38.482Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "people",
         "administration"
@@ -2021,7 +2055,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-30T12:48:53.039Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -2038,7 +2072,7 @@
       "entry": "unknown",
       "employment": "Full-time",
       "postedAt": "2026-11-27T13:38:28.494Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": []
     },
     {
@@ -2053,7 +2087,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-11-26T07:03:20.604Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -2070,7 +2104,7 @@
       "entry": "experienced",
       "employment": "Vollzeit",
       "postedAt": "2026-11-19T11:05:19.693Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "people",
         "administration"
@@ -2088,7 +2122,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-11-11T12:25:56.654Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -2105,7 +2139,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-02T13:09:18.335Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -2122,7 +2156,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-10-15T07:12:18.206Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -2139,7 +2173,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-10-01T10:42:51.493Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -2156,7 +2190,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-09-30T12:11:16.330Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "hospitality"
       ]
@@ -2173,7 +2207,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-09-25T08:17:11.780Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -2190,7 +2224,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-08-19T12:47:01.474Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -2207,7 +2241,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-08-19T11:54:13.104Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -2224,7 +2258,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-08-03T08:19:45.868Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -2241,7 +2275,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-07-29T05:13:59.563Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -2258,7 +2292,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-07-27T06:18:19.162Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "software"
       ]
@@ -2275,7 +2309,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-07-02T05:34:43.046Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "occupationIds": [
         "care"
       ]
@@ -2335,26 +2369,6 @@
       "department": "Recht",
       "postedAt": "2026-12-09T14:26:16.000Z",
       "validThrough": "2027-01-12T22:59:59.000Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
-      "occupationIds": [
-        "legal"
-      ]
-    },
-    {
-      "id": "Bund:10263838",
-      "sourceId": "Bund",
-      "title": "GERICHTSSCHREIBERIN / GERICHTSSCHREIBER der Strafkammer",
-      "company": "Bundesstrafgericht BStGer",
-      "city": "Bellinzona",
-      "country": "CH",
-      "url": "https://jobs.admin.ch/offene-stellen/gerichtsschreiberin-gerichtsschreiber-der-strafkammer/dfaa5fad-eab6-4b0c-a53e-70b95d189be8",
-      "workplace": "hybrid",
-      "entry": "unknown",
-      "sector": "public",
-      "employment": "80%",
-      "department": "Recht",
-      "postedAt": "2026-11-16T12:26:50.000Z",
-      "validThrough": "2026-12-11T22:59:59.000Z",
       "checkedAt": "2026-12-11T21:21:02.317Z",
       "occupationIds": [
         "legal"
@@ -6028,24 +6042,6 @@
       ]
     },
     {
-      "id": "Bund:21148",
-      "sourceId": "Bund",
-      "title": "Hochschulpraktikant/-in, Sektion Analyse und Forschung, Abteilung Grundlagen und Qualität",
-      "company": "Direktion für Entwicklung und Zusammenarbeit DEZA",
-      "city": "Zollikofen",
-      "country": "CH",
-      "url": "https://jobs.admin.ch/offene-stellen/hochschulpraktikant-in-sektion-analyse-und-forschung-abteilung-grundlagen-und-qualitaet/109447b3-d654-40a0-951c-b7704b8c29b7",
-      "workplace": "hybrid",
-      "entry": "training",
-      "sector": "public",
-      "employment": "80–100%",
-      "department": "Internationale Beziehungen und Interessenwahrung",
-      "postedAt": "2026-11-29T23:00:00.000Z",
-      "validThrough": "2026-12-11T22:59:59.000Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
-      "occupationIds": []
-    },
-    {
       "id": "Bund:21143",
       "sourceId": "Bund",
       "title": "Leiter/in Einheit Ressourcen, Mitglied Geschäftsleitung",
@@ -6963,26 +6959,6 @@
       "department": "Informatik",
       "postedAt": "2026-11-16T12:33:48.000Z",
       "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-11T21:21:02.317Z",
-      "occupationIds": [
-        "software"
-      ]
-    },
-    {
-      "id": "Bund:17916",
-      "sourceId": "Bund",
-      "title": "Chef/-in Aktionen CESA",
-      "company": "Schweizer Armee - Kommando Cyber Kdo Cy",
-      "city": "Bern",
-      "country": "CH",
-      "url": "https://jobs.admin.ch/offene-stellen/chef-in-aktionen-cesa/0c6de298-698a-4f87-8c01-82d1faffab4c",
-      "workplace": "hybrid",
-      "entry": "unknown",
-      "sector": "public",
-      "employment": "80–100%",
-      "department": "Informatik",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-11T22:59:59.000Z",
       "checkedAt": "2026-12-11T21:21:02.317Z",
       "occupationIds": [
         "software"
@@ -9731,40 +9707,41 @@
     {
       "id": "Swissquote",
       "ok": false,
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "count": 0,
       "error": "Invalid job in career list"
     },
     {
       "id": "SwissMedicalNetwork1",
       "ok": true,
-      "checkedAt": "2026-12-11T21:21:02.317Z",
-      "count": 134
+      "checkedAt": "2026-12-12T20:01:58.655Z",
+      "count": 136
     },
     {
       "id": "Nexthink",
       "ok": false,
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "count": 0,
       "error": "Invalid job in career list"
     },
     {
       "id": "Coop",
       "ok": false,
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "count": 0,
       "error": "Repeated job feed page"
     },
     {
       "id": "Bund",
-      "ok": true,
-      "checkedAt": "2026-12-11T21:21:02.317Z",
-      "count": 379
+      "ok": false,
+      "checkedAt": "2026-12-12T20:01:58.655Z",
+      "count": 376,
+      "error": "Invalid feed job"
     },
     {
       "id": "SBB",
       "ok": false,
-      "checkedAt": "2026-12-11T21:21:02.317Z",
+      "checkedAt": "2026-12-12T20:01:58.655Z",
       "count": 0,
       "error": "Public job feed HTTP 403"
     }
