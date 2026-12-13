@@ -2,6 +2,17 @@
 
 Für die nächste Person oder den nächsten Agenten, die hier weiterarbeiten. Zuerst `AGENTS.md` lesen, die Regeln dort gelten (Paywall nicht umgehen, Next.js-Doku in `node_modules/next/dist/docs/`).
 
+## Suche: Untertext, Überschrift und Testseite auf die Suchbegriffe ausgerichtet (13.12.2026)
+
+- Anlass: Google zeigte unter dem Titel «Informatik✦Entrepreneurship & Innovation✦Musik …». Das ist das Fächer-Laufband der Startseite (`app/ui/marquee.tsx`). Google nimmt Seiteninhalt statt der Beschreibung, wenn es den Text für passender hält.
+- Laufband, Sticker im Kopf und Beispielkarte tragen jetzt `data-nosnippet` (`app/ui/marquee.tsx`, `app/views/landing.tsx`). Google darf sie nicht mehr als Untertext verwenden.
+- Startseite: H1 «Was soll ich studieren? Finde das Studium, das zu dir passt.» (FR «Qu’étudier ?», IT «Cosa studiare?», EN «What should I study?»). Einleitung kürzer, mit «Studienwahl-Test … gratis und ohne Konto». Das Teilbild (OG) zeigt die neue Überschrift. Beschreibung je Seite mit «gratis Studienwahl-Test».
+- FAQ der Startseite (sichtbar und als FAQPage-Daten) beginnt mit drei gesuchten Fragen: «Was soll ich studieren, wenn ich keine Ahnung habe?», «Ist der Studienwahl-Test gratis?», «Ersetzt das eine Studienberatung?» (CH: kantonale Beratung, berufsberatung.ch; DE: Berufsberatung der Agentur für Arbeit; AT: Psychologische Studierendenberatung, studienwahl.at; FR/IT: orientation.ch, orientamento.ch).
+- Testseite `/start`: Titel «Studienwahl-Test: Welches Studium passt zu mir?», Beschreibung als gratis Interessentest, H1 «Dein Studienwahltest.» (ohne Bindestrich, sonst Umbruch nach «Studienwahl-» auf dem Handy). Die Startseite zielt auf «Was soll ich studieren», die Testseite auf «Studienwahl Test» und «Interessentest Studium», damit sich die beiden nicht Konkurrenz machen.
+- Blog: Der Kasten unter jedem Artikel verlinkt mit «Zum Studienwahl-Test» statt «Zum Fragebogen». Zeitangaben überall auf etwa 5 Minuten vereinheitlicht (vorher teils 8 oder 10).
+- Nicht im Code lösbar: Google zeigte am 13.12. noch den alten Titel vom 2.12., hat die Seite also noch nicht neu gelesen. In der Search Console unter «URL-Prüfung» die Startseite und `/start` zur Indexierung anmelden. Für den Rang zählen danach vor allem Links von anderen Seiten (Schulen, Berufsberatungen, Foren) und Zeit. «Studienberatung» und «Berufsberatung» sind Suchen nach den offiziellen Stellen, dort ranken wir realistischerweise nicht.
+- Geprüft: tsc, Testsuite (383 bestanden, einer übersprungen), Manifest neu erzeugt (nur Prüfsumme von `dict.ts`). Im Dev-Server Titel, Beschreibung, H1, FAQ-Daten und `data-nosnippet` für `/schweiz`, `/schweiz/start`, `/fr`, `/deutschland`; Darstellung bei 390 × 728: Knopf «Meinen Studiengang finden» im ersten Bild, erste Frage der Testseite unverändert.
+
 ## Hochschultypen auf der Länderseite sind anklickbar (10.12.2026)
 
 - Die vier Karten (Universität, Fachhochschule, ETH, Pädagogische Hochschule) auf `/studiengaenge` (Länderseite) sind jetzt Schaltflächen. Ein Klick füllt die Suche darunter mit diesem Typ: Chip «Hochschultyp: … ×» zum Entfernen, Liste und Zählung gefiltert. Tastatur: Enter und Leertaste.

@@ -16,9 +16,9 @@ const en = {
   fields: 'Fields in this article',
   sources: 'Sources',
   aiNote: 'This article was researched and written with AI and checked against the sources listed below. If you spot a mistake, write to us.',
-  ctaTitle: 'Which field fits you?',
-  ctaText: 'The questionnaire takes about ten minutes and compares your interests with 80 fields of study. The result is free.',
-  ctaButton: 'Start the questionnaire',
+  ctaTitle: 'Which degree fits you?',
+  ctaText: 'The study quiz takes about 5 minutes and compares your interests with 80 fields of study. The result is free.',
+  ctaButton: 'Take the study quiz',
 }
 
 export type BlogText = typeof en
@@ -36,9 +36,9 @@ const deCH: BlogText = {
   fields: 'Fächer in diesem Artikel',
   sources: 'Quellen',
   aiNote: 'Dieser Artikel wurde mit KI recherchiert und geschrieben und mit den Quellen unten abgeglichen. Wenn dir ein Fehler auffällt, schreib uns.',
-  ctaTitle: 'Welches Fach passt zu dir?',
-  ctaText: 'Der Fragebogen dauert etwa zehn Minuten und vergleicht deine Interessen mit 80 Studienfächern. Das Resultat ist gratis.',
-  ctaButton: 'Zum Fragebogen',
+  ctaTitle: 'Welches Studium passt zu dir?',
+  ctaText: 'Der Studienwahl-Test dauert etwa 5 Minuten und vergleicht deine Interessen mit 80 Studienfächern. Das Resultat ist gratis.',
+  ctaButton: 'Zum Studienwahl-Test',
 }
 
 const TEXTS: Partial<Record<Locale, BlogText>> = { en, 'de-CH': deCH, 'de-DE': regionalizeDeep(deCH, 'de-DE'), 'de-AT': regionalizeDeep(deCH, 'de-AT') }

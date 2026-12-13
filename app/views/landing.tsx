@@ -73,7 +73,8 @@ export async function Landing({ site, base, locale: selectedLocale }: SiteProps)
         <Sparkle className="float-slow absolute left-[46%] top-8 hidden lg:block" size={44} color="var(--pink)" />
         <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-start gap-14 px-4 pb-20 pt-8 sm:px-6 sm:pt-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:pt-20">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-3">
+            {/* Stickers and the example card are decoration: kept out of search snippets. */}
+            <div className="flex flex-wrap items-center gap-3" data-nosnippet="">
               <p className="sticker max-w-full" style={{ background: 'var(--lime)' }}>
                 <span aria-hidden="true" className="shrink-0">✦</span> <GoogleAdsVariant ads={t.landing.aiReport}>{t.landing.badge}</GoogleAdsVariant>
               </p>
@@ -370,7 +371,7 @@ export async function Landing({ site, base, locale: selectedLocale }: SiteProps)
 function HeroCard({ k }: { k: Kit }) {
   const { t, locale } = k
   return (
-    <div className="relative mx-auto w-full max-w-[26rem] px-2 sm:px-0">
+    <div className="relative mx-auto w-full max-w-[26rem] px-2 sm:px-0" data-nosnippet="">
       <div className="card absolute inset-x-2 inset-y-0 translate-x-2 translate-y-3 rotate-[3deg] bg-pink" aria-hidden="true" />
       <div className="card absolute inset-x-2 inset-y-0 -translate-x-2 translate-y-1 rotate-[-2deg] bg-sky" aria-hidden="true" />
       <div className="card relative p-4 sm:rotate-[-1deg] sm:p-5">

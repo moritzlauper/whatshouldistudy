@@ -272,11 +272,11 @@ const en = {
     },
     exampleProgramme: 'Bachelor in Mechanical Engineering',
     badge: 'Start free · no sign-up',
-    h1a: 'Find your study programme.',
-    h1b: 'With AI.',
-    h1c: 'Clear reasons.',
+    h1a: 'What should I study?',
+    h1b: 'Find the degree',
+    h1c: 'that fits you.',
     h1d: '',
-    lead: (_n: number) => 'Answer a short questionnaire. In the full report, AI compares programmes with your profile and explains why they fit. You can also add your history if you like.',
+    lead: (_n: number) => 'The study quiz is free and needs no account: a short questionnaire shows which fields of study fit you. In the full report, AI explains every matching programme.',
     aiReport: 'Report with AI analysis',
     demoTotals: (p: string, i: string) => `Demo data: ${p} programmes at ${i} institutions.`,
     cta: 'Find my programme',
@@ -285,7 +285,7 @@ const en = {
     marquee: 'fields to discover',
     cols: [
       {
-        tag: 'About 8 minutes',
+        tag: 'About 5 minutes',
         title: 'Fill in the questionnaire',
         text: 'You answer questions about activities you enjoy and see straight away which fields of study suit you.',
         points: ['How much you enjoy your 14 school subjects', '45 questions on activities, built on the CABIN-NET used in career research', 'No personality test, no account'],
@@ -348,6 +348,8 @@ const en = {
     fullList: ['Your #1 field and best matching programme', 'Every matching programme, ranked for you; optional AI comparison', 'The tuition fee for your citizenship', 'Graduate earnings, debt and admission rates where published', 'Research-strong universities in 60+ countries', 'Filters, search, CSV export, new programmes flagged'],
     faqTitle: 'Questions',
     faq: [
+      ['What should I study if I have no idea?', 'Start with your interests, not with job titles. The questionnaire asks about 45 activities and your school subjects, then shows which fields of study fit you. With that list, read the study plans, go to open days and talk to people who study the subject.'],
+      ['Is the study quiz free?', 'Yes. The questionnaire and the fields of study that fit you are free and need no account. Only the full report is paid, once.'],
       ['What does the full report add?', 'Your #1 field with all the evidence, and every matching programme in the countries you pick, with the fee that applies to you, graduate earnings where published, admission rates and links to apply. One payment, valid 12 months, data refreshed monthly.'],
       ['What if the report doesn’t help me?', 'Then you get your money back. You can withdraw within 14 days without giving a reason, even after opening the report. An email is enough; the address is in the terms. We refund the full amount to the payment method you used.'],
       ['Can I buy the report for my child?', 'Yes. After payment, an access link arrives at your email address. Forward it to your child, who opens it on their own device and fills in the questionnaire there. By default, the answers stay in their browser. If your child wants, they can send you the result.'],
@@ -374,7 +376,7 @@ const en = {
     typesCount: (n: number) => `${n} institutions`,
   },
   start: {
-    title: 'Let’s find your programme.',
+    title: 'Your study quiz.',
     lead: 'About 5 minutes, one question at a time, no account needed.',
     cards: {
       questionnaire: { step: 'Step 1', title: 'Questionnaire', text: 'Start here with your interests.' },
@@ -852,8 +854,8 @@ const en = {
     description:
       'Find programmes at specific universities with a short questionnaire or your own data. Explore matching fields for free; unlock your best programme and an optional AI comparison in the full report.',
     keywords: ['what should I study', 'which degree is right for me', 'college major quiz', 'study programme finder', 'university course finder', 'career test', 'RIASEC', 'Big Five', 'study abroad'],
-    start: 'Find your programme',
-    startDesc: 'Answer a short questionnaire, then optionally add your YouTube, Google, Instagram, TikTok or GitHub data. Everything runs in your browser.',
+    start: 'Free study quiz: which degree is right for me?',
+    startDesc: 'A free interest quiz for choosing a degree: 45 activities and your school subjects, about 5 minutes, no account. Then see which fields of study fit you.',
     results: 'Your result',
     fields: 'All fields of study',
     fieldsDesc: (n: number) => `${n} fields of study explained: what you learn, who they suit, where they lead, and how many programmes we track worldwide.`,
@@ -1009,11 +1011,11 @@ const deCH: Dict = {
     },
     exampleProgramme: 'Bachelor Maschineningenieurwesen',
     badge: 'Gratis starten · ohne Konto',
-    h1a: 'Finde deinen Studiengang.',
-    h1b: 'Mit KI.',
-    h1c: 'Klar begründet.',
+    h1a: 'Was soll ich studieren?',
+    h1b: 'Finde das Studium, das',
+    h1c: 'zu dir passt.',
     h1d: '',
-    lead: (_n: number) => 'Beantworte einen kurzen Fragebogen. Im vollen Report vergleicht die KI Studiengänge mit deinem Profil und erklärt, warum sie passen. Deinen Verlauf kannst du freiwillig ergänzen.',
+    lead: (_n: number) => 'Der Studienwahl-Test ist gratis und ohne Konto: Ein kurzer Fragebogen zeigt, welche Studienfächer zu dir passen. Im vollen Report begründet die KI jeden passenden Studiengang.',
     aiReport: 'Report inklusive KI-Analyse',
     demoTotals: (p: string, i: string) => `Beispieldaten: ${p} Studiengänge an ${i} Hochschulen.`,
     cta: 'Meinen Studiengang finden',
@@ -1022,7 +1024,7 @@ const deCH: Dict = {
     marquee: 'Fächer zum Entdecken',
     cols: [
       {
-        tag: 'Etwa 8 Minuten',
+        tag: 'Etwa 5 Minuten',
         title: 'Fragebogen ausfüllen',
         text: 'Du beantwortest Fragen zu Tätigkeiten, die dir Freude machen, und siehst danach sofort, welche Studienfächer zu dir passen.',
         points: ['Wie gern du deine 14 Schulfächer hast', '45 Fragen zu Tätigkeiten, aufgebaut auf dem CABIN-NET der Laufbahnforschung', 'Kein Persönlichkeitstest, kein Konto'],
@@ -1085,6 +1087,9 @@ const deCH: Dict = {
     fullList: ['Dein bestes Fach und dein bester Studiengang', 'Jeder passende Studiengang, für dich sortiert; freiwilliger KI-Vergleich', 'Studiengebühren und Zulassung (Matura, BM, Passerelle)', 'Uni, ETH, FH und PH im Vergleich', 'Auch Ausland: Frankreich, UK, USA und 60 weitere Länder', 'Filter, Suche, CSV-Export, neue Studiengänge markiert'],
     faqTitle: 'Fragen',
     faq: [
+      ['Was soll ich studieren, wenn ich keine Ahnung habe?', 'Fang bei deinen Interessen an, nicht bei Berufsbezeichnungen. Der Fragebogen fragt nach 45 Tätigkeiten und deinen 14 Schulfächern und zeigt danach, welche Studienfächer zu dir passen. Mit dieser Liste schaust du dir Studienpläne an, gehst an Infotage und redest mit Leuten, die das studieren.'],
+      ['Ist der Studienwahl-Test gratis?', 'Ja. Der Fragebogen und die Studienfächer, die zu dir passen, sind gratis und ohne Konto. Kostenpflichtig ist nur der volle Report, einmal bezahlt.'],
+      ['Ersetzt das eine Studienberatung?', 'Nein. Der Test gibt dir einen Ausgangspunkt. Für ein persönliches Gespräch ist die kantonale Studien- und Laufbahnberatung da, die Adressen stehen auf berufsberatung.ch. Dein Resultat kannst du dorthin mitnehmen.'],
       ['Was bringt der volle Report?', 'Deinen Platz 1 mit allen Belegen und jeden passenden Studiengang mit Gebühren, Zulassung und Link, sortiert nach deinem Profil. Einmal bezahlen, 12 Monate gültig, die Daten werden monatlich aktualisiert.'],
       ['Und wenn mir der Report nichts bringt?', 'Dann bekommst du dein Geld zurück. Du kannst den Kauf innert 14 Tagen ohne Begründung widerrufen, auch wenn du den Report schon geöffnet hast. Eine E-Mail genügt, die Adresse steht in den AGB. Wir erstatten den vollen Betrag auf dasselbe Zahlungsmittel.'],
       ['Kann ich den Report für mein Kind kaufen?', 'Ja. Nach der Zahlung kommt ein Zugangslink an Ihre E-Mail-Adresse. Den leiten Sie an Ihr Kind weiter. Es öffnet ihn auf dem eigenen Gerät und füllt dort den Fragebogen aus. Die Antworten bleiben standardmässig in seinem Browser. Wenn Ihr Kind möchte, schickt es Ihnen sein Resultat.'],
@@ -1111,7 +1116,7 @@ const deCH: Dict = {
     typesCount: (n: number) => `${n} Hochschulen`,
   },
   start: {
-    title: 'Finden wir deinen Studiengang.',
+    title: 'Dein Studienwahltest.',
     lead: 'Etwa 5 Minuten, eine Frage nach der anderen, ohne Konto.',
     cards: {
       questionnaire: { step: 'Schritt 1', title: 'Fragebogen', text: 'Starte hier mit deinen Interessen.' },
@@ -1632,10 +1637,10 @@ const deCH: Dict = {
   meta: {
     title: 'Studienwahl: Was soll ich studieren oder was passt zu mir?',
     description:
-      'Was soll ich studieren? Ein kurzer Fragebogen zu Interessen und Schulfächern zeigt Studiengänge an Schweizer Hochschulen, die zu dir passen. Ohne Konto.',
-    keywords: ['Was soll ich studieren', 'Welches Studium passt zu mir', 'Studienwahl Test', 'Studiengänge Schweiz', 'Fachhochschule oder Uni', 'ETH Studium', 'Studienberatung', 'RIASEC', 'Big Five'],
-    start: 'Finde deinen Studiengang',
-    startDesc: 'Beantworte einen kurzen Fragebogen und ergänze danach auf Wunsch Daten aus YouTube, Google, Instagram, TikTok oder GitHub. Alles läuft in deinem Browser.',
+      'Was soll ich studieren? Der gratis Studienwahl-Test zu Interessen und Schulfächern zeigt, welche Studienfächer an Schweizer Hochschulen zu dir passen.',
+    keywords: ['Was soll ich studieren', 'Welches Studium passt zu mir', 'Studienwahl Test', 'Interessentest Studium', 'Studium finden', 'Studiengänge Schweiz', 'Fachhochschule oder Uni', 'ETH Studium', 'Studienberatung'],
+    start: 'Studienwahl-Test: Welches Studium passt zu mir?',
+    startDesc: 'Gratis Interessentest fürs Studium: 45 Tätigkeiten und 14 Schulfächer, etwa 5 Minuten, ohne Konto. Danach siehst du, welche Studienfächer zu dir passen.',
     results: 'Dein Resultat',
     fields: 'Alle Studienfächer',
     fieldsDesc: (n: number) => `${n} Studienfächer erklärt: was du lernst, wem sie liegen, wohin sie führen und wo du sie in der Schweiz studieren kannst.`,
@@ -1679,7 +1684,7 @@ const DE_OVERRIDES: DeepPartial<Dict> = {
   reportScope: 'Der volle Report enthält dein bestes Fach mit Belegen und passende Studiengänge aus unserer Datenbank in der Schweiz, in Österreich, Frankreich, UK, den Niederlanden, Norwegen, Finnland, Australien, Südkorea und den USA. Einzelne Studiengänge in Deutschland sind derzeit nicht enthalten. Für Deutschland gibt es Links zur offiziellen Suche pro Fach. Wer nur Deutschland als Studienland auswählt, erhält im Report keine einzelnen Studiengänge.',
   landing: {
     lead: (n: number) =>
-      `Finde deinen Weg zu einem passenden Studiengang: mit einem kurzen Fragebogen oder zusätzlich deinen eigenen Daten. Du erhältst passende Fächer aus ${n} Studienfeldern. Für Studiengänge in Deutschland verlinken wir pro Fach auf die Studiensuche der Bundesagentur für Arbeit. Der kostenpflichtige Report ergänzt dein bestes Fach mit Belegen und passende Studiengänge in den abgedeckten Auslandsländern.`,
+      `Der Studienwahl-Test ist gratis und braucht kein Konto: Ein kurzer Fragebogen, auf Wunsch ergänzt um deine eigenen Daten, zeigt passende Fächer aus ${n} Studienfeldern. Für Studiengänge in Deutschland verlinken wir pro Fach auf die Studiensuche der Bundesagentur für Arbeit. Der kostenpflichtige Report ergänzt dein bestes Fach mit Belegen und passende Studiengänge in den abgedeckten Auslandsländern.`,
     cols: [
       deCH.landing.cols[0],
       {
@@ -1692,6 +1697,9 @@ const DE_OVERRIDES: DeepPartial<Dict> = {
     ],
     fullList: ['Dein bestes Fach, mit allen Belegen', 'Deine Fächer, für dich sortiert, je mit Link zur Studiensuche der Bundesagentur für Arbeit','Passende Studiengänge in der Schweiz, in Frankreich, UK, den Niederlanden, Norwegen, Finnland, Australien, Südkorea und den USA', 'Abschluss, Studienform und Ort, wo die Quelle sie nennt', 'Forschungsstärkste Unis in 60 weiteren Ländern', 'Filter, Suche, CSV-Export, neue Studiengänge markiert'],
     faq: [
+      ['Was soll ich studieren, wenn ich keine Ahnung habe?', 'Fang bei deinen Interessen an, nicht bei Berufsbezeichnungen. Der Fragebogen fragt nach 45 Tätigkeiten und deinen 14 Schulfächern und zeigt danach, welche Studienfächer zu dir passen. Mit dieser Liste schaust du dir Studienpläne an, gehst an Infotage und redest mit Leuten, die das studieren.'],
+      ['Ist der Studienwahl-Test gratis?', 'Ja. Der Fragebogen und die Studienfächer, die zu dir passen, sind gratis und ohne Konto. Kostenpflichtig ist nur der volle Report, einmal bezahlt.'],
+      ['Ersetzt das eine Studienberatung?', 'Nein. Der Test gibt dir einen Ausgangspunkt. Für ein persönliches Gespräch ist die Berufsberatung der Agentur für Arbeit da, sie berät auch vor dem Studium. Dein Resultat kannst du dorthin mitnehmen.'],
       ['Was bringt der volle Report?', 'Dein bestes Fach mit allen Belegen, deine Fächer mit Link zur Studiensuche der Bundesagentur für Arbeit und die passenden Studiengänge in Österreich, der Schweiz, Frankreich, UK, den Niederlanden, Norwegen, Finnland, Australien, Südkorea und den USA, mit Abschluss, Studienform, Ort und Link, sortiert nach deinem Profil. Einzelne Studiengänge in Deutschland sind nicht enthalten. Wenn du nur Deutschland auswählst, erhältst du die Fächerauswertung und Links zur offiziellen Suche, aber keine einzelnen Studiengänge.'],
       ['Und wenn mir der Report nichts bringt?', 'Dann bekommst du dein Geld zurück. Du kannst den Kauf innert 14 Tagen ohne Begründung widerrufen, auch wenn du den Report schon geöffnet hast. Eine E-Mail genügt, die Adresse steht in den AGB. Wir erstatten den vollen Betrag auf dasselbe Zahlungsmittel.'],
       ['Kann ich den Report für mein Kind kaufen?', 'Ja. Nach der Zahlung kommt ein Zugangslink an Ihre E-Mail-Adresse. Den leiten Sie an Ihr Kind weiter. Es öffnet ihn auf dem eigenen Gerät und füllt dort den Fragebogen aus. Die Antworten bleiben standardmässig in seinem Browser. Wenn Ihr Kind möchte, schickt es Ihnen sein Resultat.'],
@@ -1719,7 +1727,7 @@ const DE_OVERRIDES: DeepPartial<Dict> = {
   meta: {
     title: 'Studienwahl: Was soll ich studieren oder was passt zu mir?',
     description:
-      'Was soll ich studieren? Ein kurzer Fragebogen zu Interessen und Schulfächern zeigt Studiengänge, die zu dir passen, auch im Ausland. Ohne Konto.',
+      'Was soll ich studieren? Der gratis Studienwahl-Test zu Interessen und Schulfächern zeigt, welche Studienfächer zu dir passen, in Deutschland und im Ausland.',
     keywords: ['Was soll ich studieren', 'Welches Studium passt zu mir', 'Studienwahltest', 'Studiengänge Deutschland', 'Uni oder FH', 'Studienorientierung', 'RIASEC', 'Big Five'],
     results: 'Dein Ergebnis',
     fieldsDesc: (n: number) => `${n} Studienfächer erklärt: was du lernst, wem sie liegen, wohin sie führen und wo du in Deutschland danach suchst.`,
@@ -1733,7 +1741,7 @@ const AT_OVERRIDES: DeepPartial<Dict> = {
   reportScope: 'Der volle Report enthält dein bestes Fach mit Belegen und passende Studiengänge aus unserer Datenbank in der Schweiz, in Österreich, Frankreich, UK, den Niederlanden, Norwegen, Finnland, Australien, Südkorea und den USA. Einzelne Studiengänge in Deutschland sind derzeit nicht enthalten. Für Deutschland gibt es Links zur offiziellen Suche pro Fach. Wer nur Deutschland als Studienland auswählt, erhält im Report keine einzelnen Studiengänge.',
   landing: {
     lead: (n: number) =>
-      `Finde deinen Weg zu einem passenden Studiengang: mit einem kurzen Fragebogen oder zusätzlich deinen eigenen Daten. Du erhältst passende Fächer aus ${n} Studienfeldern. Die Studiengänge in Österreich stammen aus dem offenen Datensatz des BMFWF auf data.gv.at. Der kostenpflichtige Report ergänzt dein bestes Fach mit Belegen und passende Studiengänge in den abgedeckten Auslandsländern.`,
+      `Der Studienwahl-Test ist gratis und braucht kein Konto: Ein kurzer Fragebogen, auf Wunsch ergänzt um deine eigenen Daten, zeigt passende Fächer aus ${n} Studienfeldern. Die Studiengänge in Österreich stammen aus dem offenen Datensatz des BMFWF auf data.gv.at. Der kostenpflichtige Report ergänzt dein bestes Fach mit Belegen und passende Studiengänge in den abgedeckten Auslandsländern.`,
     cols: [
       deCH.landing.cols[0],
       {
@@ -1746,6 +1754,9 @@ const AT_OVERRIDES: DeepPartial<Dict> = {
     ],
     fullList: ['Dein bestes Fach, mit allen Belegen', 'Deine Fächer, für dich sortiert','Passende Studien in Österreich, der Schweiz, Frankreich, UK, den Niederlanden, Norwegen, Finnland, Australien, Südkorea und den USA', 'Abschluss, Studienform und Ort, wo die Quelle sie nennt', 'Forschungsstärkste Unis in 60 weiteren Ländern', 'Filter, Suche, CSV-Export, neue Studien markiert'],
     faq: [
+      ['Was soll ich studieren, wenn ich keine Ahnung habe?', 'Fang bei deinen Interessen an, nicht bei Berufsbezeichnungen. Der Fragebogen fragt nach 45 Tätigkeiten und deinen 14 Schulfächern und zeigt danach, welche Studienfächer zu dir passen. Mit dieser Liste schaust du dir Studienpläne an, gehst an Infotage und redest mit Leuten, die das studieren.'],
+      ['Ist der Studienwahl-Test gratis?', 'Ja. Der Fragebogen und die Studienfächer, die zu dir passen, sind gratis und ohne Konto. Kostenpflichtig ist nur der volle Report, einmal bezahlt.'],
+      ['Ersetzt das eine Studienberatung?', 'Nein. Der Test gibt dir einen Ausgangspunkt. Für ein persönliches Gespräch gibt es die Psychologische Studierendenberatung und die Angebote auf studienwahl.at. Dein Resultat kannst du dorthin mitnehmen.'],
       ['Was bringt der volle Report?', 'Dein bestes Fach mit allen Belegen, deine Fächer und die passenden Studien in Österreich, der Schweiz, Frankreich, UK, den Niederlanden, Norwegen, Finnland, Australien, Südkorea und den USA, mit Abschluss, Studienform, Ort und Link, sortiert nach deinem Profil. Einzelne Studiengänge in Deutschland sind nicht enthalten. Wenn du nur Deutschland auswählst, erhältst du die Fächerauswertung und Links zur offiziellen Suche, aber keine einzelnen Studiengänge.'],
       ['Und wenn mir der Report nichts bringt?', 'Dann bekommst du dein Geld zurück. Du kannst den Kauf innert 14 Tagen ohne Begründung widerrufen, auch wenn du den Report schon geöffnet hast. Eine E-Mail genügt, die Adresse steht in den AGB. Wir erstatten den vollen Betrag auf dasselbe Zahlungsmittel.'],
       ['Kann ich den Report für mein Kind kaufen?', 'Ja. Nach der Zahlung kommt ein Zugangslink an Ihre E-Mail-Adresse. Den leiten Sie an Ihr Kind weiter. Es öffnet ihn auf dem eigenen Gerät und füllt dort den Fragebogen aus. Die Antworten bleiben standardmässig in seinem Browser. Wenn Ihr Kind möchte, schickt es Ihnen sein Resultat.'],
@@ -1772,7 +1783,7 @@ const AT_OVERRIDES: DeepPartial<Dict> = {
   meta: {
     title: 'Studienwahl: Was soll ich studieren oder was passt zu mir?',
     description:
-      'Was soll ich studieren? Ein kurzer Fragebogen zu Interessen und Schulfächern zeigt Studien in Österreich und Nachbarländern, die zu dir passen. Ohne Konto.',
+      'Was soll ich studieren? Der gratis Studienwahl-Test zu Interessen und Schulfächern zeigt, welche Studien in Österreich und den Nachbarländern zu dir passen.',
     keywords: ['Was soll ich studieren', 'Welches Studium passt zu mir', 'Studienwahl Test', 'Studieren in Österreich', 'Uni oder FH', 'Studienberatung', 'RIASEC', 'Big Five'],
     results: 'Dein Ergebnis',
     fieldsDesc: (n: number) => `${n} Studienfächer erklärt: was du lernst, wem sie liegen, wohin sie führen und wo du in Österreich danach suchst.`,
@@ -1819,15 +1830,15 @@ const frCH = mergeDeep(en, {
       details: 'Confidentialité et IA', terms: 'Conditions API Infomaniak', dpa: 'Accord sur le traitement des données (DPA)',
     },
     exampleProgramme: 'Bachelor en génie mécanique',
-    badge: 'Commence gratuitement · sans compte', h1a: 'Trouve ta filière d’études.', h1b: "Avec l’IA.", h1c: "Des raisons claires.", h1d: "",
-    lead: (_n: number) => 'Réponds à un bref questionnaire. Dans le rapport complet, l’IA compare les formations à ton profil et explique les correspondances. Tu peux aussi ajouter ton historique si tu le souhaites.',
+    badge: 'Commence gratuitement · sans compte', h1a: 'Qu’étudier ?', h1b: 'Trouve les études', h1c: 'qui te correspondent.', h1d: '',
+    lead: (_n: number) => 'Le test d’orientation est gratuit et sans compte : un bref questionnaire montre les domaines d’études qui te correspondent. Dans le rapport complet, l’IA justifie chaque formation proposée.',
     aiReport: 'Rapport avec analyse IA',
     demoTotals: (p: string, i: string) => `Données de démonstration : ${p} formations dans ${i} établissements.`,
     cta: 'Trouver ma filière', cta2: "Que fait l’IA ?", marquee: 'domaines à découvrir',
     totals: (p: string, i: string) => `${p} formations dans ${i} hautes écoles, actualisées chaque mois.`,
     cols: [
       {
-        tag: 'Environ 8 minutes',
+        tag: 'Environ 5 minutes',
         title: 'Remplis le questionnaire',
         text: 'Tu réponds à des questions sur les activités qui te plaisent et tu vois tout de suite quels domaines d’études te correspondent.',
         points: ['Le plaisir que tu prends à tes 14 matières', '45 questions sur des activités, fondées sur le CABIN-NET de la recherche en orientation', 'Pas de test de personnalité, pas de compte'],
@@ -1875,6 +1886,9 @@ const frCH = mergeDeep(en, {
     freeList: ['Tes domaines dès la deuxième place, avec les raisons', 'Des alternatives dans d’autres domaines', 'Ton profil d’intérêts : les activités et matières que tu préfères', 'Nombre et lieu des formations correspondantes'],
     fullList: ['Ton premier domaine et ta meilleure filière', 'Toutes les filières classées pour toi, avec comparaison facultative par IA', 'Frais et conditions d’admission', 'Salaires et données d’admission lorsqu’elles sont publiées', 'Universités de référence dans plus de 60 pays', 'Filtres, recherche, export CSV et nouveautés signalées'],
     faq: [
+      ['Que faire si je ne sais pas quoi étudier ?', 'Commence par tes intérêts, pas par des noms de métiers. Le questionnaire porte sur 45 activités et tes 14 matières scolaires, puis montre les domaines d’études qui te correspondent. Avec cette liste, consulte les plans d’études, va aux journées d’information et parle avec des personnes qui étudient dans ce domaine.'],
+      ['Le test d’orientation est-il gratuit ?', 'Oui. Le questionnaire et les domaines d’études qui te correspondent sont gratuits et sans compte. Seul le rapport complet est payant, en une fois.'],
+      ['Est-ce que cela remplace un conseil en orientation ?', 'Non. Le test te donne un point de départ. Pour un entretien personnel, l’orientation professionnelle, universitaire et de carrière de ton canton est là ; les adresses figurent sur orientation.ch. Tu peux y apporter ton résultat.'],
       ['Que contient le rapport complet ?', 'Ton domaine principal et les formations correspondantes, avec les frais, les conditions publiées et des liens vers les établissements. Le paiement est valable 12 mois et les données sont actualisées chaque mois.'],
       ['Et si le rapport ne m’aide pas ?', 'Tu es remboursé. Tu peux te rétracter dans les 14 jours sans donner de motif, même après avoir ouvert le rapport. Un e-mail suffit, l’adresse figure dans les conditions. Nous remboursons le montant total sur le moyen de paiement utilisé.'],
       ['Puis-je acheter le rapport pour mon enfant ?', 'Oui. Après le paiement, un lien d’accès arrive à votre adresse e-mail. Transmettez-le à votre enfant : il l’ouvre sur son propre appareil et y remplit le questionnaire. Par défaut, les réponses restent dans son navigateur. S’il le souhaite, il peut vous envoyer son résultat.'],
@@ -1891,7 +1905,7 @@ const frCH = mergeDeep(en, {
     exampleRows: [['aerospace-engineering', 97, 'Ingénierie et mécanique, et la physique comme matière préférée'], ['mechanical-engineering', 94, 'Mécanique, construction et menuiserie, et les maths'], ['physics', 88, 'Repose sur la physique et les maths, que tu aimes']] as Array<[string, number, string]>,
   },
   start: {
-    title: 'Trouvons ta filière.', lead: 'Environ 5 minutes, une question après l’autre, sans compte.',
+    title: 'Ton test d’orientation.', lead: 'Environ 5 minutes, une question après l’autre, sans compte.',
     cards: {
       questionnaire: { step: 'Étape 1', title: 'Questionnaire', text: 'Commence ici avec tes intérêts.' },
       data: { step: 'Étape 2', title: 'Avec tes données', text: 'Un complément précieux à tes réponses : tes intérêts au quotidien peuvent révéler des pistes d’études encore inexplorées.' },
@@ -2145,9 +2159,9 @@ const frCH = mergeDeep(en, {
   trust: { openSource: 'Open source', nothingStored: 'Tu choisis les données envoyées à l’IA', viewCode: 'Voir le code sur GitHub', footer: 'Open source (MIT) sur GitHub', point: 'Open source : chaque ligne de code est publique', startTitle: 'Tes fichiers restent sur ton appareil', startNote: 'Les fichiers sont lus uniquement dans ce navigateur ; rien n’est téléversé. Une analyse IA est facultative et demande ton accord.' },
   tr: (s: string): string => FR_MESSAGES.reduce((text, [pattern, replacement]) => text.replace(pattern, replacement), s),
   meta: {
-    title: 'Choix d’études : qu’étudier et qu’est-ce qui me convient ?', description: 'Qu’étudier ? Un bref questionnaire sur tes intérêts et tes matières montre les formations suisses qui te correspondent. Sans compte.',
+    title: 'Choix d’études : qu’étudier et qu’est-ce qui me convient ?', description: 'Qu’étudier ? Le test d’orientation gratuit sur tes intérêts et tes matières montre les études en Suisse qui te correspondent. Sans compte.',
     keywords: ['Qu’étudier', 'Orientation universitaire', 'Études en Suisse', 'Choix des études', 'EPF ou HES'],
-    start: 'Trouver mon domaine', startDesc: 'Réponds à un bref questionnaire, puis ajoute tes données si tu le souhaites. Tout se passe dans ton navigateur.',
+    start: 'Test d’orientation : quelles études me correspondent ?', startDesc: 'Test d’intérêts gratuit pour choisir tes études : 45 activités et 14 matières, environ 5 minutes, sans compte. Tu vois ensuite les domaines qui te correspondent.',
     results: 'Ton résultat', fields: 'Domaines d’études', fieldsDesc: (n: number) => `${n} domaines d’études : matières, profils et hautes écoles en Suisse.`,
     fieldDesc: (name: string, blurb: string) => `${blurb} Découvre à qui ${name} convient, les matières concernées et où étudier en Suisse.`,
     how: 'Comment ça marche', howDesc: `Le modèle de ${CH_FR_IT_NAME} : les sources analysées, la mesure des intérêts et les limites des résultats.`,
@@ -2193,15 +2207,15 @@ const itCH = mergeDeep(en, {
       details: 'Privacy e IA', terms: 'Condizioni API Infomaniak', dpa: 'Accordo sul trattamento dei dati (DPA)',
     },
     exampleProgramme: 'Bachelor in ingegneria meccanica',
-    badge: 'Inizia gratis · senza account', h1a: 'Trova il tuo corso di studio.', h1b: "Con l’IA.", h1c: "Motivi chiari.", h1d: "",
-    lead: (_n: number) => 'Rispondi a un breve questionario. Nel report completo, l’IA confronta i corsi con il tuo profilo e spiega le corrispondenze. Se vuoi, puoi aggiungere la tua cronologia.',
+    badge: 'Inizia gratis · senza account', h1a: 'Cosa studiare?', h1b: 'Trova il corso di studio', h1c: 'adatto a te.', h1d: '',
+    lead: (_n: number) => 'Il test di orientamento è gratuito e senza account: un breve questionario mostra le aree di studio adatte a te. Nel report completo, l’IA motiva ogni corso proposto.',
     aiReport: 'Report con analisi IA',
     demoTotals: (p: string, i: string) => `Dati dimostrativi: ${p} corsi in ${i} istituti.`,
     cta: 'Trova il mio corso', cta2: "Cosa fa l’IA?", marquee: 'aree da scoprire', sourcesTitle: 'I tuoi interessi da un solo export.',
     totals: (p: string, i: string) => `${p} corsi in ${i} scuole universitarie, aggiornati ogni mese.`,
     cols: [
       {
-        tag: 'Circa 8 minuti',
+        tag: 'Circa 5 minuti',
         title: 'Compila il questionario',
         text: 'Rispondi a domande sulle attività che ti piacciono e vedi subito quali aree di studio fanno per te.',
         points: ['Quanto ti piacciono le tue 14 materie', '45 domande su attività, basate sul CABIN-NET della ricerca sull’orientamento', 'Nessun test di personalità, nessun account'],
@@ -2248,6 +2262,9 @@ const itCH = mergeDeep(en, {
     freeList: ['Le tue aree dalla seconda posizione in poi, con le motivazioni', 'Alternative da altri ambiti', 'Il tuo profilo di interessi: le attività e le materie che preferisci', 'Numero e sede dei corsi compatibili'],
     fullList: ['La tua prima area e il corso più adatto', 'Tutti i corsi ordinati per te, con confronto facoltativo tramite IA', 'Tasse e requisiti di ammissione', 'Stipendi e dati di ammissione quando disponibili', 'Università di riferimento in oltre 60 Paesi', 'Filtri, ricerca, export CSV e nuovi corsi segnalati'],
     faq: [
+      ['Cosa studiare se non ne ho idea?', 'Parti dai tuoi interessi, non dai nomi delle professioni. Il questionario chiede 45 attività e le tue 14 materie scolastiche e poi mostra le aree di studio adatte a te. Con questa lista guarda i piani di studio, partecipa alle giornate informative e parla con chi studia già in quell’ambito.'],
+      ['Il test di orientamento è gratuito?', 'Sì. Il questionario e le aree di studio adatte a te sono gratuiti e senza account. A pagamento c’è solo il report completo, una volta sola.'],
+      ['Sostituisce una consulenza di orientamento?', 'No. Il test ti dà un punto di partenza. Per un colloquio personale c’è l’orientamento professionale, universitario e di carriera del tuo cantone; gli indirizzi sono su orientamento.ch. Puoi portare con te il tuo risultato.'],
       ['Cosa aggiunge il report completo?', 'La tua area principale e i corsi compatibili, con tasse, requisiti pubblicati e link agli istituti. Il pagamento vale 12 mesi e i dati vengono aggiornati ogni mese.'],
       ['E se il report non mi è utile?', 'Ti rimborsiamo. Puoi recedere entro 14 giorni senza indicarne il motivo, anche dopo aver aperto il report. Basta un’email, l’indirizzo è nelle condizioni. Rimborsiamo l’intero importo sullo stesso mezzo di pagamento.'],
       ['Posso acquistare il report per mio figlio o mia figlia?', 'Sì. Dopo il pagamento riceve un link di accesso via email. Lo inoltri a suo figlio o sua figlia, che lo apre sul proprio dispositivo e compila lì il questionario. Di norma le risposte restano nel suo browser. Se vuole, può inviarle il risultato.'],
@@ -2265,7 +2282,7 @@ const itCH = mergeDeep(en, {
     exampleRows: [['aerospace-engineering', 97, 'Ingegneria e meccanica, e la fisica come materia preferita'], ['mechanical-engineering', 94, 'Meccanica, costruzioni e falegnameria, e la matematica'], ['physics', 88, 'Si basa su fisica e matematica, che ti piacciono']] as Array<[string, number, string]>,
   },
   start: {
-    title: 'Troviamo il tuo corso.', lead: 'Circa 5 minuti, una domanda alla volta, senza account.',
+    title: 'Il tuo test di orientamento.', lead: 'Circa 5 minuti, una domanda alla volta, senza account.',
     cards: {
       questionnaire: { step: 'Passo 1', title: 'Questionario', text: 'Inizia qui con i tuoi interessi.' },
       data: { step: 'Passo 2', title: 'Con i tuoi dati', text: 'Un complemento prezioso alle tue risposte: gli interessi quotidiani possono suggerire percorsi di studio che non avevi considerato.' },
@@ -2517,9 +2534,9 @@ const itCH = mergeDeep(en, {
   trust: { openSource: 'Open source', nothingStored: 'Scegli tu cosa inviare all’IA', viewCode: 'Vedi il codice su GitHub', footer: 'Open source (MIT) su GitHub', point: 'Open source: ogni riga di codice è pubblica', startTitle: 'I tuoi file restano sul tuo dispositivo', startNote: 'I file vengono letti solo in questo browser; nulla viene caricato. L’analisi IA è facoltativa e richiede il tuo consenso.' },
   tr: (s: string): string => IT_MESSAGES.reduce((text, [pattern, replacement]) => text.replace(pattern, replacement), s),
   meta: {
-    title: 'Scelta di studi: cosa studiare e cosa fa per me?', description: 'Cosa studiare? Un breve questionario su interessi e materie scolastiche mostra i corsi svizzeri adatti a te. Senza account.',
+    title: 'Scelta di studi: cosa studiare e cosa fa per me?', description: 'Cosa studiare? Il test di orientamento gratuito su interessi e materie scolastiche mostra gli studi in Svizzera adatti a te. Senza account.',
     keywords: ['Cosa studiare', 'Orientamento universitario', 'Studiare in Svizzera', 'Scelta degli studi', 'Politecnico o SUP'],
-    start: 'Trova la mia area', startDesc: 'Rispondi a un breve questionario, poi aggiungi i tuoi dati se vuoi. Tutto avviene nel browser.',
+    start: 'Test di orientamento: quale studio fa per me?', startDesc: 'Test gratuito sugli interessi per scegliere gli studi: 45 attività e 14 materie, circa 5 minuti, senza account. Poi vedi le aree di studio adatte a te.',
     results: 'Il tuo risultato', fields: 'Aree di studio', fieldsDesc: (n: number) => `${n} aree di studio: contenuti, profili e scuole universitarie in Svizzera.`,
     fieldDesc: (name: string, blurb: string) => `${blurb} Scopri a chi si addice ${name}, quali materie coinvolge e dove studiare in Svizzera.`,
     how: 'Come funziona', howDesc: `Il modello di ${CH_FR_IT_NAME}: le fonti analizzate, la valutazione degli interessi e i limiti dei risultati.`,
