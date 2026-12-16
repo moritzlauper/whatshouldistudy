@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T21:30:32.687Z",
+  "generatedAt": "2026-12-16T00:41:58.989Z",
   "jobs": [
     {
       "id": "SwissMedicalNetwork1:744000166661209",
@@ -15,7 +15,7 @@
       "employment": "Teilzeit",
       "postedAt": "2026-12-11T13:54:18.356Z",
       "validThrough": "2027-01-09T23:00:00.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -32,7 +32,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-10T10:58:09.375Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine",
         "administration"
@@ -50,7 +50,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-07-02T13:22:23.778Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -67,7 +67,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-14T10:35:40.182Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": []
     },
     {
@@ -82,7 +82,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-25T08:54:34.551Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -99,7 +99,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-16T13:30:50.709Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -116,7 +116,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-07-22T12:08:56.062Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -133,7 +133,7 @@
       "entry": "unknown",
       "employment": "Werkvertrag",
       "postedAt": "2026-12-08T12:21:51.692Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "therapy"
       ]
@@ -150,7 +150,7 @@
       "entry": "unknown",
       "employment": "Contrat",
       "postedAt": "2026-12-01T13:27:51.229Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "therapy"
       ]
@@ -168,7 +168,7 @@
       "employment": "Teilzeit",
       "postedAt": "2026-11-23T09:46:05.479Z",
       "validThrough": "2027-01-21T23:00:00.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -186,7 +186,7 @@
       "employment": "Temps complet",
       "postedAt": "2026-11-20T09:14:51.025Z",
       "validThrough": "2027-01-18T23:00:00.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -203,7 +203,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-08-25T13:53:45.953Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -220,7 +220,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-08-18T13:05:26.054Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine",
         "administration"
@@ -238,7 +238,7 @@
       "entry": "experienced",
       "employment": "Full-time",
       "postedAt": "2026-11-19T11:03:21.999Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "administration"
       ]
@@ -255,7 +255,7 @@
       "entry": "experienced",
       "employment": "Vollzeit",
       "postedAt": "2026-11-19T10:57:36.150Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "people",
         "administration"
@@ -273,7 +273,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-11-23T13:44:49.059Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -290,7 +290,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-11-23T13:43:32.721Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -307,7 +307,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-17T13:32:45.621Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -325,7 +325,7 @@
       "employment": "Temps complet",
       "postedAt": "2026-12-14T16:26:04.843Z",
       "validThrough": "2027-03-13T23:00:00.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -342,7 +342,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-12-03T13:09:58.399Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -359,7 +359,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-11-27T08:24:32.482Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -376,7 +376,7 @@
       "entry": "unknown",
       "employment": "Contrat",
       "postedAt": "2026-12-14T14:30:52.009Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -393,7 +393,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-12-10T07:56:36.176Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "administration"
       ]
@@ -410,7 +410,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-12-03T13:36:20.203Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -427,7 +427,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-11-17T12:58:21.752Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "administration"
       ]
@@ -444,7 +444,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-11-16T09:27:29.784Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "administration"
       ]
@@ -461,7 +461,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-12-01T13:28:36.371Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -478,7 +478,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-11-23T06:24:59.765Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine",
         "care"
@@ -496,7 +496,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-08-17T13:47:01.278Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -513,7 +513,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-12-09T07:15:38.162Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -530,7 +530,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-11-27T07:39:29.554Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -547,7 +547,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-11-27T07:38:52.294Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -565,7 +565,7 @@
       "employment": "Stage",
       "postedAt": "2026-11-26T13:08:32.551Z",
       "validThrough": "2027-01-29T23:00:00.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": []
     },
     {
@@ -581,7 +581,7 @@
       "employment": "Stage",
       "postedAt": "2026-11-26T13:07:51.916Z",
       "validThrough": "2027-01-29T23:00:00.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "design"
       ]
@@ -598,7 +598,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-11-26T06:58:01.598Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -615,7 +615,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-11-11T14:20:13.369Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": []
     },
     {
@@ -631,7 +631,7 @@
       "employment": "Full-time",
       "postedAt": "2026-10-07T12:20:07.268Z",
       "validThrough": "2026-12-30T23:00:00.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "environment"
       ]
@@ -648,7 +648,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-07-20T13:59:58.265Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -665,7 +665,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-12-09T09:22:44.883Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -682,7 +682,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-12-07T10:18:43.131Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "science",
         "hospitality"
@@ -700,7 +700,7 @@
       "entry": "unknown",
       "employment": "Contrat",
       "postedAt": "2026-12-01T13:51:30.973Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -717,7 +717,7 @@
       "entry": "unknown",
       "employment": "Contrat",
       "postedAt": "2026-12-01T12:06:13.390Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -734,7 +734,7 @@
       "entry": "training",
       "employment": "Contrat",
       "postedAt": "2026-11-19T11:14:25.748Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "administration"
       ]
@@ -751,7 +751,7 @@
       "entry": "training",
       "employment": "Contrat",
       "postedAt": "2026-11-19T10:38:13.841Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "hospitality"
       ]
@@ -768,7 +768,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-11-19T08:14:07.849Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -785,7 +785,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-10-22T14:35:24.164Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -802,7 +802,7 @@
       "entry": "unknown",
       "employment": "Contrat",
       "postedAt": "2026-09-16T10:00:51.986Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine",
         "therapy"
@@ -820,7 +820,7 @@
       "entry": "training",
       "employment": "Contrat",
       "postedAt": "2026-09-10T07:41:49.832Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -837,7 +837,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-08-10T10:29:05.161Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -854,7 +854,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-07T11:41:04.476Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": []
     },
     {
@@ -869,7 +869,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-19T08:35:28.847Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -886,7 +886,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-11-11T10:21:33.692Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -903,7 +903,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-12-14T13:18:31.533Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": []
     },
     {
@@ -918,7 +918,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-12-10T17:46:20.819Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -935,7 +935,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-12-10T10:45:34.773Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "hospitality"
       ]
@@ -952,7 +952,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-12T12:10:15.782Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "business"
       ]
@@ -969,7 +969,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-09-23T13:53:06.061Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -986,7 +986,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-09-21T05:54:58.360Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1003,7 +1003,7 @@
       "entry": "unknown",
       "employment": "Contrat",
       "postedAt": "2026-12-08T13:37:49.943Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1020,7 +1020,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-05T15:38:32.748Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1037,7 +1037,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-10-26T09:59:34.737Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "administration"
       ]
@@ -1054,7 +1054,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-24T13:52:57.973Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care",
         "administration"
@@ -1072,7 +1072,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-09-29T07:51:45.602Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1089,7 +1089,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-12-14T09:12:10.908Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "therapy"
       ]
@@ -1106,7 +1106,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-12-01T08:33:08.164Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1123,7 +1123,7 @@
       "entry": "unknown",
       "employment": "Contrat",
       "postedAt": "2026-11-26T13:54:24.649Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1140,7 +1140,7 @@
       "entry": "training",
       "employment": "Contrat",
       "postedAt": "2026-11-19T10:38:02.134Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "hospitality"
       ]
@@ -1157,7 +1157,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-11-19T10:15:21.099Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1174,7 +1174,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-11-19T09:23:34.088Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1191,7 +1191,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-11-19T09:01:40.269Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1208,7 +1208,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-10-27T11:14:39.347Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1225,7 +1225,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-08-10T10:51:34.293Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1242,7 +1242,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-23T11:01:33.323Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1259,7 +1259,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-23T11:01:11.645Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1276,7 +1276,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-11-17T08:40:30.695Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1293,7 +1293,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-12-10T10:43:21.368Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "engineering"
       ]
@@ -1310,7 +1310,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-12-03T16:10:02.330Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1327,7 +1327,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-12-03T16:09:39.723Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1344,7 +1344,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-11-26T10:08:19.370Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1362,7 +1362,7 @@
       "employment": "Teilzeit",
       "postedAt": "2026-11-24T14:15:38.179Z",
       "validThrough": "2027-02-21T23:00:00.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1379,7 +1379,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-23T15:23:52.520Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1396,7 +1396,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-11-18T06:16:19.263Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1413,7 +1413,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-10-12T06:51:48.172Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1430,7 +1430,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-09-01T07:19:52.992Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1447,7 +1447,7 @@
       "entry": "training",
       "employment": "Vollzeit",
       "postedAt": "2026-08-31T13:56:16.785Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1464,7 +1464,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-06-19T13:44:48.306Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1481,7 +1481,7 @@
       "entry": "unknown",
       "employment": "Full-time",
       "postedAt": "2026-11-25T09:09:50.446Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1498,7 +1498,7 @@
       "entry": "unknown",
       "employment": "Full-time",
       "postedAt": "2026-11-03T09:53:08.641Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1515,7 +1515,7 @@
       "entry": "unknown",
       "employment": "Temps complet",
       "postedAt": "2026-12-07T07:05:23.613Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1532,7 +1532,7 @@
       "entry": "unknown",
       "employment": "Temps partiel",
       "postedAt": "2026-07-27T07:38:55.991Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1549,7 +1549,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-12-14T15:44:00.791Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": []
     },
     {
@@ -1564,7 +1564,7 @@
       "entry": "experienced",
       "employment": "Teilzeit",
       "postedAt": "2026-12-11T09:53:19.949Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1581,7 +1581,7 @@
       "entry": "experienced",
       "employment": "Vollzeit",
       "postedAt": "2026-12-11T09:50:16.646Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1598,7 +1598,7 @@
       "entry": "experienced",
       "employment": "Teilzeit",
       "postedAt": "2026-12-11T09:46:29.857Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1615,7 +1615,7 @@
       "entry": "experienced",
       "employment": "Vollzeit",
       "postedAt": "2026-12-11T09:44:27.251Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1632,7 +1632,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-11T09:39:08.481Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care",
         "administration"
@@ -1650,7 +1650,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-11T09:32:21.871Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "hospitality"
       ]
@@ -1667,7 +1667,7 @@
       "entry": "experienced",
       "employment": "Vollzeit",
       "postedAt": "2026-12-11T08:47:17.680Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "medicine"
       ]
@@ -1684,7 +1684,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-12-10T10:44:17.937Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1701,7 +1701,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-10T10:41:32.933Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1718,7 +1718,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-10T09:38:14.003Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1735,7 +1735,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-12-09T13:30:46.061Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": []
     },
     {
@@ -1750,7 +1750,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-09T10:51:53.994Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": []
     },
     {
@@ -1765,7 +1765,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-09T10:51:33.978Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": []
     },
     {
@@ -1780,7 +1780,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-09T10:51:03.089Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care",
         "therapy"
@@ -1798,7 +1798,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-09T10:50:01.994Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "therapy"
       ]
@@ -1815,7 +1815,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-09T10:49:33.113Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "therapy"
       ]
@@ -1832,7 +1832,7 @@
       "entry": "training",
       "employment": "Vollzeit",
       "postedAt": "2026-12-08T15:57:36.686Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1849,7 +1849,7 @@
       "entry": "training",
       "employment": "Vollzeit",
       "postedAt": "2026-12-08T15:57:08.869Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1866,7 +1866,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-12-08T15:30:33.856Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care",
         "people"
@@ -1884,7 +1884,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-08T15:18:36.157Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1901,7 +1901,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-08T15:13:33.059Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1918,7 +1918,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-08T15:00:29.491Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1935,7 +1935,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-08T14:42:09.785Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -1952,27 +1952,9 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-08T14:30:16.331Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
-      ]
-    },
-    {
-      "id": "SwissMedicalNetwork1:744000137849199",
-      "sourceId": "SwissMedicalNetwork1",
-      "title": "Product Owner klinische Applikationen",
-      "company": "Swiss Medical Network",
-      "city": "Zofingen",
-      "country": "CH",
-      "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000137849199-product-owner-klinische-applikationen-",
-      "workplace": "remote",
-      "entry": "unknown",
-      "employment": "Vollzeit",
-      "postedAt": "2026-07-15T09:44:10.255Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "software",
-        "business"
       ]
     },
     {
@@ -1987,7 +1969,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-12T12:08:59.964Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "engineering"
       ]
@@ -2004,7 +1986,7 @@
       "entry": "training",
       "employment": "Vollzeit",
       "postedAt": "2026-12-09T13:54:44.787Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "marketing"
       ]
@@ -2021,7 +2003,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-08T09:51:45.659Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -2038,7 +2020,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-04T15:43:54.374Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": []
     },
     {
@@ -2053,7 +2035,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-02T14:28:05.711Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -2070,7 +2052,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-12-02T07:39:38.482Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "people",
         "administration"
@@ -2088,7 +2070,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-30T12:48:53.039Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -2105,7 +2087,7 @@
       "entry": "unknown",
       "employment": "Full-time",
       "postedAt": "2026-11-27T13:38:28.494Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": []
     },
     {
@@ -2120,7 +2102,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-11-26T07:03:20.604Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -2137,7 +2119,7 @@
       "entry": "experienced",
       "employment": "Vollzeit",
       "postedAt": "2026-11-19T11:05:19.693Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "people",
         "administration"
@@ -2155,7 +2137,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-11-11T12:25:56.654Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -2172,7 +2154,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-11-02T13:09:18.335Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -2189,7 +2171,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-10-15T07:12:18.206Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -2206,7 +2188,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-10-01T10:42:51.493Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -2223,7 +2205,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-09-30T12:11:16.330Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "hospitality"
       ]
@@ -2240,7 +2222,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-09-25T08:17:11.780Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -2257,7 +2239,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-08-19T12:47:01.474Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -2274,7 +2256,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-08-19T11:54:13.104Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -2291,7 +2273,7 @@
       "entry": "unknown",
       "employment": "Teilzeit",
       "postedAt": "2026-08-03T08:19:45.868Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -2308,7 +2290,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-07-29T05:13:59.563Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -2325,7 +2307,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-07-27T06:18:19.162Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "software"
       ]
@@ -2342,7 +2324,7 @@
       "entry": "unknown",
       "employment": "Vollzeit",
       "postedAt": "2026-07-02T05:34:43.046Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "occupationIds": [
         "care"
       ]
@@ -3781,106 +3763,6 @@
       "department": "Verkauf Fachformate",
       "postedAt": "2026-12-14T07:01:45.000Z",
       "validThrough": "2027-01-12T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:170751",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Food (Getränke)",
-      "company": "Coop",
-      "city": "Grenchen",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-food-getraenke/a4c6519e-d0cf-46f8-9719-dc3676ef7514",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "60 - 100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-19T23:00:00.000Z",
-      "validThrough": "2026-12-14T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:170721",
-      "sourceId": "Coop",
-      "title": "Rayonleiter:in Früchte / Gemüse",
-      "company": "Coop",
-      "city": "Biberist",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/rayonleiter-in-fruechte-gemuese/f6b81de8-eefc-47dc-a0b2-432ad9cd52cb",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "80 - 100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-19T23:00:00.000Z",
-      "validThrough": "2026-12-14T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:170706",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Kassen/Services",
-      "company": "Coop",
-      "city": "Niederscherli",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-kassen-services/e978f70d-8560-4f00-87b7-4ff8208c1dd4",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "50 - 100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-19T23:00:00.000Z",
-      "validThrough": "2026-12-14T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:170757",
-      "sourceId": "Coop",
-      "title": "Magaziner:in Verkauf",
-      "company": "Coop",
-      "city": "Langnau im Emmental",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/magaziner-in-verkauf/26695584-56cf-4d53-b562-3e93588a3f75",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "80 - 100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-19T23:00:00.000Z",
-      "validThrough": "2026-12-14T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:169931",
-      "sourceId": "Coop",
-      "title": "Geschäftsführer:in Meiringen",
-      "company": "Coop",
-      "city": "Meiringen",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/geschaeftsfuehrer-in-meiringen/b4b9f093-672e-42d0-aa19-b5f7333fc453",
-      "workplace": "unknown",
-      "entry": "experienced",
-      "sector": "retail",
-      "employment": "100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-14T23:00:00.000Z",
-      "validThrough": "2026-12-14T22:59:59.000Z",
       "checkedAt": "2026-12-14T21:30:32.687Z",
       "occupationIds": [
         "business"
@@ -15148,26 +15030,6 @@
       ]
     },
     {
-      "id": "Coop:10282980",
-      "sourceId": "Coop",
-      "title": "Mitarbeiter:in Verkauf 60-100%",
-      "company": "Coop Pronto",
-      "city": "Mägenwil",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/mitarbeiter-in-verkauf/0f0fdffe-cfbd-4af0-81b3-4d4b1fd7ef6b",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "60-100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-12-02T12:38:28.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
       "id": "Coop:171527",
       "sourceId": "Coop",
       "title": "Verkaufsberater:in Garden",
@@ -15182,26 +15044,6 @@
       "department": "Verkauf Fachformate",
       "postedAt": "2026-12-02T12:29:01.000Z",
       "validThrough": "2026-12-31T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:10282923",
-      "sourceId": "Coop",
-      "title": "Mitarbeiter:in Verkauf 20-50%",
-      "company": "Coop Pronto",
-      "city": "Basel",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/mitarbeiter-in-verkauf/474bf5be-487f-4de4-8821-e95f806d6e3a",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "20-50%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-12-02T12:20:36.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
       "checkedAt": "2026-12-14T21:30:32.687Z",
       "occupationIds": [
         "business"
@@ -15980,46 +15822,6 @@
       "department": "Verkauf Food",
       "postedAt": "2026-12-01T09:37:02.000Z",
       "validThrough": "2026-12-28T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:10280908",
-      "sourceId": "Coop",
-      "title": "Mitarbeiter:in Verkauf 40%",
-      "company": "Coop Pronto",
-      "city": "Wetzikon",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/mitarbeiter-in-verkauf/cdf33854-f872-437e-823a-08de454d2aa3",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "40%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-12-01T09:36:18.000Z",
-      "validThrough": "2026-12-14T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:10280876",
-      "sourceId": "Coop",
-      "title": "Mitarbeiter:in Verkauf 40-60%",
-      "company": "Coop Pronto",
-      "city": "Kloten",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/mitarbeiter-in-verkauf/1edaaf48-23a2-4d0c-b47c-b4303c550aa6",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "40-60%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-12-01T09:26:16.000Z",
-      "validThrough": "2026-12-14T22:59:59.000Z",
       "checkedAt": "2026-12-14T21:30:32.687Z",
       "occupationIds": [
         "business"
@@ -18538,27 +18340,6 @@
       ]
     },
     {
-      "id": "Coop:171448",
-      "sourceId": "Coop",
-      "title": "Wirtschaftsinformatiker:in SAP für unsere Produktionsbetriebe, 80-100%",
-      "company": "Coop",
-      "city": "Basel",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/wirtschaftsinformatiker-in-sap-fuer-unsere-produktionsbetriebe/ae1dbed5-5e22-4811-96ee-fb781db3c7cb",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "80-100%",
-      "department": "Informatik",
-      "postedAt": "2026-11-26T13:31:03.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "software",
-        "engineering"
-      ]
-    },
-    {
       "id": "Coop:171447",
       "sourceId": "Coop",
       "title": "Gruppenleiter:in Logistik",
@@ -18616,26 +18397,6 @@
       "checkedAt": "2026-12-14T21:30:32.687Z",
       "occupationIds": [
         "business"
-      ]
-    },
-    {
-      "id": "Coop:171435",
-      "sourceId": "Coop",
-      "title": "Kundenberater:in Depositenkasse, ca. 50%",
-      "company": "Coop Depositenkasse",
-      "city": "Chur",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/kundenberater-in-depositenkasse-ca/58b095db-e5f5-498b-a08b-86c38ce694f6",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "finance",
-      "employment": "ca. 50%",
-      "department": "Finanzen / Controlling",
-      "postedAt": "2026-11-26T08:11:04.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "finance"
       ]
     },
     {
@@ -21274,26 +21035,6 @@
       ]
     },
     {
-      "id": "Coop:171405",
-      "sourceId": "Coop",
-      "title": "Conseiller/ère à la clientèle, rémunéré(e) à l'heure, environ 40%",
-      "company": "Coop Depositenkasse",
-      "city": "Bienne",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/postes-vacantes/conseiller-ere-a-la-clientele-remunere-e-a-l-heure-environ/952899c0-c051-4ab0-8253-d6d4990bcf86",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "finance",
-      "employment": "environ 40%",
-      "department": "Finanzen / Controlling",
-      "postedAt": "2026-11-24T15:52:30.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "finance"
-      ]
-    },
-    {
       "id": "Coop:171409",
       "sourceId": "Coop",
       "title": "Marketing Assistant Controlling / Planning, Basel, 40-50%",
@@ -21332,26 +21073,6 @@
       "checkedAt": "2026-12-14T21:30:32.687Z",
       "occupationIds": [
         "business"
-      ]
-    },
-    {
-      "id": "Coop:171403",
-      "sourceId": "Coop",
-      "title": "Kundenberater:in Depositenkasse im Stundenlohn, ca. 40%",
-      "company": "Coop Depositenkasse",
-      "city": "Biel",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/kundenberater-in-depositenkasse-im-stundenlohn-ca/e005af81-3071-4ab2-b083-70349abe8ddc",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "finance",
-      "employment": "ca. 40%",
-      "department": "Finanzen / Controlling",
-      "postedAt": "2026-11-24T15:36:12.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "finance"
       ]
     },
     {
@@ -21472,26 +21193,6 @@
       "checkedAt": "2026-12-14T21:30:32.687Z",
       "occupationIds": [
         "business"
-      ]
-    },
-    {
-      "id": "Coop:171382",
-      "sourceId": "Coop",
-      "title": "Kundenberater:in Depositenkasse im Stundenlohn, ca. 40%",
-      "company": "Coop Depositenkasse",
-      "city": "Biel",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/kundenberater-in-depositenkasse-im-stundenlohn-ca/4b982717-bb9e-4398-80ca-767912ff77b2",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "finance",
-      "employment": "ca. 40%",
-      "department": "Finanzen / Controlling",
-      "postedAt": "2026-11-24T13:07:58.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "finance"
       ]
     },
     {
@@ -21635,26 +21336,6 @@
       ]
     },
     {
-      "id": "Coop:170064",
-      "sourceId": "Coop",
-      "title": "Kundenberater:in Depositenkasse im Stundenlohn, Zug & Luzern, 30%",
-      "company": "Coop Depositenkasse",
-      "city": "Zug",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/kundenberater-in-depositenkasse-im-stundenlohn-zug-luzern/a94e0194-7a4e-4a73-90d6-adb83ebf5d16",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "finance",
-      "employment": "ca. 30%",
-      "department": "Finanzen / Controlling",
-      "postedAt": "2026-11-24T10:14:03.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "finance"
-      ]
-    },
-    {
       "id": "Coop:10273143",
       "sourceId": "Coop",
       "title": "Verkaufsberater:in",
@@ -21771,26 +21452,6 @@
       "checkedAt": "2026-12-14T21:30:32.687Z",
       "occupationIds": [
         "business"
-      ]
-    },
-    {
-      "id": "Coop:171401",
-      "sourceId": "Coop",
-      "title": "Kundenberater:in Depositenkasse im Stundenlohn, ca. 40%",
-      "company": "Coop Depositenkasse",
-      "city": "Bern",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/kundenberater-in-depositenkasse-im-stundenlohn-ca/fcb742c8-c67c-4660-8b11-95d0c65f3fd2",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "finance",
-      "employment": "ca. 40%",
-      "department": "Finanzen / Controlling",
-      "postedAt": "2026-11-23T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "finance"
       ]
     },
     {
@@ -22472,26 +22133,6 @@
       "checkedAt": "2026-12-14T21:30:32.687Z",
       "occupationIds": [
         "business"
-      ]
-    },
-    {
-      "id": "Coop:170886",
-      "sourceId": "Coop",
-      "title": "Mitarbeiter:in Facility Einkaufszentrum Tägipark",
-      "company": "Coop",
-      "city": "Wettingen",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/mitarbeiter-in-facility-einkaufszentrum-taegipark/35c0ec94-7133-4284-ad95-fb82e6abd36b",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "100%",
-      "department": "Produktion / Technik",
-      "postedAt": "2026-11-23T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "logistics"
       ]
     },
     {
@@ -23496,26 +23137,6 @@
       ]
     },
     {
-      "id": "Coop:171344",
-      "sourceId": "Coop",
-      "title": "Pâtissier/-ère, Jongny",
-      "company": "Hôtel du Léman",
-      "city": "Jongny",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/postes-vacantes/patissier-ere-jongny/aed8379d-1b6e-47f5-bae8-f1f0a5cee704",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "hospitality",
-      "employment": "100%",
-      "department": "Gastronomie / Hotellerie",
-      "postedAt": "2026-11-20T10:52:50.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "hospitality"
-      ]
-    },
-    {
       "id": "Coop:171341",
       "sourceId": "Coop",
       "title": "Gestionnaire du commerce de détail CFC «Conception et réalisation d'expériences d'achat»",
@@ -23653,26 +23274,6 @@
       "checkedAt": "2026-12-14T21:30:32.687Z",
       "occupationIds": [
         "business"
-      ]
-    },
-    {
-      "id": "Coop:171357",
-      "sourceId": "Coop",
-      "title": "Rédacteur:trice",
-      "company": "Coop",
-      "city": "Basel",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/postes-vacantes/redacteur-trice/2c76e4e6-a0d1-45d2-abc4-b98743ba98ba",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "100%",
-      "department": "Marketing / Kommunikation / Medien",
-      "postedAt": "2026-11-19T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "media"
       ]
     },
     {
@@ -25339,26 +24940,6 @@
       ]
     },
     {
-      "id": "Coop:168788",
-      "sourceId": "Coop",
-      "title": "Leiter:in Technischer Dienst",
-      "company": "HALBA",
-      "city": "Pratteln",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/leiter-in-technischer-dienst/6dcce90d-4fb2-41e0-bb7a-426d085a3841",
-      "workplace": "unknown",
-      "entry": "experienced",
-      "sector": "industry",
-      "employment": "100",
-      "department": "Produktion / Technik",
-      "postedAt": "2026-11-17T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "engineering"
-      ]
-    },
-    {
       "id": "Coop:10257683",
       "sourceId": "Coop",
       "title": "Kommissioniererin / Kommissionierer",
@@ -26262,66 +25843,6 @@
       ]
     },
     {
-      "id": "Coop:169330",
-      "sourceId": "Coop",
-      "title": "Kommissionierer: in / Verpacker: in E-Shop, 60%",
-      "company": "Coop",
-      "city": "Langenthal",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/kommissionierer-in-verpacker-in-e-shop/5de17960-5e51-455b-a7ce-6e02201913b0",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "60%",
-      "department": "Logistik / Transport",
-      "postedAt": "2026-11-16T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "logistics"
-      ]
-    },
-    {
-      "id": "Coop:169365",
-      "sourceId": "Coop",
-      "title": "Kommissionierer:in / Verpacker:in E-Shop, 20%",
-      "company": "Coop",
-      "city": "Langenthal",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/kommissionierer-in-verpacker-in-e-shop/62cb49d5-da62-4fee-bf0d-8fcf5be7d1e8",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "20%",
-      "department": "Logistik / Transport",
-      "postedAt": "2026-11-16T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "logistics"
-      ]
-    },
-    {
-      "id": "Coop:169325",
-      "sourceId": "Coop",
-      "title": "Kommissionierer: in / Verpacker: in E-Shop, 40%",
-      "company": "Coop",
-      "city": "Langenthal",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/kommissionierer-in-verpacker-in-e-shop/8993e938-66d4-408e-9638-81ba94c2bfa0",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "40%",
-      "department": "Logistik / Transport",
-      "postedAt": "2026-11-16T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "logistics"
-      ]
-    },
-    {
       "id": "Coop:169189",
       "sourceId": "Coop",
       "title": "Conseillère/Conseiller de vente Garden (f/h/d)",
@@ -26396,26 +25917,6 @@
       "department": "Verkauf Food",
       "postedAt": "2026-11-16T23:00:00.000Z",
       "validThrough": "2026-12-16T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:170142",
-      "sourceId": "Coop",
-      "title": "Magaziner:in Verkauf",
-      "company": "Coop",
-      "city": "Schlieren",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/magaziner-in-verkauf/98ed3399-a979-44fa-8cac-3c77670d4912",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "8 - 20 Std./Woche",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-16T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
       "checkedAt": "2026-12-14T21:30:32.687Z",
       "occupationIds": [
         "business"
@@ -26701,720 +26202,6 @@
       ]
     },
     {
-      "id": "Coop:10264499",
-      "sourceId": "Coop",
-      "title": "Klassifikations- & Datenmanager:in",
-      "company": "Interdiscount",
-      "city": "Jegenstorf",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/klassifikations-datenmanager-in/643de92b-e2b1-41de-a04d-8414776aa27e",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "80-100%",
-      "department": "Category Management / Beschaffung",
-      "postedAt": "2026-11-16T16:09:44.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": []
-    },
-    {
-      "id": "Coop:10264360",
-      "sourceId": "Coop",
-      "title": "Verkaufsberater:in",
-      "company": "Interdiscount",
-      "city": "Willisau",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaufsberater-in/d4ffb42f-0c58-4313-b4cb-2639209bec03",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "100 %",
-      "department": "Verkauf Fachformate",
-      "postedAt": "2026-11-16T15:12:45.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:10264356",
-      "sourceId": "Coop",
-      "title": "Verkaufsberater:in",
-      "company": "Interdiscount",
-      "city": "Regensdorf",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaufsberater-in/f2b3f32a-c79c-4f57-ab06-69b79e7fe2b7",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "50 %",
-      "department": "Verkauf Fachformate",
-      "postedAt": "2026-11-16T15:12:36.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:171232",
-      "sourceId": "Coop",
-      "title": "Verkaufsberater:in",
-      "company": "CHRIST Uhren & Schmuck",
-      "city": "Aarau",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaufsberater-in/7b097b25-0836-4d33-9d48-1b7ccd74fd0f",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "8 - 20 Std./Woche",
-      "department": "Verkauf Fachformate",
-      "postedAt": "2026-11-16T10:25:20.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:171231",
-      "sourceId": "Coop",
-      "title": "Verkaufsberater:in Do-it",
-      "company": "Jumbo",
-      "city": "Eppenberg-Wöschnau",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaufsberater-in-do-it/99a4e13c-c4dd-4bb0-b21d-27e852d85025",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "8 - 20 Std./Woche",
-      "department": "Verkauf Fachformate",
-      "postedAt": "2026-11-16T10:16:04.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:171108",
-      "sourceId": "Coop",
-      "title": "Boulangère / Boulanger - Pâtissière / Pâtissier (f/h/d)",
-      "company": "Coop",
-      "city": "Villars-sur-Glâne",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/postes-vacantes/boulangere-boulanger-patissiere-patissier-f-h-d/20780075-225a-4100-8d0f-e9fa119d4305",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-16T09:51:05.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "hospitality"
-      ]
-    },
-    {
-      "id": "Coop:170029",
-      "sourceId": "Coop",
-      "title": "Verkausberater:in",
-      "company": "Import Parfumerie",
-      "city": "Bern",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkausberater-in/6ff49dd7-24fe-481a-8f50-5f272f1e55cc",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "80 - 100%",
-      "department": "Verkauf Fachformate",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:169845",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Food",
-      "company": "Coop",
-      "city": "Klosters-Serneus",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-food/65f99f33-75e8-4dff-8fbc-28f779f53f49",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "8 - 20 Std./Woche",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:170637",
-      "sourceId": "Coop",
-      "title": "Bouchère - Boucher / Charcutière - Charcutier (f/h/d)",
-      "company": "Coop",
-      "city": "Matran",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/postes-vacantes/bouchere-boucher-charcutiere-charcutier-f-h-d/a95b1903-7346-481b-9964-740cccdf7499",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:170838",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Kassen/Services",
-      "company": "Jumbo",
-      "city": "Eppenberg-Wöschnau",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-kassen-services/2fd48f3d-87a5-4add-ba9d-d9ee453b2bcb",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "8 - 20 Std./Woche",
-      "department": "Verkauf Fachformate",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:169856",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Frischprodukte",
-      "company": "Coop",
-      "city": "Muri bei Bern",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-frischprodukte/aba4c854-4b9d-4098-94af-f30d8f1b7ac1",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "50 - 70%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:169538",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Food",
-      "company": "Coop",
-      "city": "Bern",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-food/70f29ecc-30cb-400c-8d5a-e9904edfee30",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "80 - 100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:169705",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Food",
-      "company": "Coop",
-      "city": "Muri bei Bern",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-food/83a13d5a-4196-41ff-9b9b-940cf099fa18",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "80 - 100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:170599",
-      "sourceId": "Coop",
-      "title": "Metzger:in (Fleischfachfrau / Fleischfachmann)",
-      "company": "Coop",
-      "city": "Muri bei Bern",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/metzger-in-fleischfachfrau-fleischfachmann/ab15bede-3dd2-46a1-8e48-f153baea99b8",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "70 - 100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:170011",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Food",
-      "company": "Coop",
-      "city": "Bern",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-food/c902b592-ae9e-48e0-839c-335c25a6b0ad",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "bis 8 Std./Woche",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:169537",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Frischprodukte",
-      "company": "Coop",
-      "city": "Bern",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-frischprodukte/127b0395-29dd-409d-8b26-888496c431bf",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "80 - 100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:162155",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Kassen/Services",
-      "company": "Coop",
-      "city": "Zürich",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-kassen-services/dab0f618-4e6e-4abd-a36a-90fe366edfd0",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "80 - 100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:164319",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Food",
-      "company": "Coop",
-      "city": "Rapperswil-Jona",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-food/0fd7e07c-3074-4bdc-b441-9ffe934fc984",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "80 - 100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:169358",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Frischprodukte",
-      "company": "Coop",
-      "city": "Meilen",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-frischprodukte/d217d886-1f11-460b-acfb-60c45db0f085",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "80 - 100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:165064",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Food (Getränke/Wein)",
-      "company": "Coop",
-      "city": "Siebnen",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-food-getraenke-wein/d1aed6c3-565c-4222-8d54-e9b6931ca7ad",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "60 - 100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:164305",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Frischprodukte",
-      "company": "Coop",
-      "city": "Richterswil",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-frischprodukte/3c1930b3-2bf6-488d-90e5-253d7209a1ee",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "50 - 100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:165663",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Food (Getränke / Wein)",
-      "company": "Coop",
-      "city": "Altendorf",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-food-getraenke-wein/7658be89-8f2a-488c-8618-10344c8c9119",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "80 - 100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:165068",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Food",
-      "company": "Coop",
-      "city": "Zürich",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-food/5ce3aeaa-b418-48d0-bbf7-75da5fc975de",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "8 - 20 Std./Woche",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:165824",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Kassen/Services",
-      "company": "Coop",
-      "city": "Horgen",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-kassen-services/eb127cac-9a02-4ad7-a412-5fd095d94966",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "8 - 20 Std./Woche",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:169761",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Food (Getränke)",
-      "company": "Coop",
-      "city": "Rüschlikon",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-food-getraenke/1fdacf5f-6667-4b8d-b8aa-39d0b6972b4f",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "100 %",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:167079",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Food",
-      "company": "Coop",
-      "city": "Zürich",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-food/89e02dbd-ccde-467f-b663-0a9fb70b480b",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "bis 8 Std./Woche",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:169791",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Frischprodukte",
-      "company": "Coop",
-      "city": "Oftringen",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-frischprodukte/5ea556ab-be52-4613-8a29-631d7d49ab30",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "80 - 100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:161226",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Food",
-      "company": "Coop",
-      "city": "Meilen",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-food/71137599-dbe4-4bfc-bcab-d1d752d2359e",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "50 - 100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:156826",
-      "sourceId": "Coop",
-      "title": "Metzger:in (Fleischfachfrau / Fleischfachmann)",
-      "company": "Coop",
-      "city": "Küsnacht",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/metzger-in-fleischfachfrau-fleischfachmann/b14cacde-b6eb-43af-b554-bad49e951836",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "80 - 100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:10263050",
-      "sourceId": "Coop",
-      "title": "Sushi-Koch/Köchin 20-40%",
-      "company": "Two Spice",
-      "city": "Zürich",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/sushi-koch-koechin/e6e18436-1204-45cc-8521-9e80a9c1d02a",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "hospitality",
-      "employment": "20-40%",
-      "department": "Gastronomie / Hotellerie",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "hospitality"
-      ]
-    },
-    {
-      "id": "Coop:10262945",
-      "sourceId": "Coop",
-      "title": "Franchising Partner:in Coop Pronto mit Tankstelle",
-      "company": "Coop Pronto",
-      "city": "Region Biel / Solothurn",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/franchising-partner-in-coop-pronto-mit-tankstelle/65db4147-3e00-4921-b939-13d890a9b5d3",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:170754",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Getränke Studentenaushilfe",
-      "company": "Coop",
-      "city": "Grenchen",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-getraenke-studentenaushilfe/15ee2093-9253-43db-b9a2-5ec762c3af1f",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "8 - 20 Std./Woche",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:10262917",
-      "sourceId": "Coop",
-      "title": "Franchising Partner:in Coop Pronto mit Tankstelle",
-      "company": "Coop Pronto",
-      "city": "Region Bern",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/franchising-partner-in-coop-pronto-mit-tankstelle/d9641107-af49-4fb4-9d8c-1107f6f50639",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:10262914",
-      "sourceId": "Coop",
-      "title": "Franchising Partner:in Coop Pronto ohne Tankstelle (Familienbetrieb)",
-      "company": "Coop Pronto",
-      "city": "Basel Greifengasse",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb/ea0a738b-9585-4f0e-b715-53ca9a7b688e",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:169912",
-      "sourceId": "Coop",
-      "title": "Verkaufsberater:in Garten",
-      "company": "Jumbo",
-      "city": "Affoltern am Albis",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaufsberater-in-garten/209ce7ec-e2a2-430a-9192-787ee596a82a",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "8 - 20 Std./Woche",
-      "department": "Verkauf Fachformate",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:10262865",
-      "sourceId": "Coop",
-      "title": "Sachbearbeiter:in / Qualitätsverantwortliche:r Heimlieferung",
-      "company": "Fust",
-      "city": "Köniz",
-      "country": "CH",
-      "url": "https://jobs.fust.ch/offene-stellen/sachbearbeiter-in-qualitaetsverantwortliche-r-heimlieferung/34243ab0-b0eb-4d7e-8c1f-b42b19c465f7",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "department": "Administration / Verwaltung",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "administration"
-      ]
-    },
-    {
       "id": "Coop:10262861",
       "sourceId": "Coop",
       "title": "Detailhandelsfachfrau:mann EFZ «Gestalten von Einkaufserlebnissen»",
@@ -27452,86 +26239,6 @@
       "occupationIds": [
         "business",
         "logistics"
-      ]
-    },
-    {
-      "id": "Coop:10262843",
-      "sourceId": "Coop",
-      "title": "Chauffeur:in",
-      "company": "Interdiscount",
-      "city": "Jegenstorf",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/chauffeur-in/f4e53bcb-96c2-4c03-b309-48abec10d433",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "100%",
-      "department": "Logistik / Transport",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "logistics"
-      ]
-    },
-    {
-      "id": "Coop:166777",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Frischprodukte",
-      "company": "Coop",
-      "city": "Laupen",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-frischprodukte/7961e9c1-a819-4828-849a-7ae00ffccd45",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "60 - 80%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:167118",
-      "sourceId": "Coop",
-      "title": "Verkäufer:in Kassen/Services",
-      "company": "Coop",
-      "city": "Laupen",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-kassen-services/ab1c7167-bbf8-4bc5-948e-4a75d9789710",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "8 - 20 Std./Woche",
-      "department": "Verkauf Food",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
-      "id": "Coop:169876",
-      "sourceId": "Coop",
-      "title": "Verkaufsberater:in Do-it",
-      "company": "Jumbo",
-      "city": "Küsnacht",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaufsberater-in-do-it/f4334601-7daa-489e-936d-bfd1712767b0",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "50 - 60%",
-      "department": "Verkauf Fachformate",
-      "postedAt": "2026-11-15T23:00:00.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
       ]
     },
     {
@@ -28322,26 +27029,6 @@
       ]
     },
     {
-      "id": "Coop:10233333",
-      "sourceId": "Coop",
-      "title": "Teammember Verkauf für Neueröffnung Shop (w/m/d)",
-      "company": "Marché",
-      "city": "Lindau",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/teammember-verkauf-fuer-neueroeffnung-shop-w-m-d/b59ce4f4-c584-43ed-8cb0-8cd83c243516",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "hospitality",
-      "employment": "40 %",
-      "department": "Gastronomie / Hotellerie",
-      "postedAt": "2026-10-21T08:01:57.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
-      ]
-    },
-    {
       "id": "Coop:170679",
       "sourceId": "Coop",
       "title": "Getränketechnologe:in EFZ \"Getränke\"",
@@ -28359,26 +27046,6 @@
       "checkedAt": "2026-12-14T21:30:32.687Z",
       "occupationIds": [
         "engineering"
-      ]
-    },
-    {
-      "id": "Coop:10233258",
-      "sourceId": "Coop",
-      "title": "Teammember Verkauf für Neuröffnung Shop (w/m/d)",
-      "company": "Marché",
-      "city": "Lindau",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/teammember-verkauf-fuer-neuroeffnung-shop-w-m-d/0b2c185b-298e-4161-a668-e967bf1d787c",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "hospitality",
-      "employment": "80 %",
-      "department": "Gastronomie / Hotellerie",
-      "postedAt": "2026-10-21T07:32:02.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
       ]
     },
     {
@@ -28617,66 +27284,6 @@
       "occupationIds": [
         "business",
         "logistics"
-      ]
-    },
-    {
-      "id": "Coop:10232376",
-      "sourceId": "Coop",
-      "title": "Teammember Logistik (w/m/f)",
-      "company": "Marché",
-      "city": "Flughafen Zürich",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/teammember-logistik-w-m-f/ccd1fa96-9d23-44d3-a914-ab5cacb642fd",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "hospitality",
-      "employment": "80- 100 %",
-      "department": "Logistik / Transport",
-      "postedAt": "2026-10-20T12:30:53.000Z",
-      "validThrough": "2026-12-14T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "logistics"
-      ]
-    },
-    {
-      "id": "Coop:10231958",
-      "sourceId": "Coop",
-      "title": "Teammember Shop (w/m/d)",
-      "company": "Marché",
-      "city": "Glarus Nord",
-      "country": "CH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/teammember-shop-w-m-d/4e585a46-96aa-4b53-a65e-57c17936074a",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "hospitality",
-      "employment": "60-80%",
-      "department": "Gastronomie / Hotellerie",
-      "postedAt": "2026-10-19T22:00:00.000Z",
-      "validThrough": "2026-12-14T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "hospitality"
-      ]
-    },
-    {
-      "id": "Coop:10232790",
-      "sourceId": "Coop",
-      "title": "Mitarbeiterin / Mitarbeiter Verkauf Metzgerei",
-      "company": "Transgourmet/Prodega",
-      "city": "Dietikon",
-      "country": "CH",
-      "url": "https://jobs.transgourmet.ch/offene-stellen/mitarbeiterin-mitarbeiter-verkauf-metzgerei/a874fc31-e8fd-4deb-b275-0efdd1510e1e",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "retail",
-      "employment": "100%",
-      "department": "Verkauf Food",
-      "postedAt": "2026-10-19T22:00:00.000Z",
-      "validThrough": "2026-12-14T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "business"
       ]
     },
     {
@@ -48221,26 +46828,6 @@
       ]
     },
     {
-      "id": "Bund:19838",
-      "sourceId": "Bund",
-      "title": "ICT System Specialist - Platform Engineer",
-      "company": "Nachrichtendienst des Bundes NDB",
-      "city": "Bern",
-      "country": "CH",
-      "url": "https://jobs.admin.ch/offene-stellen/ict-system-specialist-platform-engineer/e23277c8-a776-4816-8abd-67e64015e82e",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "public",
-      "employment": "80–100%",
-      "department": "Informatik",
-      "postedAt": "2026-11-16T12:33:48.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "software"
-      ]
-    },
-    {
       "id": "Bund:21041",
       "sourceId": "Bund",
       "title": "Sachbearbeiter/in AFSA",
@@ -48649,46 +47236,6 @@
       ]
     },
     {
-      "id": "Bund:21013",
-      "sourceId": "Bund",
-      "title": "Logistikfachmann/-frau",
-      "company": "Schweizer Armee - Logistikbasis der Armee LBA",
-      "city": "Grolley",
-      "country": "CH",
-      "url": "https://jobs.admin.ch/offene-stellen/logistikfachmann-frau/5a7dc313-228a-4237-950c-5921bd9fd8fa",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "public",
-      "employment": "80–100%",
-      "department": "Unterhalt, Handwerk und Logistik",
-      "postedAt": "2026-11-11T12:04:32.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "logistics"
-      ]
-    },
-    {
-      "id": "Bund:21011",
-      "sourceId": "Bund",
-      "title": "Mitarbeiter/-in Gebäudebetrieb",
-      "company": "Schweizer Armee - Logistikbasis der Armee LBA",
-      "city": "Lavey-Village",
-      "country": "CH",
-      "url": "https://jobs.admin.ch/offene-stellen/mitarbeiter-in-gebaeudebetrieb/5c720c72-9296-4733-a0b7-2027f9456bfc",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "public",
-      "employment": "80–100%",
-      "department": "Unterhalt, Handwerk und Logistik",
-      "postedAt": "2026-11-11T08:01:02.000Z",
-      "validThrough": "2026-12-15T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "logistics"
-      ]
-    },
-    {
       "id": "Bund:20926",
       "sourceId": "Bund",
       "title": "Hochschulpraktikant/-in FABEA",
@@ -48705,26 +47252,6 @@
       "validThrough": "2028-11-09T22:59:59.000Z",
       "checkedAt": "2026-12-14T21:30:32.687Z",
       "occupationIds": []
-    },
-    {
-      "id": "Bund:20876",
-      "sourceId": "Bund",
-      "title": "Chef/-in Transporte",
-      "company": "Schweizer Armee - Logistikbasis der Armee LBA",
-      "city": "Hinwil",
-      "country": "CH",
-      "url": "https://jobs.admin.ch/offene-stellen/chef-in-transporte/c403b99b-795b-4e69-8bb4-28c678ae3500",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "public",
-      "employment": "80–100%",
-      "department": "Unterhalt, Handwerk und Logistik",
-      "postedAt": "2026-11-10T14:04:22.000Z",
-      "validThrough": "2026-12-14T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": [
-        "logistics"
-      ]
     },
     {
       "id": "Bund:21021",
@@ -48745,24 +47272,6 @@
       "occupationIds": [
         "administration"
       ]
-    },
-    {
-      "id": "Bund:20892",
-      "sourceId": "Bund",
-      "title": "Dienstchef/in Infra/Sicherheit und Stv.",
-      "company": "Zentrale Ausgleichsstelle ZAS",
-      "city": "Genf",
-      "country": "CH",
-      "url": "https://jobs.admin.ch/offene-stellen/dienstchef-in-infra-sicherheit-und-stv/379d20de-77b9-4774-b268-e77e7bd9f65a",
-      "workplace": "unknown",
-      "entry": "unknown",
-      "sector": "public",
-      "employment": "80–100%",
-      "department": "Personen- und Gebäudesicherheit",
-      "postedAt": "2026-11-10T09:03:52.000Z",
-      "validThrough": "2026-12-14T22:59:59.000Z",
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "occupationIds": []
     },
     {
       "id": "Bund:20747",
@@ -50983,39 +49492,41 @@
     {
       "id": "Swissquote",
       "ok": false,
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "count": 0,
       "error": "Invalid job in career list"
     },
     {
       "id": "SwissMedicalNetwork1",
       "ok": true,
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "count": 138
+      "checkedAt": "2026-12-16T00:41:58.989Z",
+      "count": 137
     },
     {
       "id": "Nexthink",
       "ok": false,
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "count": 0,
       "error": "Invalid job in career list"
     },
     {
       "id": "Coop",
-      "ok": true,
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "count": 2055
+      "ok": false,
+      "checkedAt": "2026-12-16T00:41:58.989Z",
+      "count": 1986,
+      "error": "Repeated job feed page"
     },
     {
       "id": "Bund",
-      "ok": true,
-      "checkedAt": "2026-12-14T21:30:32.687Z",
-      "count": 372
+      "ok": false,
+      "checkedAt": "2026-12-16T00:41:58.989Z",
+      "count": 367,
+      "error": "Repeated job feed page"
     },
     {
       "id": "SBB",
       "ok": false,
-      "checkedAt": "2026-12-14T21:30:32.687Z",
+      "checkedAt": "2026-12-16T00:41:58.989Z",
       "count": 0,
       "error": "Public job feed HTTP 403"
     }
