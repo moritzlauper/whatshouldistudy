@@ -29,5 +29,6 @@ import p25 from './2026-12-11-ch-soziale-arbeit-studieren-anmeldung-praxis-schwe
 import p26 from './2026-12-13-ch-pharmazie-studieren-schweiz-praktikumsjahr-apotheke.json' with { type: 'json' }
 import p27 from './2026-12-16-ch-sport-studieren-schweiz-anmeldung-eignungstest-2027.json' with { type: 'json' }
 import p28 from './2026-12-17-ch-wirtschaft-studieren-schweiz-bachelor-zulassung-fristen.json' with { type: 'json' }
+import p29 from './2026-12-19-ch-physiotherapie-studieren-schweiz-fristen-auswahl-praxis.json' with { type: 'json' }
 
-export const POSTS = [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, p23, p24, p25, p26, p27, p28] as Post[]
+export const POSTS = [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, p23, p24, p25, p26, p27, p28, p29] as Post[]
