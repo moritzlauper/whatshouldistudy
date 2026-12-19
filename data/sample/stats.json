@@ -1,42 +1,36 @@
 {
   "mathematics": {
-    "programmes": 23,
-    "countries": 5,
-    "usMedianEarnings": 76196,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 90000
     },
-    "chSalaryPercentile": 0.66,
-    "salaryPercentile": 0.77
+    "chSalaryPercentile": 0.66
   },
   "statistics-data-science": {
-    "programmes": 22,
-    "countries": 3,
-    "usMedianEarnings": 76349,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 90000,
       "fhBachelor": 88000
     },
-    "chSalaryPercentile": 0.67,
-    "salaryPercentile": 0.8
+    "chSalaryPercentile": 0.67
   },
   "computer-science": {
-    "programmes": 46,
-    "countries": 6,
-    "usMedianEarnings": 91517,
+    "programmes": 15,
+    "countries": 1,
     "ch": {
       "year": "2024",
       "uhMaster": 84500,
       "fhBachelor": 88000
     },
-    "chSalaryPercentile": 0.2,
-    "salaryPercentile": 1
+    "chSalaryPercentile": 0.2
   },
   "artificial-intelligence": {
-    "programmes": 10,
-    "countries": 2,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 84500,
@@ -65,66 +59,56 @@
     "chSalaryPercentile": 0.68
   },
   "computer-engineering": {
-    "programmes": 11,
-    "countries": 2,
-    "usMedianEarnings": 72453,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 84500,
       "fhBachelor": 88000
     },
-    "chSalaryPercentile": 0.24,
-    "salaryPercentile": 0.69
+    "chSalaryPercentile": 0.24
   },
   "physics": {
-    "programmes": 36,
-    "countries": 4,
-    "usMedianEarnings": 54048.5,
+    "programmes": 8,
+    "countries": 1,
     "ch": {
       "year": "2024",
       "uhMaster": 90000
     },
-    "chSalaryPercentile": 0.7,
-    "salaryPercentile": 0.4
+    "chSalaryPercentile": 0.7
   },
   "astronomy": {
-    "programmes": 11,
-    "countries": 3,
-    "usMedianEarnings": 54162.5,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 90000
     },
-    "chSalaryPercentile": 0.71,
-    "salaryPercentile": 0.49
+    "chSalaryPercentile": 0.71
   },
   "chemistry": {
-    "programmes": 34,
-    "countries": 5,
-    "usMedianEarnings": 57094.5,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 90000,
       "fhBachelor": 79600
     },
-    "chSalaryPercentile": 0.72,
-    "salaryPercentile": 0.51
+    "chSalaryPercentile": 0.72
   },
   "biology": {
-    "programmes": 32,
-    "countries": 5,
-    "usMedianEarnings": 40645,
+    "programmes": 6,
+    "countries": 1,
     "ch": {
       "year": "2024",
       "uhMaster": 90000,
       "fhBachelor": 79600
     },
-    "chSalaryPercentile": 0.73,
-    "salaryPercentile": 0.29
+    "chSalaryPercentile": 0.73
   },
   "molecular-biology": {
-    "programmes": 9,
-    "countries": 3,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 90000,
@@ -133,42 +117,36 @@
     "chSalaryPercentile": 0.75
   },
   "neuroscience": {
-    "programmes": 13,
-    "countries": 2,
-    "usMedianEarnings": 43196.5,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 90000
     },
-    "chSalaryPercentile": 0.76,
-    "salaryPercentile": 0.34
+    "chSalaryPercentile": 0.76
   },
   "cognitive-science": {
-    "programmes": 6,
-    "countries": 1,
-    "usMedianEarnings": 80865,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 90000
     },
-    "chSalaryPercentile": 0.77,
-    "salaryPercentile": 0.86
+    "chSalaryPercentile": 0.77
   },
   "environmental-science": {
-    "programmes": 11,
-    "countries": 3,
-    "usMedianEarnings": 36533,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 90000,
       "fhBachelor": 79600
     },
-    "chSalaryPercentile": 0.78,
-    "salaryPercentile": 0.2
+    "chSalaryPercentile": 0.78
   },
   "earth-sciences": {
-    "programmes": 3,
-    "countries": 2,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 90000
@@ -176,8 +154,8 @@
     "chSalaryPercentile": 0.8
   },
   "marine-biology": {
-    "programmes": 2,
-    "countries": 2,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 90000
@@ -185,8 +163,8 @@
     "chSalaryPercentile": 0.81
   },
   "zoology": {
-    "programmes": 2,
-    "countries": 2,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 90000
@@ -194,8 +172,8 @@
     "chSalaryPercentile": 0.82
   },
   "geography": {
-    "programmes": 2,
-    "countries": 2,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 90000
@@ -203,56 +181,48 @@
     "chSalaryPercentile": 0.84
   },
   "mechanical-engineering": {
-    "programmes": 25,
-    "countries": 5,
-    "usMedianEarnings": 78883,
+    "programmes": 4,
+    "countries": 1,
     "ch": {
       "year": "2024",
       "uhMaster": 84500,
       "fhBachelor": 88000
     },
-    "chSalaryPercentile": 0.25,
-    "salaryPercentile": 0.83
+    "chSalaryPercentile": 0.25
   },
   "electrical-engineering": {
-    "programmes": 22,
-    "countries": 5,
-    "usMedianEarnings": 74611,
+    "programmes": 4,
+    "countries": 1,
     "ch": {
       "year": "2024",
       "uhMaster": 84500,
       "fhBachelor": 88000
     },
-    "chSalaryPercentile": 0.27,
-    "salaryPercentile": 0.71
+    "chSalaryPercentile": 0.27
   },
   "civil-engineering": {
-    "programmes": 20,
-    "countries": 5,
-    "usMedianEarnings": 75360,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 84500,
       "fhBachelor": 78800
     },
-    "chSalaryPercentile": 0.28,
-    "salaryPercentile": 0.74
+    "chSalaryPercentile": 0.28
   },
   "aerospace-engineering": {
-    "programmes": 14,
-    "countries": 2,
-    "usMedianEarnings": 89428.5,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 84500,
       "fhBachelor": 88000
     },
-    "chSalaryPercentile": 0.29,
-    "salaryPercentile": 0.97
+    "chSalaryPercentile": 0.29
   },
   "automotive-engineering": {
-    "programmes": 1,
-    "countries": 1,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 84500,
@@ -261,28 +231,24 @@
     "chSalaryPercentile": 0.3
   },
   "chemical-engineering": {
-    "programmes": 15,
-    "countries": 3,
-    "usMedianEarnings": 82669,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 84500,
       "fhBachelor": 79600
     },
-    "chSalaryPercentile": 0.32,
-    "salaryPercentile": 0.89
+    "chSalaryPercentile": 0.32
   },
   "biomedical-engineering": {
-    "programmes": 14,
-    "countries": 3,
-    "usMedianEarnings": 87779.5,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 84500,
       "fhBachelor": 88000
     },
-    "chSalaryPercentile": 0.33,
-    "salaryPercentile": 0.94
+    "chSalaryPercentile": 0.33
   },
   "materials-science": {
     "programmes": 0,
@@ -305,8 +271,8 @@
     "chSalaryPercentile": 0.35
   },
   "energy-engineering": {
-    "programmes": 1,
-    "countries": 1,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 84500,
@@ -315,44 +281,38 @@
     "chSalaryPercentile": 0.37
   },
   "industrial-engineering": {
-    "programmes": 6,
-    "countries": 1,
-    "usMedianEarnings": 87321,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 84500,
       "fhBachelor": 88000
     },
-    "chSalaryPercentile": 0.38,
-    "salaryPercentile": 0.91
+    "chSalaryPercentile": 0.38
   },
   "architecture": {
-    "programmes": 24,
-    "countries": 5,
-    "usMedianEarnings": 53891,
+    "programmes": 8,
+    "countries": 1,
     "ch": {
       "year": "2024",
       "uhMaster": 84500,
       "fhBachelor": 78800
     },
-    "chSalaryPercentile": 0.39,
-    "salaryPercentile": 0.37
+    "chSalaryPercentile": 0.39
   },
   "urban-planning": {
-    "programmes": 12,
-    "countries": 2,
-    "usMedianEarnings": 54117,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 84500,
       "fhBachelor": 78800
     },
-    "chSalaryPercentile": 0.41,
-    "salaryPercentile": 0.46
+    "chSalaryPercentile": 0.41
   },
   "industrial-design": {
-    "programmes": 5,
-    "countries": 2,
+    "programmes": 4,
+    "countries": 1,
     "ch": {
       "year": "2024",
       "fhBachelor": 60000
@@ -378,8 +338,8 @@
     "chSalaryPercentile": 0.03
   },
   "medicine": {
-    "programmes": 14,
-    "countries": 4,
+    "programmes": 6,
+    "countries": 1,
     "ch": {
       "year": "2024",
       "uhMaster": 90000
@@ -387,19 +347,17 @@
     "chSalaryPercentile": 0.85
   },
   "nursing": {
-    "programmes": 22,
-    "countries": 5,
-    "usMedianEarnings": 69821,
+    "programmes": 6,
+    "countries": 1,
     "ch": {
       "year": "2024",
       "fhBachelor": 74800
     },
-    "chSalaryPercentile": 0.14,
-    "salaryPercentile": 0.66
+    "chSalaryPercentile": 0.14
   },
   "pharmacy": {
-    "programmes": 1,
-    "countries": 1,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 90000
@@ -416,8 +374,8 @@
     "chSalaryPercentile": 0.87
   },
   "veterinary-medicine": {
-    "programmes": 1,
-    "countries": 1,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 90000
@@ -425,8 +383,8 @@
     "chSalaryPercentile": 0.89
   },
   "physiotherapy": {
-    "programmes": 1,
-    "countries": 1,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "fhBachelor": 74800
@@ -434,19 +392,17 @@
     "chSalaryPercentile": 0.15
   },
   "sports-science": {
-    "programmes": 10,
-    "countries": 4,
-    "usMedianEarnings": 36379,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 83100
     },
-    "chSalaryPercentile": 0.18,
-    "salaryPercentile": 0.17
+    "chSalaryPercentile": 0.18
   },
   "nutrition": {
-    "programmes": 1,
-    "countries": 1,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "fhBachelor": 74800
@@ -464,68 +420,58 @@
     "chSalaryPercentile": 0.9
   },
   "psychology": {
-    "programmes": 28,
-    "countries": 5,
-    "usMedianEarnings": 34836,
+    "programmes": 4,
+    "countries": 1,
     "ch": {
       "year": "2024",
       "uhMaster": 87800,
       "fhBachelor": 82000
     },
-    "chSalaryPercentile": 0.47,
-    "salaryPercentile": 0.06
+    "chSalaryPercentile": 0.47
   },
   "economics": {
-    "programmes": 33,
-    "countries": 5,
-    "usMedianEarnings": 57424.5,
+    "programmes": 6,
+    "countries": 1,
     "ch": {
       "year": "2024",
       "uhMaster": 90000,
       "fhBachelor": 85000
     },
-    "chSalaryPercentile": 0.91,
-    "salaryPercentile": 0.54
+    "chSalaryPercentile": 0.91
   },
   "business-management": {
-    "programmes": 36,
-    "countries": 6,
-    "usMedianEarnings": 62757.5,
+    "programmes": 7,
+    "countries": 1,
     "ch": {
       "year": "2024",
       "uhMaster": 90000,
       "fhBachelor": 85000
     },
-    "chSalaryPercentile": 0.92,
-    "salaryPercentile": 0.63
+    "chSalaryPercentile": 0.92
   },
   "finance-accounting": {
-    "programmes": 20,
-    "countries": 3,
-    "usMedianEarnings": 61728.5,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 90000,
       "fhBachelor": 85000
     },
-    "chSalaryPercentile": 0.94,
-    "salaryPercentile": 0.6
+    "chSalaryPercentile": 0.94
   },
   "marketing": {
-    "programmes": 9,
-    "countries": 2,
-    "usMedianEarnings": 61000,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 90000,
       "fhBachelor": 85000
     },
-    "chSalaryPercentile": 0.95,
-    "salaryPercentile": 0.57
+    "chSalaryPercentile": 0.95
   },
   "entrepreneurship": {
-    "programmes": 2,
-    "countries": 1,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 90000,
@@ -544,8 +490,8 @@
     "chSalaryPercentile": 0.97
   },
   "hospitality-tourism": {
-    "programmes": 2,
-    "countries": 1,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "fhBachelor": 85000
@@ -553,19 +499,17 @@
     "chSalaryPercentile": 0.43
   },
   "political-science": {
-    "programmes": 16,
-    "countries": 4,
-    "usMedianEarnings": 54114,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 87800
     },
-    "chSalaryPercentile": 0.48,
-    "salaryPercentile": 0.43
+    "chSalaryPercentile": 0.48
   },
   "law": {
-    "programmes": 9,
-    "countries": 4,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 93000
@@ -573,8 +517,8 @@
     "chSalaryPercentile": 0.99
   },
   "criminology": {
-    "programmes": 1,
-    "countries": 1,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 93000
@@ -582,8 +526,8 @@
     "chSalaryPercentile": 1
   },
   "sociology": {
-    "programmes": 3,
-    "countries": 3,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 87800
@@ -591,8 +535,8 @@
     "chSalaryPercentile": 0.49
   },
   "anthropology": {
-    "programmes": 6,
-    "countries": 2,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 87800
@@ -600,8 +544,8 @@
     "chSalaryPercentile": 0.51
   },
   "social-work": {
-    "programmes": 10,
-    "countries": 3,
+    "programmes": 8,
+    "countries": 1,
     "ch": {
       "year": "2024",
       "fhBachelor": 85700
@@ -609,8 +553,8 @@
     "chSalaryPercentile": 0.46
   },
   "education": {
-    "programmes": 33,
-    "countries": 3,
+    "programmes": 11,
+    "countries": 1,
     "ch": {
       "year": "2024",
       "uhMaster": 87800,
@@ -619,20 +563,18 @@
     "chSalaryPercentile": 0.52
   },
   "journalism": {
-    "programmes": 9,
-    "countries": 2,
-    "usMedianEarnings": 40642,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 87800,
       "fhBachelor": 78000
     },
-    "chSalaryPercentile": 0.53,
-    "salaryPercentile": 0.26
+    "chSalaryPercentile": 0.53
   },
   "media-communication": {
-    "programmes": 2,
-    "countries": 2,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 87800,
@@ -641,19 +583,17 @@
     "chSalaryPercentile": 0.54
   },
   "history": {
-    "programmes": 22,
-    "countries": 5,
-    "usMedianEarnings": 34017,
+    "programmes": 4,
+    "countries": 1,
     "ch": {
       "year": "2024",
       "uhMaster": 87800
     },
-    "chSalaryPercentile": 0.56,
-    "salaryPercentile": 0
+    "chSalaryPercentile": 0.56
   },
   "archaeology": {
-    "programmes": 3,
-    "countries": 1,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 87800
@@ -661,15 +601,13 @@
     "chSalaryPercentile": 0.57
   },
   "philosophy": {
-    "programmes": 15,
-    "countries": 4,
-    "usMedianEarnings": 42216,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 87800
     },
-    "chSalaryPercentile": 0.58,
-    "salaryPercentile": 0.31
+    "chSalaryPercentile": 0.58
   },
   "religious-studies": {
     "programmes": 0,
@@ -681,20 +619,18 @@
     "chSalaryPercentile": 0.59
   },
   "linguistics": {
-    "programmes": 15,
-    "countries": 3,
-    "usMedianEarnings": 38372,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 87800,
       "fhBachelor": 78000
     },
-    "chSalaryPercentile": 0.61,
-    "salaryPercentile": 0.23
+    "chSalaryPercentile": 0.61
   },
   "languages": {
-    "programmes": 13,
-    "countries": 3,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 87800,
@@ -703,19 +639,17 @@
     "chSalaryPercentile": 0.62
   },
   "literature": {
-    "programmes": 21,
-    "countries": 5,
-    "usMedianEarnings": 36229,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 87800
     },
-    "chSalaryPercentile": 0.63,
-    "salaryPercentile": 0.14
+    "chSalaryPercentile": 0.63
   },
   "liberal-arts": {
-    "programmes": 4,
-    "countries": 2,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 83100
@@ -723,19 +657,17 @@
     "chSalaryPercentile": 0.19
   },
   "fine-arts": {
-    "programmes": 10,
-    "countries": 1,
-    "usMedianEarnings": 35664,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "fhBachelor": 62400
     },
-    "chSalaryPercentile": 0.08,
-    "salaryPercentile": 0.11
+    "chSalaryPercentile": 0.08
   },
   "graphic-design": {
-    "programmes": 6,
-    "countries": 3,
+    "programmes": 4,
+    "countries": 1,
     "ch": {
       "year": "2024",
       "fhBachelor": 60000
@@ -752,15 +684,13 @@
     "chSalaryPercentile": 0.05
   },
   "film-production": {
-    "programmes": 11,
-    "countries": 3,
-    "usMedianEarnings": 35639,
+    "programmes": 4,
+    "countries": 1,
     "ch": {
       "year": "2024",
       "fhBachelor": 62400
     },
-    "chSalaryPercentile": 0.09,
-    "salaryPercentile": 0.09
+    "chSalaryPercentile": 0.09
   },
   "animation-vfx": {
     "programmes": 0,
@@ -772,19 +702,17 @@
     "chSalaryPercentile": 0.06
   },
   "music": {
-    "programmes": 24,
-    "countries": 5,
-    "usMedianEarnings": 34306,
+    "programmes": 5,
+    "countries": 1,
     "ch": {
       "year": "2024",
       "fhBachelor": 62400
     },
-    "chSalaryPercentile": 0.1,
-    "salaryPercentile": 0.03
+    "chSalaryPercentile": 0.1
   },
   "music-production": {
-    "programmes": 1,
-    "countries": 1,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "fhBachelor": 62400
@@ -792,8 +720,8 @@
     "chSalaryPercentile": 0.11
   },
   "performing-arts": {
-    "programmes": 2,
-    "countries": 2,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "fhBachelor": 62400
@@ -810,8 +738,8 @@
     "chSalaryPercentile": 0.44
   },
   "agriculture": {
-    "programmes": 2,
-    "countries": 2,
+    "programmes": 0,
+    "countries": 0,
     "ch": {
       "year": "2024",
       "uhMaster": 84500,

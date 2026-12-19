@@ -44,7 +44,7 @@ test('concurrent programme requests download and parse a large shard once', asyn
     let calls = 0;
     let broken = false;
     const body = JSON.stringify({ field: 'computer-science', updated: '2026-10-18', count: 1,
-      programmes: [{ id: 'fixture', description: 'x'.repeat(3 * 1024 * 1024) }] });
+      programmes: [{ id: 'foreign', country: 'DE' }, { id: 'fixture', country: 'CH', description: 'x'.repeat(3 * 1024 * 1024) }] });
     const server = createServer((req, res) => {
       calls++;
       res.end(broken ? '{invalid' : body);
@@ -53,6 +53,8 @@ test('concurrent programme requests download and parse a large shard once', asyn
     process.env.WSIS_DATA_URL = 'http://127.0.0.1:' + server.address().port;
     try {
       const shards = await Promise.all(Array.from({length: 20}, () => getShard('computer-science')));
+      assert.deepEqual(shards[0].programmes.map(p => p.id), ['fixture']);
+      assert.equal(shards[0].count, 1);
       assert.equal(calls, 1);
       for (const shard of shards) assert.equal(shard, shards[0]);
       assert.equal(await getShard('computer-science'), shards[0]);

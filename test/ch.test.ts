@@ -132,10 +132,9 @@ test('teacher education levels come from the subject', async () => {
 test('the language switch leads to the same page in the other language', () => {
   const fr = { site: 'ch', base: '', locale: 'fr-CH' } as const
   const ids = ['computer-science', 'medicine']
-  assert.equal(switchHref(fr, { site: 'ch', locale: 'de-CH' }, '/fr/faecher/informatik', ids), '/faecher/informatik')
+  assert.equal(switchHref(fr, { site: 'ch', locale: 'de-CH' }, '/fr/faecher/informatik', ids), 'https://wasstudieren.ch/faecher/informatik')
   assert.equal(switchHref(fr, { site: 'ch', locale: 'it-CH' }, '/fr/datenschutz', ids), '/it/datenschutz')
-  assert.equal(switchHref(fr, { site: 'global', locale: 'en' }, '/fr/faecher/medizin', ids), 'https://whatshouldistudy.com/fields/medicine')
-  assert.equal(switchHref({ site: 'ch', base: '', locale: 'de-CH' }, { site: 'ch', locale: 'fr-CH' }, '/', ids), '/fr')
+  assert.equal(switchHref({ site: 'ch', base: '', locale: 'de-CH' }, { site: 'ch', locale: 'fr-CH' }, '/', ids), 'https://whatshouldistudy.ch/fr')
   // An unknown page falls back to the home page.
-  assert.equal(switchHref(fr, { site: 'ch', locale: 'de-CH' }, '/fr/nichts', ids), '/')
+  assert.equal(switchHref(fr, { site: 'ch', locale: 'de-CH' }, '/fr/nichts', ids), 'https://wasstudieren.ch/')
 })

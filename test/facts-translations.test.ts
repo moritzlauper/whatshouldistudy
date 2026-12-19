@@ -46,7 +46,7 @@ test('backfill preserves source facts and scores, sends only statements, and res
 })
 
 test('backfill keeps entire original batches on missing, malformed or incomplete translations', async () => {
-  const previous = { p: original, q: { ...original, id: 'q' } }
+  const previous = { p: original, q: { ...original, id: 'q', distinctive: ['Eine andere Aussage.'] } }
   for (const result of [
     reply([{ id: 'p', translations }]),
     reply([{ id: 'p', translations }, { id: 'p', translations }]),
@@ -63,7 +63,7 @@ test('backfill keeps entire original batches on missing, malformed or incomplete
 test('backfill honours the cap and retains reservations after a transport failure', async () => {
   let calls = 0
   const complete = async () => { calls++; throw new Error('Unavailable') }
-  const previous = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`p${i}`, { ...original, id: `p${i}` }]))
+  const previous = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`p${i}`, { ...original, id: `p${i}`, distinctive: [`Projekt ${i}.`] }]))
   const none = await translateStoredFacts(previous, 0.001, Infinity, complete)
   assert.equal(calls, 0)
   assert.equal(none.spendMicro, 0)
@@ -74,7 +74,7 @@ test('backfill honours the cap and retains reservations after a transport failur
 })
 
 test('parallel translations reserve one shared budget and never repeat a programme', async () => {
-  const previous = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [`p${i}`, { ...original, id: `p${i}` }]))
+  const previous = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [`p${i}`, { ...original, id: `p${i}`, distinctive: [`Projekt ${i}.`] }]))
   for (const [budget, expectedPeak] of [[1, 4], [0.11, 2]]) {
     let active = 0, peak = 0
     const asked: string[] = []
@@ -95,4 +95,23 @@ test('parallel translations reserve one shared budget and never repeat a program
     assert.equal(result.remaining, 0)
     assert.equal(result.spendMicro, 4400)
   }
+})
+
+test('identical source statements reuse a translation across programmes and later runs', async () => {
+  const previous = { p: original, q: { ...original, id: 'q' } }
+  let calls = 0
+  const complete = async (request: CompletionRequest) => {
+    calls++
+    assert.equal(JSON.parse(request.input).programmes.length, 1)
+    return reply([{ id: 'p', translations }])
+  }
+  const preview = await translateStoredFacts(previous, 0, Infinity, complete)
+  assert.equal(preview.remaining, 2)
+  assert.equal(calls, 0)
+  const first = await translateStoredFacts(previous, 1, Infinity, complete)
+  assert.equal(first.translated, 2)
+  const again = await translateStoredFacts({ ...first.programmes, r: { ...original, id: 'r' } }, 1, Infinity, complete)
+  assert.deepEqual(again.programmes.r.distinctiveTranslations, translations)
+  assert.equal(again.spendMicro, 0)
+  assert.equal(calls, 1)
 })

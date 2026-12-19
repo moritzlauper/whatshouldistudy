@@ -1,15 +1,8 @@
 import { COUNTRIES } from './countries.ts'
 import type { CatalogueEntry, Level } from './programmes.ts'
 
-/**
- * The free programme catalogue: one page per country with a search, and one
- * per country and field listing every programme. The global site has it for
- * every country with programme data (/programmes/switzerland/computer-science),
- * each country site for its own country (/studiengaenge/informatik).
- */
-
 /** Countries with programme-level data from an official source; a country without programmes in the data has no pages. */
-export const CATALOGUE_COUNTRIES = Object.keys(COUNTRIES).filter((cc) => COUNTRIES[cc].programmeData)
+export const CATALOGUE_COUNTRIES: string[] = ['CH']
 
 /**
  * Countries whose source has no open licence: until its publisher agrees, their
@@ -17,7 +10,6 @@ export const CATALOGUE_COUNTRIES = Object.keys(COUNTRIES).filter((cc) => COUNTRI
  * instead of listing programmes. No catalogue file is built for them.
  */
 export const LINK_ONLY: Record<string, { name: string; home: string; search: (q: string) => string }> = {
-  DE: { name: 'Studiensuche der Bundesagentur für Arbeit', home: 'https://web.arbeitsagentur.de/studiensuche/', search: (q) => `https://web.arbeitsagentur.de/studiensuche/suche?sw=${encodeURIComponent(q)}` },
 }
 
 /** Address of a country on the global site, from its English name: south-korea. */
@@ -77,7 +69,7 @@ export const hasProgrammePages = (cc: string) => CATALOGUE_COUNTRIES.includes(cc
  * KR …) stay reachable, but are left out of the sitemaps and carry noindex: every page a crawler fetches is rendered
  * and stored once per deployment, which cost more than the hosting plan allows (ISR writes, 15.11.2026).
  */
-export const INDEXED_PROGRAMME_COUNTRIES: readonly string[] = ['CH', 'AT']
+export const INDEXED_PROGRAMME_COUNTRIES: readonly string[] = ['CH']
 export const indexesProgrammes = (cc: string) => INDEXED_PROGRAMME_COUNTRIES.includes(cc)
 
 /** The order levels are listed in. */

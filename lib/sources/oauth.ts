@@ -56,10 +56,10 @@ const ORIGIN_KEY = 'wsis:oauth-from'
 export function authOrigin(): AuthOrigin | null {
   try {
     const o = JSON.parse(session()?.getItem(ORIGIN_KEY) ?? 'null') as AuthOrigin | null
-    if (!o || !(o.site in SITES)) return null
-    const mount = SITES[o.site].mount
+    if (!o || o.site !== 'ch') return null
+    const mount = SITES.ch.mount
     const validBase = o.base === '' || (mount && o.base === `/${mount}`)
-    const validLocale = !o.locale || ['en', 'de-CH', 'de-DE', 'de-AT', 'fr-CH', 'it-CH'].includes(o.locale)
+    const validLocale = !o.locale || ['de-CH', 'fr-CH', 'it-CH'].includes(o.locale)
     return validBase && validLocale ? o : null
   } catch {
     return null

@@ -1,6 +1,6 @@
 'use client'
 
-import { formatPrice, priceForSite } from '@/lib/pricing.ts'
+import { formatPrice, REPORT_PRICE } from '@/lib/pricing.ts'
 import { reportOfferText } from '@/lib/site/report-offer.ts'
 import { SALES_PAUSED } from '@/lib/site/config.ts'
 import { withdrawalText } from '@/lib/site/withdrawal-text.ts'
@@ -16,7 +16,7 @@ export function ReportOffer() {
     <div className="flex flex-wrap items-start justify-between gap-4">
       <h2 className="max-w-2xl font-display text-3xl sm:text-4xl">{offer.title}</h2>
       {!SALES_PAUSED[site] && <div className="flex flex-wrap gap-2">
-        <span className="chip on-color bg-lime">{offer.price(formatPrice(config?.price ?? priceForSite(site), intl))}</span>
+        <span className="chip on-color bg-lime">{offer.price(formatPrice(config?.price ?? REPORT_PRICE, intl))}</span>
         <span className="chip on-color bg-surface">✓ {withdrawalText(locale).guarantee}</span>
       </div>}
     </div>

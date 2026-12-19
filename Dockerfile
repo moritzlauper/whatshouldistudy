@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # whatshouldistudy as a self-contained Node server for the own server (see deploy/README.md).
-# GitHub Actions builds it (.github/workflows/wsis-image.yml). The env file is mounted only while
+# Build it locally before publishing. The env file is mounted only while
 # building, for the NEXT_PUBLIC_* values and read access to the facts store; it ends up in no layer.
 
 FROM node:22-bookworm-slim AS deps

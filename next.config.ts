@@ -35,6 +35,14 @@ const nextConfig: NextConfig = {
       ? [{ source: '/', destination: basePath, basePath: false, permanent: false }]
       : [{ source: '/whatshouldistudy/:path*', destination: '/:path*', permanent: true }]
   },
+  async rewrites() {
+    // Internal, origin-independent routes also work behind the production reverse proxy.
+    const pages = 'agb|beratung|blog|callback|datenschutz|fachinformationen|faecher|freigeschaltet|impressum|lehrpersonen|organisationen|resultat|so-funktionierts|start|studiengaenge|wasarbeiten'
+    return { beforeFiles: [
+      { source: '/', destination: '/ch-site' },
+      { source: `/:page(${pages})/:path*`, destination: '/ch-site/:page/:path*' },
+    ], afterFiles: [], fallback: [] }
+  },
   async headers() {
     return [
       {

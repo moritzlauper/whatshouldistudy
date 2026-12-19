@@ -2,44 +2,6 @@
   "updated": "2026-01-01T00:00:00.000Z",
   "sources": [
     {
-      "id": "us-college-scorecard",
-      "name": "College Scorecard (U.S. Department of Education)",
-      "countries": [
-        "US"
-      ],
-      "url": "https://collegescorecard.ed.gov/data/",
-      "licence": "Public domain",
-      "ok": true,
-      "count": 469,
-      "fetchedAt": "2026-01-01T00:00:00.000Z"
-    },
-    {
-      "id": "uk-discover-uni",
-      "name": "Discover Uni (Office for Students)",
-      "countries": [
-        "GB"
-      ],
-      "url": "https://discoveruni.gov.uk/",
-      "licence": "CC BY 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "ok": true,
-      "count": 51,
-      "fetchedAt": "2026-01-01T00:00:00.000Z"
-    },
-    {
-      "id": "fr-parcoursup",
-      "name": "Parcoursup open data (Ministère de l’Enseignement supérieur)",
-      "countries": [
-        "FR"
-      ],
-      "url": "https://data.enseignementsup-recherche.gouv.fr/",
-      "licence": "Licence Ouverte 2.0",
-      "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
-      "ok": true,
-      "count": 43,
-      "fetchedAt": "2026-01-01T00:00:00.000Z"
-    },
-    {
       "id": "ch-bfs-salaries",
       "name": "Erwerbseinkommen ein Jahr nach Studienabschluss (Bundesamt für Statistik, EHA)",
       "countries": [
@@ -89,486 +51,164 @@
       "fetchedAt": "2026-01-01T00:00:00.000Z"
     },
     {
-      "id": "at-studienwahl",
-      "name": "Studiengänge (BMFWF, studienwahl.at, data.gv.at); JKU Linz, Universität Graz und Universität Innsbruck von ihren Websites, mit Zustimmung",
-      "countries": [
-        "AT"
-      ],
-      "url": "https://www.studienwahl.at/",
-      "licence": "CC BY 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "ok": true,
-      "count": 54,
-      "fetchedAt": "2026-01-01T00:00:00.000Z"
-    },
-    {
-      "id": "kr-academyinfo",
-      "name": "Korea Higher Education Information, 대학알리미 (Ministry of Education, KCUE)",
-      "countries": [
-        "KR"
-      ],
-      "url": "https://www.academyinfo.go.kr/",
-      "licence": "Free use, no restrictions (이용허락범위 제한 없음, Ministry of Education on data.go.kr)",
-      "licenceUrl": "https://www.data.go.kr/data/15139338/fileData.do",
-      "ok": true,
-      "count": 72,
-      "fetchedAt": "2026-01-01T00:00:00.000Z"
-    },
-    {
-      "id": "au-cricos",
-      "name": "CRICOS (Australian Government Department of Education)",
-      "countries": [
-        "AU"
-      ],
-      "url": "https://data.gov.au/data/dataset/cricos",
-      "licence": "CC BY 2.5 AU",
-      "licenceUrl": "https://creativecommons.org/licenses/by/2.5/au/",
-      "ok": false,
-      "count": 0
-    },
-    {
-      "id": "fi-opintopolku",
-      "name": "Opintopolku / Studyinfo.fi (Finnish National Agency for Education)",
-      "countries": [
-        "FI"
-      ],
-      "url": "https://opintopolku.fi/",
-      "licence": "CC BY 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "ok": false,
-      "count": 0
-    },
-    {
-      "id": "nl-duo",
-      "name": "DUO HO Opleidingsoverzicht (Dienst Uitvoering Onderwijs)",
-      "countries": [
-        "NL"
-      ],
-      "url": "https://onderwijsdata.duo.nl/dataset/ho-opleidingsoverzicht",
-      "licence": "CC BY",
-      "licenceUrl": "https://onderwijsdata.duo.nl/dataset/ho-opleidingsoverzicht",
-      "ok": false,
-      "count": 0
-    },
-    {
-      "id": "no-dbh",
-      "name": "DBH, Database for statistikk om høgre utdanning (HK-dir)",
-      "countries": [
-        "NO"
-      ],
-      "url": "https://dbh.hkdir.no/",
-      "licence": "NLOD 2.0",
-      "licenceUrl": "https://data.norge.no/nlod/en/2.0",
-      "ok": false,
-      "count": 0
-    },
-    {
       "id": "global-openalex",
       "name": "OpenAlex institution research profiles",
       "countries": [
-        "*"
+        "CH"
       ],
       "url": "https://openalex.org/",
       "licence": "CC0",
       "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "ok": true,
-      "count": 12,
+      "count": 3,
       "fetchedAt": "2026-01-01T00:00:00.000Z"
     },
     {
       "id": "global-directory",
       "name": "University Domains List (Hipo)",
       "countries": [
-        "*"
+        "CH"
       ],
       "url": "https://github.com/Hipo/university-domains-list",
       "licence": "MIT",
       "licenceUrl": "https://github.com/Hipo/university-domains-list/blob/master/LICENSE",
       "ok": true,
-      "count": 230,
+      "count": 40,
       "fetchedAt": "2026-01-01T00:00:00.000Z"
     }
   ],
   "fx": {
     "EUR": 1,
-    "USD": 0.92,
-    "GBP": 1.17,
-    "CHF": 1.06,
-    "SEK": 0.087,
-    "DKK": 0.134,
-    "NOK": 0.086,
-    "PLN": 0.23,
-    "CZK": 0.04,
-    "HUF": 0.0025,
-    "CAD": 0.67,
-    "AUD": 0.6,
-    "JPY": 0.0061,
-    "KRW": 0.00064
+    "CHF": 1.06
   },
   "counts": {
-    "mathematics": {
-      "AT": 1,
-      "FR": 3,
-      "GB": 1,
-      "KR": 2,
-      "US": 16
-    },
-    "statistics-data-science": {
-      "GB": 1,
-      "KR": 3,
-      "US": 18
-    },
+    "mathematics": {},
+    "statistics-data-science": {},
     "computer-science": {
-      "AT": 2,
-      "CH": 15,
-      "FR": 4,
-      "GB": 4,
-      "KR": 3,
-      "US": 18
+      "CH": 15
     },
-    "artificial-intelligence": {
-      "GB": 2,
-      "KR": 8
-    },
+    "artificial-intelligence": {},
     "cybersecurity": {},
     "information-systems": {
       "CH": 7
     },
-    "computer-engineering": {
-      "AT": 1,
-      "US": 10
-    },
+    "computer-engineering": {},
     "physics": {
-      "CH": 8,
-      "FR": 3,
-      "GB": 1,
-      "US": 24
+      "CH": 8
     },
-    "astronomy": {
-      "AT": 2,
-      "GB": 1,
-      "US": 8
-    },
-    "chemistry": {
-      "AT": 6,
-      "FR": 2,
-      "GB": 1,
-      "KR": 1,
-      "US": 24
-    },
+    "astronomy": {},
+    "chemistry": {},
     "biology": {
-      "AT": 5,
-      "CH": 6,
-      "FR": 3,
-      "KR": 4,
-      "US": 14
+      "CH": 6
     },
-    "molecular-biology": {
-      "AT": 2,
-      "FR": 1,
-      "US": 6
-    },
-    "neuroscience": {
-      "GB": 1,
-      "US": 12
-    },
-    "cognitive-science": {
-      "US": 6
-    },
-    "environmental-science": {
-      "AT": 1,
-      "GB": 2,
-      "US": 8
-    },
-    "earth-sciences": {
-      "FR": 2,
-      "KR": 1
-    },
-    "marine-biology": {
-      "GB": 1,
-      "KR": 1
-    },
-    "zoology": {
-      "GB": 1,
-      "KR": 1
-    },
-    "geography": {
-      "FR": 1,
-      "GB": 1
-    },
+    "molecular-biology": {},
+    "neuroscience": {},
+    "cognitive-science": {},
+    "environmental-science": {},
+    "earth-sciences": {},
+    "marine-biology": {},
+    "zoology": {},
+    "geography": {},
     "mechanical-engineering": {
-      "CH": 4,
-      "FR": 4,
-      "GB": 2,
-      "KR": 1,
-      "US": 14
+      "CH": 4
     },
     "electrical-engineering": {
-      "CH": 4,
-      "FR": 2,
-      "GB": 1,
-      "KR": 1,
-      "US": 14
+      "CH": 4
     },
-    "civil-engineering": {
-      "AT": 2,
-      "FR": 1,
-      "GB": 1,
-      "KR": 2,
-      "US": 14
-    },
-    "aerospace-engineering": {
-      "GB": 2,
-      "US": 12
-    },
-    "automotive-engineering": {
-      "GB": 1
-    },
-    "chemical-engineering": {
-      "GB": 1,
-      "KR": 2,
-      "US": 12
-    },
-    "biomedical-engineering": {
-      "GB": 1,
-      "KR": 1,
-      "US": 12
-    },
+    "civil-engineering": {},
+    "aerospace-engineering": {},
+    "automotive-engineering": {},
+    "chemical-engineering": {},
+    "biomedical-engineering": {},
     "materials-science": {},
     "robotics-mechatronics": {},
-    "energy-engineering": {
-      "KR": 1
-    },
-    "industrial-engineering": {
-      "US": 6
-    },
+    "energy-engineering": {},
+    "industrial-engineering": {},
     "architecture": {
-      "AT": 2,
-      "CH": 8,
-      "GB": 1,
-      "KR": 1,
-      "US": 12
+      "CH": 8
     },
-    "urban-planning": {
-      "KR": 2,
-      "US": 10
-    },
+    "urban-planning": {},
     "industrial-design": {
-      "CH": 4,
-      "GB": 1
+      "CH": 4
     },
     "game-design": {},
     "ux-design": {},
     "medicine": {
-      "CH": 6,
-      "FR": 1,
-      "GB": 4,
-      "US": 3
+      "CH": 6
     },
     "nursing": {
-      "CH": 6,
-      "FR": 1,
-      "GB": 2,
-      "KR": 3,
-      "US": 10
+      "CH": 6
     },
-    "pharmacy": {
-      "KR": 1
-    },
+    "pharmacy": {},
     "dentistry": {},
-    "veterinary-medicine": {
-      "GB": 1
-    },
-    "physiotherapy": {
-      "GB": 1
-    },
-    "sports-science": {
-      "AT": 2,
-      "FR": 1,
-      "KR": 1,
-      "US": 6
-    },
-    "nutrition": {
-      "GB": 1
-    },
+    "veterinary-medicine": {},
+    "physiotherapy": {},
+    "sports-science": {},
+    "nutrition": {},
     "public-health": {},
     "psychology": {
-      "CH": 4,
-      "FR": 1,
-      "GB": 1,
-      "KR": 1,
-      "US": 21
+      "CH": 4
     },
     "economics": {
-      "CH": 6,
-      "FR": 1,
-      "GB": 1,
-      "KR": 1,
-      "US": 24
+      "CH": 6
     },
     "business-management": {
-      "AT": 4,
-      "CH": 7,
-      "FR": 3,
-      "GB": 2,
-      "KR": 4,
-      "US": 16
+      "CH": 7
     },
-    "finance-accounting": {
-      "GB": 3,
-      "KR": 1,
-      "US": 16
-    },
-    "marketing": {
-      "GB": 1,
-      "US": 8
-    },
-    "entrepreneurship": {
-      "GB": 2
-    },
+    "finance-accounting": {},
+    "marketing": {},
+    "entrepreneurship": {},
     "logistics": {},
-    "hospitality-tourism": {
-      "FR": 2
-    },
-    "political-science": {
-      "FR": 1,
-      "GB": 1,
-      "KR": 4,
-      "US": 10
-    },
-    "law": {
-      "FR": 2,
-      "GB": 1,
-      "KR": 1,
-      "US": 5
-    },
-    "criminology": {
-      "GB": 1
-    },
-    "sociology": {
-      "AT": 1,
-      "FR": 1,
-      "GB": 1
-    },
-    "anthropology": {
-      "AT": 3,
-      "GB": 3
-    },
+    "hospitality-tourism": {},
+    "political-science": {},
+    "law": {},
+    "criminology": {},
+    "sociology": {},
+    "anthropology": {},
     "social-work": {
-      "CH": 8,
-      "GB": 1,
-      "KR": 1
+      "CH": 8
     },
     "education": {
-      "AT": 2,
-      "CH": 11,
-      "KR": 20
+      "CH": 11
     },
-    "journalism": {
-      "GB": 1,
-      "US": 8
-    },
-    "media-communication": {
-      "GB": 1,
-      "KR": 1
-    },
+    "journalism": {},
+    "media-communication": {},
     "history": {
-      "AT": 6,
-      "CH": 4,
-      "FR": 1,
-      "GB": 1,
-      "US": 10
+      "CH": 4
     },
-    "archaeology": {
-      "AT": 3
-    },
-    "philosophy": {
-      "AT": 1,
-      "FR": 1,
-      "GB": 1,
-      "US": 12
-    },
+    "archaeology": {},
+    "philosophy": {},
     "religious-studies": {},
-    "linguistics": {
-      "AT": 2,
-      "GB": 1,
-      "US": 12
-    },
-    "languages": {
-      "AT": 7,
-      "FR": 1,
-      "KR": 5
-    },
-    "literature": {
-      "AT": 5,
-      "FR": 1,
-      "GB": 1,
-      "KR": 4,
-      "US": 10
-    },
-    "liberal-arts": {
-      "FR": 1,
-      "KR": 3
-    },
-    "fine-arts": {
-      "US": 10
-    },
+    "linguistics": {},
+    "languages": {},
+    "literature": {},
+    "liberal-arts": {},
+    "fine-arts": {},
     "graphic-design": {
-      "CH": 4,
-      "GB": 1,
-      "KR": 1
+      "CH": 4
     },
     "fashion-design": {},
     "film-production": {
-      "CH": 4,
-      "GB": 1,
-      "US": 6
+      "CH": 4
     },
     "animation-vfx": {},
     "music": {
-      "CH": 5,
-      "FR": 1,
-      "GB": 2,
-      "KR": 4,
-      "US": 12
+      "CH": 5
     },
-    "music-production": {
-      "GB": 1
-    },
-    "performing-arts": {
-      "AT": 1,
-      "GB": 1
-    },
+    "music-production": {},
+    "performing-arts": {},
     "culinary-arts": {},
-    "agriculture": {
-      "GB": 1,
-      "KR": 1
-    },
+    "agriculture": {},
     "aviation": {}
   },
   "totals": {
-    "programmes": 806,
-    "countries": 6,
-    "institutions": 56,
+    "programmes": 117,
+    "countries": 1,
+    "institutions": 14,
     "newLast90Days": 0
   },
   "unclassified": 0,
   "byCountry": {
-    "US": {
-      "programmes": 469,
-      "institutions": 8,
-      "byType": {}
-    },
-    "GB": {
-      "programmes": 51,
-      "institutions": 10,
-      "byType": {}
-    },
-    "FR": {
-      "programmes": 43,
-      "institutions": 13,
-      "byType": {}
-    },
     "CH": {
       "programmes": 117,
       "institutions": 14,
@@ -579,22 +219,6 @@
         "ph": 11
       },
       "continuing": 8
-    },
-    "AT": {
-      "programmes": 54,
-      "institutions": 3,
-      "byType": {
-        "uni": 54
-      }
-    },
-    "KR": {
-      "programmes": 72,
-      "institutions": 8,
-      "byType": {
-        "priv": 25,
-        "uni": 32,
-        "ph": 14
-      }
     }
   }
 }

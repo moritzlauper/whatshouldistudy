@@ -31,7 +31,7 @@ test('every catalogue country has its own address', () => {
   const slugs = CATALOGUE_COUNTRIES.map(countrySlug)
   assert.equal(new Set(slugs).size, slugs.length)
   for (const cc of CATALOGUE_COUNTRIES) assert.equal(countryBySlug(countrySlug(cc)), cc)
-  assert.equal(countrySlug('KR'), 'south-korea')
+  assert.deepEqual(CATALOGUE_COUNTRIES, ['CH'])
   assert.equal(countryBySlug('narnia'), null)
 })
 

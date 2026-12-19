@@ -24,8 +24,8 @@ const SCHEMA = {
 
 /** Offline backfill only. Failed batches preserve their original readings; reruns skip complete translations. */
 export async function translateStoredFacts(previous: Record<string, StoredFact>, maxUsd: number, limit = Infinity, complete = completeFacts,
-  progress: (counts: { translated: number; failed: number; remaining: number }) => void = () => {}) {
-  if (!Number.isFinite(maxUsd) || maxUsd <= 0) throw new Error('Invalid translation budget')
+  progress: (counts: { translated: number; failed: number; remaining: number }, programmes: Record<string, StoredFact>) => void = () => {}) {
+  if (!Number.isFinite(maxUsd) || maxUsd < 0) throw new Error('Invalid translation budget')
   if (limit !== Infinity && (!Number.isInteger(limit) || limit < 1)) throw new Error('Invalid translation limit')
   const programmes = { ...previous }
   const pending = Object.values(previous).filter((f) => f.distinctive?.length &&
@@ -33,7 +33,26 @@ export async function translateStoredFacts(previous: Record<string, StoredFact>,
   let spendMicro = 0
   let translated = 0
   let failed = 0
-  const groups = batches(pending.slice(0, limit), 5)
+  // Translation input consists solely of the ordered statements. Identical
+  // statements can share translations without sharing any programme's ratings.
+  const key = (f: StoredFact) => JSON.stringify(f.distinctive)
+  const existing = new Map<string, StoredFact['distinctiveTranslations']>()
+  for (const f of Object.values(previous)) {
+    if (f.distinctive?.length && validDistinctiveTranslations(f.distinctiveTranslations, f.distinctive.length)) existing.set(key(f), f.distinctiveTranslations)
+  }
+  const matching = new Map<string, StoredFact[]>()
+  for (const f of pending.slice(0, limit)) {
+    const translations = existing.get(key(f))
+    if (translations) {
+      const updated = { ...f, distinctiveTranslations: translations }
+      if (!storedFactProblem(updated)) { programmes[f.id] = updated; translated++ }
+    } else {
+      const group = matching.get(key(f))
+      if (group) group.push(f)
+      else matching.set(key(f), [f])
+    }
+  }
+  const groups = batches([...matching.values()].map((items) => items[0]), 5)
   let next = 0
   async function worker() {
     while (next < groups.length) {
@@ -41,7 +60,7 @@ export async function translateStoredFacts(previous: Record<string, StoredFact>,
       // Only programme statements derived from public pages, no profile or payment information.
       const input = JSON.stringify({ programmes: group.map((f) => ({ id: f.id, statements: f.distinctive })) })
       const maxTokens = 8000
-      const reservation = (SYSTEM.length + input.length) * 2 + maxTokens * 5
+      const reservation = costMicroUsd({ input_tokens: Buffer.byteLength(SYSTEM + JSON.stringify(SCHEMA) + input) + 256, output_tokens: maxTokens })
       if (spendMicro + reservation > maxUsd * 1e6) break
       next++
       spendMicro += reservation
@@ -57,13 +76,18 @@ export async function translateStoredFacts(previous: Record<string, StoredFact>,
           if (storedFactProblem(fact)) throw new Error('Invalid stored translation')
           return fact
         })
-        for (const f of fresh) programmes[f.id] = f
-        translated += fresh.length
+        for (const f of fresh) {
+          for (const original of matching.get(key(f))!) {
+            const updated = { ...original, distinctiveTranslations: f.distinctiveTranslations }
+            if (!storedFactProblem(updated)) { programmes[original.id] = updated; translated++ }
+            else failed++
+          }
+        }
       } catch {
         // Keep the full reservation on transport errors, which may still have incurred a charge.
-        failed += group.length
+        failed += group.reduce((n, f) => n + matching.get(key(f))!.length, 0)
       }
-      progress({ translated, failed, remaining: pending.length - translated })
+      progress({ translated, failed, remaining: pending.length - translated }, programmes)
     }
   }
   // Each worker reserves against the same cap before yielding; at most four calls are in flight.

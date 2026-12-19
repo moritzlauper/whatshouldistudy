@@ -3,7 +3,6 @@ import { getMeta } from '@/lib/server/data.ts'
 import { FIELDS } from '@/lib/taxonomy/fields.ts'
 import { CH_INSTITUTIONS } from '@/lib/ch-institutions.ts'
 import { admissionText, SCHOOL_TYPES, TYPE_STYLE, typeLabel } from '@/lib/institutions.ts'
-import { AT_INSTITUTIONS } from '@/lib/at-institutions.ts'
 import { kit } from '@/lib/site/kit.ts'
 import type { Kit } from '@/lib/site/kit.ts'
 import { SALES_PAUSED, isLocal } from '@/lib/site/config.ts'
@@ -243,7 +242,7 @@ export async function Landing({ site, base, locale: selectedLocale }: SiteProps)
         </details>
       </section>
 
-      {local && country && <SchoolTypes k={k} country={country} counts={own?.byType ?? {}} />}
+      {local && country && <SchoolTypes k={k} country={country} />}
 
       {/* Privacy */}
       <section className="px-4 py-14 sm:px-6">
@@ -413,11 +412,9 @@ function HeroCard({ k }: { k: Kit }) {
 }
 
 /** Country sites: the kinds of higher education and who gets in. */
-function SchoolTypes({ k, country, counts }: { k: Kit; country: string; counts: Record<string, number> }) {
+function SchoolTypes({ k, country }: { k: Kit; country: string }) {
   const { t } = k
-  // Switzerland and Austria have curated institution lists; Germany counts programmes from the data.
-  const list = country === 'CH' ? CH_INSTITUTIONS : country === 'AT' ? AT_INSTITUTIONS : null
-  const count = (type: string) => (list ? list.filter((i) => i.type === type).length : (counts[type] ?? 0))
+  const count = (type: string) => CH_INSTITUTIONS.filter((i) => i.type === type).length
   return (
     <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <div className="max-w-3xl">

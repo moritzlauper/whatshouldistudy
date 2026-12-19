@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process'
 import { join } from 'node:path'
 import { ROOT, log } from './lib/common.ts'
 
-const scrapers = ['us-scorecard', 'fr-parcoursup', 'uk-discoveruni', 'ch-bfs', 'ch-hochschulen', 'ch-salaries', 'kr-academyinfo', 'au-cricos', 'fi-opintopolku', 'nl-duo', 'no-dbh', 'global-openalex', 'global-directory']
+const scrapers = ['ch-bfs', 'ch-hochschulen', 'ch-weiterbildung', 'ch-salaries', 'ch-openalex', 'ch-directory']
 const failed: string[] = []
 for (const s of scrapers) {
   log(`▶ ${s}`)

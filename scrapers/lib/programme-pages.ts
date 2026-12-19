@@ -25,26 +25,13 @@ export function isProgrammeUrl(url: string, institutionUrl?: string): boolean {
   } catch { return false }
 }
 
-/** Explicit national programme records are authoritative even on a different host. */
-export function registryPage(p: PageRow): string | undefined {
-  try {
-    const u = new URL(p.url ?? '')
-    if (u.protocol !== 'https:') return undefined
-    const valid =
-      (p.country === 'GB' && p.source === 'uk-discover-uni' && u.hostname === 'discoveruni.gov.uk' && /^\/course-details\/[^/]+\/[^/]+\/[^/]+\/?$/.test(u.pathname)) ||
-      (p.country === 'FR' && p.source === 'fr-parcoursup' && u.hostname === 'dossierappel.parcoursup.fr' && u.pathname === '/Candidats/public/fiches/afficherFicheFormation' && /^\d+$/.test(u.searchParams.get('g_ta_cod') ?? '')) ||
-      (p.country === 'FI' && p.source === 'fi-opintopolku' && u.hostname === 'opintopolku.fi' && /^\/konfo\/(en|fi|sv)\/koulutus\/[\d.]+$/.test(u.pathname))
-    return valid ? u.href : undefined
-  } catch { return undefined }
-}
-
 export function programmePage(p: PageRow, index = emptyPageIndex()): string | undefined {
   const checked = officialPageOf(p)
   if (checked) return checked
   const found = index.pages[p.id]
   if (found && p.institutionUrl && isProgrammeUrl(found.url, p.institutionUrl) && verifiedProgrammeTitle(p, found.title, found.heading)) return found.url
   if (p.url && isProgrammeUrl(p.url, p.institutionUrl)) return p.url
-  return registryPage(p)
+  return undefined
 }
 
 type Reader = typeof fetchSite
@@ -92,7 +79,7 @@ export async function institutionPages(home: string, read: Reader = fetchSite): 
 export async function discoverPages(rows: PageRow[], index: PageIndex, options: { maxHosts: number; maxPages: number; hosts?: string[] }, read: Reader = fetchSite) {
   const groups = new Map<string, PageRow[]>()
   for (const p of rows) {
-    if (!p.institutionUrl || (programmePage(p, index) && !registryPage(p))) continue
+    if (!p.institutionUrl || programmePage(p, index)) continue
     try {
       const host = new URL(p.institutionUrl).hostname.replace(/^www\./, '')
       if (options.hosts?.length && !options.hosts.includes(host)) continue

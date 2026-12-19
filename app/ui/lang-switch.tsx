@@ -9,7 +9,7 @@ import type { Version } from '@/lib/site/switch.ts'
 export type LangOption = Version & { code: string; name: string }
 
 /**
- * DE · FR · IT · EN in the header, each leading to the same page in that
+ * DE · FR · IT in the header, each leading to the same page in that
  * language. The server renders links to the home pages; after mount the
  * browser's own path picks the matching page, since proxy.ts rewrites
  * country domains and the prerendered path differs from the address bar.
@@ -30,7 +30,7 @@ export function LangSwitch({ from, options, label, fieldIds }: { from: Version &
             {o.code}
           </span>
         ) : (
-          <a key={o.code} href={switchHref(from, o, here, fieldIds)} hrefLang={o.locale} lang={o.locale} title={o.name} className="rounded-full px-2 py-1 hover:bg-surface-2">
+          <a key={o.code} href={switchHref(from, o, here, fieldIds, !!path && ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname))} hrefLang={o.locale} lang={o.locale} title={o.name} className="rounded-full px-2 py-1 hover:bg-surface-2">
             {o.code}
           </a>
         ),

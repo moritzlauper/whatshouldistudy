@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { withBase } from '@/lib/site.ts'
-import { formatPrice, priceForSite } from '@/lib/pricing.ts'
+import { formatPrice, REPORT_PRICE } from '@/lib/pricing.ts'
 import { measureCheckout } from '@/lib/measure.ts'
 import { useAppState } from '@/lib/store.ts'
 import { resultsReady } from '@/lib/engine/questionnaire.ts'
@@ -22,7 +22,7 @@ export function LandingCheckout({ entry = false }: { entry?: boolean }) {
   const state = useAppState()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const price = config?.price ?? priceForSite(site)
+  const price = config?.price ?? REPORT_PRICE
   const ready = resultsReady(state.answers, Object.values(state.summaries).filter(Boolean).length)
 
   if (state.unlock?.token && state.unlock.expiresAt > Date.now()) {

@@ -5,7 +5,7 @@ import { factsForLocale } from '@/lib/facts-store.ts'
 import { FACTS_COUNTRIES, type ProgrammeFacts } from '@/lib/engine/programme-fit.ts'
 import type { Locale } from '@/lib/site/config.ts'
 
-const LOCALES: Locale[] = ['en', 'de-CH', 'de-DE', 'de-AT', 'fr-CH', 'it-CH']
+const LOCALES: Locale[] = ['de-CH', 'fr-CH', 'it-CH']
 
 /**
  * The paid part: what the AI read on each programme's official page, for the
@@ -14,7 +14,7 @@ const LOCALES: Locale[] = ['en', 'de-CH', 'de-DE', 'de-AT', 'fr-CH', 'it-CH']
 export async function GET(req: Request) {
   if (paymentMode() !== 'off' && !verifyToken(bearer(req))) return NextResponse.json({ error: 'Unlock required.' }, { status: 401 })
   const url = new URL(req.url)
-  const locale = (LOCALES as string[]).includes(url.searchParams.get('locale') ?? '') ? (url.searchParams.get('locale') as Locale) : 'en'
+  const locale = (LOCALES as string[]).includes(url.searchParams.get('locale') ?? '') ? (url.searchParams.get('locale') as Locale) : 'de-CH'
   const countries = [...new Set((url.searchParams.get('countries') ?? '').split(','))].filter((c) => (FACTS_COUNTRIES as readonly string[]).includes(c))
   if (!countries.length) return NextResponse.json({ error: 'No readings for these countries.' }, { status: 400 })
   const items: ProgrammeFacts[] = []

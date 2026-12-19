@@ -26,7 +26,7 @@ export async function POST(req: Request) {
   if (!(await aiAllowed('fit'))) return reply({ error: 'daily' }, 429)
   const programmes = Array.isArray(body?.programmes)
     ? body!.programmes
-        .filter((x) => x && typeof x.id === 'string' && typeof x.field === 'string' && typeof x.country === 'string' && /^[A-Z]{2}$/.test(x.country))
+        .filter((x) => x && typeof x.id === 'string' && typeof x.field === 'string' && x.country === 'CH')
         .slice(0, MAX_PERSONAL)
         .map((x) => ({
           id: x.id.slice(0, 40),

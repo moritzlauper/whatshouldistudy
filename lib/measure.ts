@@ -1,7 +1,7 @@
 import { isCounsellingPath } from './counselling.ts'
 import type { Price } from './pricing.ts'
 import { SITE_URL } from './site.ts'
-import { CH_FR_IT_URL, LOCAL_SITES, SITES } from './site/config.ts'
+import { CH_FR_IT_URL } from './site/config.ts'
 
 /**
  * Measurement: Google Analytics 4 through the Google tag (gtag.js) with
@@ -106,7 +106,7 @@ export function clearGoogleCookies() {
 
 /** Our own domains, for the linker that keeps one visitor across them. */
 function linkDomains(): string[] {
-  const hosts = [SITE_URL, CH_FR_IT_URL, ...LOCAL_SITES.map((s) => SITES[s].domainUrl)].map((u) => {
+  const hosts = [SITE_URL, CH_FR_IT_URL].map((u) => {
     try {
       return u ? new URL(u).hostname.replace(/^www\./, '') : ''
     } catch {

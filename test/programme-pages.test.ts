@@ -25,28 +25,16 @@ test('programme pages only where the source has an open licence', () => {
 })
 
 test('a programme lives under its main field', () => {
-  assert.equal(routes('global').programme('CH', 'computer-science', 'x-abc123'), '/programmes/switzerland/computer-science/x-abc123')
   assert.equal(routes('ch', '/schweiz').programme('CH', 'computer-science', 'x-abc123'), '/schweiz/studiengaenge/informatik/x-abc123')
   assert.equal(routes('ch', '', 'fr-CH').programme('CH', 'computer-science', 'x-abc123'), '/fr/studiengaenge/informatik/x-abc123')
 })
 
 test('programme sitemaps: per host, only the indexed countries, under the 50,000 limit', () => {
-  const groups = sitemapGroups('whatshouldistudy.com')
-  // US, GB, FR … keep their pages, but without sitemap and with noindex (indexesProgrammes).
-  assert.ok(!groups.some((g) => g.country === 'US' || g.country === 'GB'))
-  assert.ok(!groups.some((g) => g.country === 'DE'))
-  assert.ok(groups.some((g) => g.country === 'AT'))
-  assert.ok(groups.some((g) => g.site === 'global' && g.country === 'CH'))
-  assert.ok(sitemapGroups('wasstudieren.ch').some((g) => g.site === 'ch' && g.country === 'CH'))
-  const files = sitemapFiles('whatshouldistudy.com', (cc) => (cc === 'CH' ? 97_538 : 1000))
-  assert.deepEqual(files.filter((f) => f.startsWith('global-ch-')), ['global-ch-0.xml', 'global-ch-1.xml', 'global-ch-2.xml'])
-  assert.ok(!files.some((f) => f.startsWith('global-us-')))
-  const ch = sitemapFile('whatshouldistudy.com', 'global-ch-0.xml')
-  assert.equal(ch?.part, 0)
-  assert.ok(perFile(ch!.group) * ch!.group.locales.length <= 50_000)
-  assert.equal(sitemapFile('whatshouldistudy.com', 'global-us-0.xml'), null)
-  assert.equal(sitemapFile('whatshouldistudy.com', 'global-de-0.xml'), null)
-  assert.equal(sitemapFile('whatshouldistudy.com', '../etc.xml'), null)
+  const groups = sitemapGroups('whatshouldistudy.ch')
+  assert.deepEqual(groups, [{ site: 'ch', country: 'CH', locales: ['fr-CH', 'it-CH'] }])
+  const files = sitemapFiles('wasstudieren.ch', () => 97_538)
+  assert.deepEqual(files, ['ch-ch-0.xml', 'ch-ch-1.xml', 'ch-ch-2.xml'])
+  assert.equal(sitemapFile('wasstudieren.ch', 'global-ch-0.xml'), null)
   const xml = sitemapXml([{ loc: 'https://x.com/a?b=1&c=2', alternates: { 'de-CH': 'https://x.ch/a' } }])
   assert.match(xml, /<loc>https:\/\/x\.com\/a\?b=1&amp;c=2<\/loc>/)
   assert.match(xml, /hreflang="de-CH"/)
@@ -61,17 +49,18 @@ test('a programme page finds its programme by id and moves to its own address', 
     import { resolveProgramme } from './lib/server/programme.ts';
     import { programmeSlug } from './lib/catalogue.ts';
     import { getCatalogue } from './lib/server/data.ts';
-    const gb = await getCatalogue('GB');
-    const p = gb.programmes.find((x) => x.fields.length > 1);
+    assert.equal(await getCatalogue('GB'), null);
+    const catalogue = await getCatalogue('CH');
+    const p = catalogue.programmes[0];
     const slug = programmeSlug(p);
-    const ok = await resolveProgramme('GB', p.fields[0], slug);
+    const ok = await resolveProgramme('CH', p.fields[0], slug);
     assert.equal(ok.found.p.id, p.id);
     // Under a second field or an old slug: the programme's own address.
-    assert.deepEqual((await resolveProgramme('GB', p.fields[1], slug)).redirect, { field: p.fields[0], slug });
-    assert.deepEqual((await resolveProgramme('GB', p.fields[0], 'old-name-' + p.id)).redirect, { field: p.fields[0], slug });
+    assert.deepEqual((await resolveProgramme('CH', p.fields[0] === 'medicine' ? 'architecture' : 'medicine', slug)).redirect, { field: p.fields[0], slug });
+    assert.deepEqual((await resolveProgramme('CH', p.fields[0], 'old-name-' + p.id)).redirect, { field: p.fields[0], slug });
     // An id from an older data run: found again by name, else the field's list.
-    assert.deepEqual((await resolveProgramme('GB', p.fields[0], slug.replace(/[a-z0-9]+$/, 'zzzzzzzz'))).redirect, { field: p.fields[0], slug });
-    assert.deepEqual(await resolveProgramme('GB', p.fields[0], 'nothing-zzzzzzzz'), { gone: p.fields[0] });
+    assert.deepEqual((await resolveProgramme('CH', p.fields[0], slug.replace(/[a-z0-9]+$/, 'zzzzzzzz'))).redirect, { field: p.fields[0], slug });
+    assert.deepEqual(await resolveProgramme('CH', p.fields[0], 'nothing-zzzzzzzz'), { gone: p.fields[0] });
     assert.equal(await resolveProgramme('DE', p.fields[0], slug), null);
     // Switzerland, from the BFS rows.
     const ch = (await getCatalogue('CH')).programmes[0];

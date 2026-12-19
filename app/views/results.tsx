@@ -102,7 +102,7 @@ export function ResultsView() {
   const topics = useMemo(() => (own ? userTopics(summaries, studying) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [own])
-  const prefs: Preferences = isShared ? { ...state.prefs, institutionType: undefined, ...(shared as Snapshot).prefs } : state.prefs
+  const prefs: Preferences = isShared ? { ...state.prefs, institutionType: undefined, ...(shared as Snapshot).prefs, countries: ['CH'] } : state.prefs
   // Values are a filter the person sets, not part of the fit. Preselected: what they rated essential.
   const [valueFilter, setValueFilter] = useState<ValueKey[] | null>(null)
   // The step from analysis to result, for ads and the usage counters: that it happened, nothing of what it says.

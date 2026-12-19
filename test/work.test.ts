@@ -131,7 +131,7 @@ test('wasarbeiten keeps the same site storage and route in each language', async
   assert.equal(routes('ch', '/schweiz').work, '/schweiz/wasarbeiten')
   assert.equal(routes('ch').work, '/wasarbeiten')
   assert.equal(routes('ch', '', 'fr-CH').work, '/fr/wasarbeiten')
-  assert.equal(switchHref({ site: 'ch', locale: 'de-CH', base: '' }, { site: 'ch', locale: 'it-CH' }, '/wasarbeiten', []), '/it/wasarbeiten')
+  assert.equal(switchHref({ site: 'ch', locale: 'de-CH', base: '' }, { site: 'ch', locale: 'it-CH' }, '/wasarbeiten', []), 'https://whatshouldistudy.ch/it/wasarbeiten')
   for (const locale of ['en', 'de-CH', 'fr-CH', 'it-CH'] as const) {
     const w = dict(locale).work
     for (const occupation of OCCUPATIONS) assert.ok(w.roles[occupation.id])

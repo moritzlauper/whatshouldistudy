@@ -12,10 +12,9 @@ import { useSite } from './site-context.tsx'
 
 /** The three plans in the visitor's currency, yearly or monthly, each with its checkout button. */
 export function OrgPlans() {
-  const { site, base, locale, intl, conf, t } = useSite()
+  const { site, base, locale, intl, t } = useSite()
   const o = orgsText(locale)
   const config = useConfig(site)
-  const currency = config?.price.currency ?? conf.currency
   const [period, setPeriod] = useState<Interval>('year')
   const [busy, setBusy] = useState<OrgTier | null>(null)
   const [error, setError] = useState('')
@@ -63,10 +62,10 @@ export function OrgPlans() {
               <h3 className="font-display text-3xl">{o.tiers[tier].name}</h3>
               <p className={`mt-1 text-sm ${hot ? 'opacity-85' : 'text-muted'}`}>{o.tiers[tier].who}</p>
               <div className="mt-6 flex items-baseline gap-1.5">
-                <span className="font-display text-5xl">{formatPrice(orgPrice(tier, period, currency), intl)}</span>
+                <span className="font-display text-5xl">{formatPrice(orgPrice(tier, period), intl)}</span>
                 <span className="font-semibold">{o.perMonth}</span>
               </div>
-              <p className={`mt-1 text-sm ${hot ? 'opacity-85' : 'text-muted'}`}>{period === 'year' ? o.billedYearly(formatPrice(orgBilled(tier, 'year', currency), intl)) : o.billedMonthly}</p>
+              <p className={`mt-1 text-sm ${hot ? 'opacity-85' : 'text-muted'}`}>{period === 'year' ? o.billedYearly(formatPrice(orgBilled(tier, 'year'), intl)) : o.billedMonthly}</p>
               <p className="mt-6 font-bold">{o.reports(limit === null ? null : fmtNumber(limit, intl))}</p>
               <ul className="mt-3 grid gap-2 text-sm">
                 {o.features.map((f) => (

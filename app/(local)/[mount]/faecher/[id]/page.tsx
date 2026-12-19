@@ -7,7 +7,6 @@ import { fieldBlurb, fieldName } from '@/lib/site/labels.ts'
 import { FIELD_ID_BY_SLUG_DE, fieldSlugDe } from '@/lib/site/slugs-de.ts'
 import { FieldView } from '../../../../views/field.tsx'
 
-// The programme data changes once a week (wsis-daten, Mondays); a daily re-render for every crawler visit cost most of the server time.
 export const revalidate = 604800
 
 /** The segment holds the German address (informatik), not the field id. */

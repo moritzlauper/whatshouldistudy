@@ -1,5 +1,5 @@
-import { AT_NAME, CH_FR_IT_NAME, CH_NAME, DE_NAME } from './config.ts'
-import { mergeDeep, regionalizeDeep } from './regional.ts'
+import { CH_FR_IT_NAME, CH_NAME } from './config.ts'
+import { mergeDeep } from './regional.ts'
 import type { DeepPartial } from './regional.ts'
 import type { Locale } from './config.ts'
 import type { OccupationId } from '../work/occupations.ts'
@@ -294,7 +294,7 @@ const en = {
         tag: 'In the full report',
         title: 'Your #1 field and every matching programme',
         text: 'The report ranks programmes at specific universities for your profile and explains each match.',
-        points: ['Your best field with all the evidence, plus your top 5 programmes', 'Per programme: the fee for your citizenship, admission and a link to the official page', 'Programmes in the US, UK, France, Switzerland, the Netherlands, Australia and more, plus research-strong universities in 60+ countries', 'Filter by city, level and country, search and CSV export'],
+        points: ['Your best field with all the evidence, plus your top 5 programmes', 'Per programme: the fee for your citizenship, admission and a link to the official page', 'Compare Swiss universities, federal institutes of technology, universities of applied sciences and universities of teacher education', 'Filter by city and level, search and CSV export'],
       },
       {
         tag: 'In the full report · AI',
@@ -345,7 +345,7 @@ const en = {
     full: 'Full report',
     oneTime: 'one-time',
     buyNote: 'Buy now, then complete the questionnaire and optionally add your data.',
-    fullList: ['Your #1 field and best matching programme', 'Every matching programme, ranked for you; optional AI comparison', 'The tuition fee for your citizenship', 'Graduate earnings, debt and admission rates where published', 'Research-strong universities in 60+ countries', 'Filters, search, CSV export, new programmes flagged'],
+    fullList: ['Your #1 field and best matching programme', 'Every matching programme, ranked for you; optional AI comparison', 'The tuition fee for your citizenship', 'Graduate earnings, debt and admission rates where published', 'Research at Swiss universities', 'Filters, search, CSV export, new programmes flagged'],
     faqTitle: 'Questions',
     faq: [
       ['What should I study if I have no idea?', 'Start with your interests, not with job titles. The questionnaire asks about 45 activities and your school subjects, then shows which fields of study fit you. With that list, read the study plans, go to open days and talk to people who study the subject.'],
@@ -354,7 +354,7 @@ const en = {
       ['What if the report doesn’t help me?', 'Then you get your money back. You can withdraw within 14 days without giving a reason, even after opening the report. An email is enough; the address is in the terms. We refund the full amount to the payment method you used.'],
       ['Can I buy the report for my child?', 'Yes. After payment, an access link arrives at your email address. Forward it to your child, who opens it on their own device and fills in the questionnaire there. By default, the answers stay in their browser. If your child wants, they can send you the result.'],
       ['Is this a real psychological test?', 'It builds on established research, but it is not a validated test. You rate your school subjects and 45 activities in 15 areas no subject covers. 12 of these areas use the CABIN-NET, a freely available inventory from career research; three are our own questions, and the translations are ours. The analysis of your data is our own model. The how-it-works page explains every step and its limits.'],
-      ['Which countries do you cover?', 'Programme by programme: the United States, the United Kingdom, France and Switzerland, from official data. For 60+ other countries we show the universities strongest in your fields by research output, plus every university in the country.'],
+      ['Which countries do you cover?', 'We cover Switzerland. The catalogue lists Swiss study programmes using data from the Federal Statistical Office and the institutions themselves.'],
       ['Do you store my YouTube history?', 'No. The analysis runs in your browser. Data goes straight to your device. Summaries and parsed My Activity and YouTube exports stay in this browser until you remove the source or delete all your data. Only if you explicitly activate AI content analysis are selected export titles and channel names sent through our server to Infomaniak. We do not store that request.'],
       ['Can I use it without connecting anything?', 'Yes. The questionnaire alone gives you a personalised starting point. You can add sources later; the information badge shows how much the ranking has to work with, not how certain a recommendation is.'],
     ] as Array<[string, string]>,
@@ -665,7 +665,7 @@ const en = {
     loading: 'Looking up programmes …',
     boxTitle: 'Get the full report',
     boxSub: 'Your #1 field and every programme that matches your top fields, ranked for you.',
-    boxList: (n: string) => ['Your #1 field, with all the evidence', n ? `All ${n} matching programmes` : `All matching programmes`, 'The fee for your citizenship', 'Earnings, debt and admission rates where published', 'Strongest universities in 60+ more countries', 'Filters, search and CSV export', 'New programmes flagged, refreshed monthly'],
+    boxList: (n: string) => ['Your #1 field, with all the evidence', n ? `All ${n} matching programmes` : `All matching programmes`, 'The fee for your citizenship', 'Earnings, debt and admission rates where published', 'Research at Swiss universities', 'Filters, search and CSV export', 'New programmes flagged, refreshed monthly'],
     paymentsOff: 'Payments aren’t set up on this deployment yet.',
     unlockFree: 'Unlock (free in this deployment)',
     unlock: (p: string) => `Buy now · ${p}`,
@@ -876,7 +876,7 @@ const en = {
     profileLabel: 'Interest profile',
     menu: 'Menu',
     madeIn: 'Made in Zürich',
-    dataCredit: 'Programme data: College Scorecard, Discover Uni, Parcoursup, BFS, DUO, DBH, Opintopolku, CRICOS, Academyinfo (대학알리미), OpenAlex',
+    dataCredit: 'Programme data from the Swiss Federal Statistical Office and Swiss universities',
   },
   callback: {
     reading: (s: string) => `Reading your ${s}`,
@@ -1033,7 +1033,7 @@ const deCH: Dict = {
         tag: 'Im vollen Report',
         title: 'Dein Platz 1 und alle passenden Studiengänge',
         text: 'Der Report sortiert die Studiengänge an Schweizer Hochschulen nach deinem Profil und begründet jeden Treffer.',
-        points: ['Dein bestes Fach mit allen Belegen und deine Top 5 Studiengänge', 'Pro Studiengang: Gebühren, Dauer, Sprache und Zulassung (Matura, BM, Passerelle), mit Link zur offiziellen Seite', 'Uni, ETH, FH und PH im Vergleich, dazu Frankreich, UK, USA und 60 weitere Länder', 'Filter nach Ort, Stufe und Land, Suche und CSV-Export'],
+        points: ['Dein bestes Fach mit allen Belegen und deine Top 5 Studiengänge', 'Pro Studiengang: Gebühren, Dauer, Sprache und Zulassung (Matura, BM, Passerelle), mit Link zur offiziellen Seite', 'Uni, ETH, FH und PH im Vergleich', 'Filter nach Ort und Stufe, Suche und CSV-Export'],
       },
       {
         tag: 'Im vollen Report · KI',
@@ -1084,7 +1084,7 @@ const deCH: Dict = {
     full: 'Voller Report',
     oneTime: 'einmalig',
     buyNote: 'Jetzt kaufen, danach den Fragebogen ausfüllen und auf Wunsch eigene Daten ergänzen.',
-    fullList: ['Dein bestes Fach und dein bester Studiengang', 'Jeder passende Studiengang, für dich sortiert; freiwilliger KI-Vergleich', 'Studiengebühren und Zulassung (Matura, BM, Passerelle)', 'Uni, ETH, FH und PH im Vergleich', 'Auch Ausland: Frankreich, UK, USA und 60 weitere Länder', 'Filter, Suche, CSV-Export, neue Studiengänge markiert'],
+    fullList: ['Dein bestes Fach und dein bester Studiengang', 'Jeder passende Studiengang, für dich sortiert; freiwilliger KI-Vergleich', 'Studiengebühren und Zulassung (Matura, BM, Passerelle)', 'Uni, ETH, FH und PH im Vergleich', 'Forschung an Schweizer Hochschulen', 'Filter, Suche, CSV-Export, neue Studiengänge markiert'],
     faqTitle: 'Fragen',
     faq: [
       ['Was soll ich studieren, wenn ich keine Ahnung habe?', 'Fang bei deinen Interessen an, nicht bei Berufsbezeichnungen. Der Fragebogen fragt nach 45 Tätigkeiten und deinen 14 Schulfächern und zeigt danach, welche Studienfächer zu dir passen. Mit dieser Liste schaust du dir Studienpläne an, gehst an Infotage und redest mit Leuten, die das studieren.'],
@@ -1094,7 +1094,7 @@ const deCH: Dict = {
       ['Und wenn mir der Report nichts bringt?', 'Dann bekommst du dein Geld zurück. Du kannst den Kauf innert 14 Tagen ohne Begründung widerrufen, auch wenn du den Report schon geöffnet hast. Eine E-Mail genügt, die Adresse steht in den AGB. Wir erstatten den vollen Betrag auf dasselbe Zahlungsmittel.'],
       ['Kann ich den Report für mein Kind kaufen?', 'Ja. Nach der Zahlung kommt ein Zugangslink an Ihre E-Mail-Adresse. Den leiten Sie an Ihr Kind weiter. Es öffnet ihn auf dem eigenen Gerät und füllt dort den Fragebogen aus. Die Antworten bleiben standardmässig in seinem Browser. Wenn Ihr Kind möchte, schickt es Ihnen sein Resultat.'],
       ['Ist das ein richtiger psychologischer Test?', 'Er baut auf gesicherter Forschung auf, ist aber kein geprüfter Test. Du bewertest deine Schulfächer und 45 Tätigkeiten in 15 Bereichen, die kein Schulfach abdeckt. 12 dieser Bereiche stammen aus dem CABIN-NET, einem frei verfügbaren Fragebogen der Laufbahnforschung, drei sind eigene Fragen, die Übersetzung ist unsere. Die Analyse deiner Daten ist unser eigenes Modell. Auf «So funktioniert’s» steht jeder Schritt, auch was es nicht kann.'],
-      ['Welche Hochschulen sind drin?', 'Alle akkreditierten Schweizer Hochschulen: die zehn kantonalen Universitäten, ETH und EPFL, die Fachhochschulen und die Pädagogischen Hochschulen. Grundlage sind die Zahlen des Bundesamts für Statistik. Fürs Ausland kommen Frankreich, UK und die USA Studiengang für Studiengang dazu, für 60 weitere Länder die forschungsstärksten Unis.'],
+      ['Welche Hochschulen sind drin?', 'Alle akkreditierten Schweizer Hochschulen: die zehn kantonalen Universitäten, ETH und EPFL, die Fachhochschulen und die Pädagogischen Hochschulen. Grundlage sind die Zahlen des Bundesamts für Statistik.'],
       ['Speichert ihr meinen YouTube-Verlauf?', 'Nein. Die Analyse läuft in deinem Browser. Die Daten gelangen direkt auf dein Gerät. Zusammenfassungen und eingelesene Exporte aus Meine Aktivitäten und YouTube bleiben in diesem Browser, bis du die Quelle oder alle deine Daten löschst. Nur wenn du die KI-Inhaltsanalyse ausdrücklich aktivierst, gehen ausgewählte Exporttitel und Kanalnamen über unseren Server an Infomaniak. Wir speichern diese Anfrage nicht.'],
       ['Geht das auch ohne Verbindungen?', 'Ja. Der Fragebogen allein gibt dir einen persönlichen Ausgangspunkt. Quellen kannst du später ergänzen; das Informations-Badge zeigt, wie viel Material die Rangliste nutzt, nicht wie sicher eine Empfehlung ist.'],
     ],
@@ -1130,7 +1130,7 @@ const deCH: Dict = {
     dataOptionalNote: 'Deine Antworten im Fragebogen reichen für dein Ergebnis. Wenn du möchtest, kannst du jetzt oder später zum Beispiel deinen YouTube-Wiedergabeverlauf, deine Google-Suchanfragen oder deine gespeicherten Instagram-Beiträge importieren.',
     dataOptionalCta: 'Verfügbare Quellen anzeigen',
     skipData: 'Ohne Daten weitermachen',
-    step3: 'Wohin und was',
+    step3: 'Deine Studienwünsche',
     step3sub: 'Damit filtern wir die Studiengänge und zeigen die Gebühren, die für dich gelten.',
     googleTitle: 'Google Meine Aktivitäten',
     optionalSources: 'Weitere Quellen ergänzen',
@@ -1436,7 +1436,7 @@ const deCH: Dict = {
         reasonsTitle: 'Begründung von Infomaniak',
       },
     },
-    topEmpty: 'Für diese Filter haben wir keinen passenden Studiengang. Versuch andere Länder oder einen anderen Abschluss.',
+    topEmpty: 'Für diese Filter haben wir keinen passenden Studiengang. Versuch einen anderen Abschluss.',
     topError: 'Die Studiengänge konnten nicht geladen werden.',
     topRetry: 'Erneut versuchen',
     title: 'Wo du das studieren kannst',
@@ -1452,7 +1452,7 @@ const deCH: Dict = {
     loading: 'Suche Studiengänge …',
     boxTitle: 'Den vollen Report holen',
     boxSub: 'Dein Platz 1 und alles, was zu deinen Top-Fächern passt, für dich sortiert.',
-    boxList: (n: string) => ['Dein Platz 1, mit allen Belegen', n ? `Alle ${n} passenden Studiengänge` : `Alle passenden Studiengänge`, 'Gebühren und Zulassung für dich', 'Uni, ETH, FH und PH im Vergleich', 'Forschungsstärkste Unis in 60 weiteren Ländern', 'Filter, Suche und CSV-Export', 'Neue Studiengänge markiert, monatlich aktualisiert'],
+    boxList: (n: string) => ['Dein Platz 1, mit allen Belegen', n ? `Alle ${n} passenden Studiengänge` : `Alle passenden Studiengänge`, 'Gebühren und Zulassung für dich', 'Uni, ETH, FH und PH im Vergleich', 'Forschung an Schweizer Hochschulen', 'Filter, Suche und CSV-Export', 'Neue Studiengänge markiert, monatlich aktualisiert'],
     paymentsOff: 'Bezahlen ist hier noch nicht eingerichtet.',
     unlockFree: 'Freischalten (hier gratis)',
     // «Jetzt kaufen» names the obligation to pay clearly enough for § 312j BGB and fits a phone screen.
@@ -1661,7 +1661,7 @@ const deCH: Dict = {
     profileLabel: 'Interessenprofil',
     menu: 'Menü',
     madeIn: 'Gemacht in Zürich',
-    dataCredit: 'Studiengänge: Bundesamt für Statistik (BFS), dazu College Scorecard, Discover Uni, Parcoursup, DUO, DBH, Opintopolku, CRICOS, 대학알리미, OpenAlex',
+    dataCredit: 'Studiengänge vom Bundesamt für Statistik und den Schweizer Hochschulen',
   },
   callback: {
     reading: (s: string) => `Lese dein ${s}`,
@@ -1678,122 +1678,6 @@ const deCH: Dict = {
     charged: 'Falls dir etwas verrechnet wurde: Antworte auf die Stripe-Quittung, wir lösen das.',
   },
 }
-
-/** Germany: the Swiss texts in German spelling, plus what differs in substance. */
-const DE_OVERRIDES: DeepPartial<Dict> = {
-  reportScope: 'Der volle Report enthält dein bestes Fach mit Belegen und passende Studiengänge aus unserer Datenbank in der Schweiz, in Österreich, Frankreich, UK, den Niederlanden, Norwegen, Finnland, Australien, Südkorea und den USA. Einzelne Studiengänge in Deutschland sind derzeit nicht enthalten. Für Deutschland gibt es Links zur offiziellen Suche pro Fach. Wer nur Deutschland als Studienland auswählt, erhält im Report keine einzelnen Studiengänge.',
-  landing: {
-    lead: (n: number) =>
-      `Der Studienwahl-Test ist gratis und braucht kein Konto: Ein kurzer Fragebogen, auf Wunsch ergänzt um deine eigenen Daten, zeigt passende Fächer aus ${n} Studienfeldern. Für Studiengänge in Deutschland verlinken wir pro Fach auf die Studiensuche der Bundesagentur für Arbeit. Der kostenpflichtige Report ergänzt dein bestes Fach mit Belegen und passende Studiengänge in den abgedeckten Auslandsländern.`,
-    cols: [
-      deCH.landing.cols[0],
-      {
-        tag: 'Im vollen Report',
-        title: 'Dein Platz 1 und passende Studiengänge',
-        text: 'Der Report sortiert deine Fächer und die Studiengänge aus unserer Datenbank nach deinem Profil. Für Deutschland verlinken wir pro Fach auf die Studiensuche der Bundesagentur für Arbeit.',
-        points: ['Dein bestes Fach mit allen Belegen und deine Top 5 Studiengänge', 'Studiengänge in der Schweiz, in Frankreich, UK, den Niederlanden, Norwegen, Finnland, Australien, Südkorea und den USA', 'Abschluss, Studienform, Ort und Link, wo die Quelle sie nennt', 'Filter nach Ort, Stufe und Land, Suche und CSV-Export'],
-      },
-      deCH.landing.cols[2],
-    ],
-    fullList: ['Dein bestes Fach, mit allen Belegen', 'Deine Fächer, für dich sortiert, je mit Link zur Studiensuche der Bundesagentur für Arbeit','Passende Studiengänge in der Schweiz, in Frankreich, UK, den Niederlanden, Norwegen, Finnland, Australien, Südkorea und den USA', 'Abschluss, Studienform und Ort, wo die Quelle sie nennt', 'Forschungsstärkste Unis in 60 weiteren Ländern', 'Filter, Suche, CSV-Export, neue Studiengänge markiert'],
-    faq: [
-      ['Was soll ich studieren, wenn ich keine Ahnung habe?', 'Fang bei deinen Interessen an, nicht bei Berufsbezeichnungen. Der Fragebogen fragt nach 45 Tätigkeiten und deinen 14 Schulfächern und zeigt danach, welche Studienfächer zu dir passen. Mit dieser Liste schaust du dir Studienpläne an, gehst an Infotage und redest mit Leuten, die das studieren.'],
-      ['Ist der Studienwahl-Test gratis?', 'Ja. Der Fragebogen und die Studienfächer, die zu dir passen, sind gratis und ohne Konto. Kostenpflichtig ist nur der volle Report, einmal bezahlt.'],
-      ['Ersetzt das eine Studienberatung?', 'Nein. Der Test gibt dir einen Ausgangspunkt. Für ein persönliches Gespräch ist die Berufsberatung der Agentur für Arbeit da, sie berät auch vor dem Studium. Dein Resultat kannst du dorthin mitnehmen.'],
-      ['Was bringt der volle Report?', 'Dein bestes Fach mit allen Belegen, deine Fächer mit Link zur Studiensuche der Bundesagentur für Arbeit und die passenden Studiengänge in Österreich, der Schweiz, Frankreich, UK, den Niederlanden, Norwegen, Finnland, Australien, Südkorea und den USA, mit Abschluss, Studienform, Ort und Link, sortiert nach deinem Profil. Einzelne Studiengänge in Deutschland sind nicht enthalten. Wenn du nur Deutschland auswählst, erhältst du die Fächerauswertung und Links zur offiziellen Suche, aber keine einzelnen Studiengänge.'],
-      ['Und wenn mir der Report nichts bringt?', 'Dann bekommst du dein Geld zurück. Du kannst den Kauf innert 14 Tagen ohne Begründung widerrufen, auch wenn du den Report schon geöffnet hast. Eine E-Mail genügt, die Adresse steht in den AGB. Wir erstatten den vollen Betrag auf dasselbe Zahlungsmittel.'],
-      ['Kann ich den Report für mein Kind kaufen?', 'Ja. Nach der Zahlung kommt ein Zugangslink an Ihre E-Mail-Adresse. Den leiten Sie an Ihr Kind weiter. Es öffnet ihn auf dem eigenen Gerät und füllt dort den Fragebogen aus. Die Antworten bleiben standardmässig in seinem Browser. Wenn Ihr Kind möchte, schickt es Ihnen sein Resultat.'],
-      ['Ist das ein richtiger psychologischer Test?', 'Er baut auf gesicherter Forschung auf, ist aber kein geprüfter Test. Du bewertest deine Schulfächer und 45 Tätigkeiten in 15 Bereichen, die kein Schulfach abdeckt. 12 dieser Bereiche stammen aus dem CABIN-NET, einem frei verfügbaren Fragebogen der Laufbahnforschung, drei sind eigene Fragen, die Übersetzung ist unsere. Die Analyse deiner Daten ist unser eigenes Modell. Auf «So funktioniert’s» steht jeder Schritt, auch was es nicht kann.'],
-      ['Welche Hochschulen sind drin?', 'Für Deutschland zeigen wir die Fächer, die Hochschultypen und die Kosten; die einzelnen Studiengänge führt die Studiensuche der Bundesagentur für Arbeit, auf die wir pro Fach verlinken. Ihre Daten haben keine offene Lizenz, deshalb übernehmen wir sie nicht. Studiengang für Studiengang kommen die Schweiz, Frankreich, UK, die Niederlande, Norwegen, Finnland, Australien, Südkorea und die USA dazu, für 60 weitere Länder die forschungsstärksten Unis.'],
-      ['Speichert ihr meinen YouTube-Verlauf?', 'Nein. Die Analyse läuft in deinem Browser. Die Daten gelangen direkt auf dein Gerät. Zusammenfassungen und eingelesene Exporte aus Meine Aktivitäten und YouTube bleiben in diesem Browser, bis du die Quelle oder alle deine Daten löschst. Nur wenn du die KI-Inhaltsanalyse ausdrücklich aktivierst, gehen ausgewählte Exporttitel und Kanalnamen über unseren Server an Infomaniak. Wir speichern diese Anfrage nicht.'],
-      ['Geht das auch ohne Verbindungen?', 'Ja. Der Fragebogen allein gibt dir einen persönlichen Ausgangspunkt. Quellen kannst du später ergänzen; das Informations-Badge zeigt, wie viel Material die Rangliste nutzt, nicht wie sicher eine Empfehlung ist.'],
-    ],
-    typesTitle: 'Uni, HAW oder duales Studium?',
-    typesSub: 'Drei Wege ins Studium, mit unterschiedlichen Voraussetzungen. Dein Ergebnis zeigt, welcher zu dir passt.',
-    typesCount: (n: number) => `${n} Studiengänge`,
-  },
-  results: { title: 'Dein Ergebnis', nothingText: 'Beantworte zuerst die Interessenfragen oder verbinde eine Quelle.', quality: { counselling: { label: 'Berufsberatung vor dem Studium der Bundesagentur für Arbeit', href: 'https://www.arbeitsagentur.de/bildung/studium' } } },
-  start: { seeResult: 'Mein Ergebnis →', lead: 'Etwa 5 Minuten, eine Frage nach der anderen, ohne Konto.' },
-  programmes: {
-    boxSub: 'Dein bestes Fach mit Belegen und passende Studiengänge aus den abgedeckten Ländern.',
-    boxList: (n: string) => ['Dein bestes Fach, mit allen Belegen', n ? `Alle ${n} passenden Studiengänge aus unserer Datenbank für deine gewählten Länder und Filter` : `Alle passenden Studiengänge aus unserer Datenbank für deine gewählten Länder und Filter`, 'Abschluss, Studienform und Ort', 'Für Deutschland: Link zur Studiensuche pro Fach', 'Forschungsstärkste Unis in 60 weiteren Ländern', 'Filter, Suche und CSV-Export', 'Neue Studiengänge markiert, monatlich aktualisiert'],
-    boxNote: 'Einmalig · 12 Monate gültig · Zugangslink nach Zahlung per E-Mail',
-  },
-  fields: {
-    tracked: (n: string) => `${n} Studiengänge in Deutschland`,
-    whereLocal: (f: string) => `Wo du ${f} in Deutschland studieren kannst`,
-    whereLocalSub: 'Hochschulen mit Studiengängen in diesem Fach.',
-  },
-  meta: {
-    title: 'Studienwahl: Was soll ich studieren oder was passt zu mir?',
-    description:
-      'Was soll ich studieren? Der gratis Studienwahl-Test zu Interessen und Schulfächern zeigt, welche Studienfächer zu dir passen, in Deutschland und im Ausland.',
-    keywords: ['Was soll ich studieren', 'Welches Studium passt zu mir', 'Studienwahltest', 'Studiengänge Deutschland', 'Uni oder FH', 'Studienorientierung', 'RIASEC', 'Big Five'],
-    results: 'Dein Ergebnis',
-    fieldsDesc: (n: number) => `${n} Studienfächer erklärt: was du lernst, wem sie liegen, wohin sie führen und wo du in Deutschland danach suchst.`,
-    howDesc: `So findest du mit ${DE_NAME} passende Studiengänge: Fragebogen ausfüllen, Interessen, Schulfächer und Werte vergleichen und freiwillig eigene Daten ergänzen.`,
-  },
-  misc: { dataCredit: 'Studiengänge: College Scorecard, Discover Uni, Parcoursup, BFS, DUO, DBH, Opintopolku, CRICOS, 대학알리미, OpenAlex; für Deutschland Links zur Studiensuche der Bundesagentur für Arbeit' },
-}
-
-/** Austria: the Swiss texts in Austrian spelling, plus what differs in substance. */
-const AT_OVERRIDES: DeepPartial<Dict> = {
-  reportScope: 'Der volle Report enthält dein bestes Fach mit Belegen und passende Studiengänge aus unserer Datenbank in der Schweiz, in Österreich, Frankreich, UK, den Niederlanden, Norwegen, Finnland, Australien, Südkorea und den USA. Einzelne Studiengänge in Deutschland sind derzeit nicht enthalten. Für Deutschland gibt es Links zur offiziellen Suche pro Fach. Wer nur Deutschland als Studienland auswählt, erhält im Report keine einzelnen Studiengänge.',
-  landing: {
-    lead: (n: number) =>
-      `Der Studienwahl-Test ist gratis und braucht kein Konto: Ein kurzer Fragebogen, auf Wunsch ergänzt um deine eigenen Daten, zeigt passende Fächer aus ${n} Studienfeldern. Die Studiengänge in Österreich stammen aus dem offenen Datensatz des BMFWF auf data.gv.at. Der kostenpflichtige Report ergänzt dein bestes Fach mit Belegen und passende Studiengänge in den abgedeckten Auslandsländern.`,
-    cols: [
-      deCH.landing.cols[0],
-      {
-        tag: 'Im vollen Report',
-        title: 'Dein Platz 1 und passende Studien',
-        text: 'Der Report sortiert deine Fächer und die Studien aus unserer Datenbank nach deinem Profil. Die Studien aus Österreich stammen aus dem offenen Datensatz des BMFWF.',
-        points: ['Dein bestes Fach mit allen Belegen und deine Top 5 Studien', 'Studien in Österreich, der Schweiz, Frankreich, UK, den Niederlanden, Norwegen, Finnland, Australien, Südkorea und den USA', 'Abschluss, Studienform, Ort und Link, wo die Quelle sie nennt', 'Filter nach Ort, Stufe und Land, Suche und CSV-Export'],
-      },
-      deCH.landing.cols[2],
-    ],
-    fullList: ['Dein bestes Fach, mit allen Belegen', 'Deine Fächer, für dich sortiert','Passende Studien in Österreich, der Schweiz, Frankreich, UK, den Niederlanden, Norwegen, Finnland, Australien, Südkorea und den USA', 'Abschluss, Studienform und Ort, wo die Quelle sie nennt', 'Forschungsstärkste Unis in 60 weiteren Ländern', 'Filter, Suche, CSV-Export, neue Studien markiert'],
-    faq: [
-      ['Was soll ich studieren, wenn ich keine Ahnung habe?', 'Fang bei deinen Interessen an, nicht bei Berufsbezeichnungen. Der Fragebogen fragt nach 45 Tätigkeiten und deinen 14 Schulfächern und zeigt danach, welche Studienfächer zu dir passen. Mit dieser Liste schaust du dir Studienpläne an, gehst an Infotage und redest mit Leuten, die das studieren.'],
-      ['Ist der Studienwahl-Test gratis?', 'Ja. Der Fragebogen und die Studienfächer, die zu dir passen, sind gratis und ohne Konto. Kostenpflichtig ist nur der volle Report, einmal bezahlt.'],
-      ['Ersetzt das eine Studienberatung?', 'Nein. Der Test gibt dir einen Ausgangspunkt. Für ein persönliches Gespräch gibt es die Psychologische Studierendenberatung und die Angebote auf studienwahl.at. Dein Resultat kannst du dorthin mitnehmen.'],
-      ['Was bringt der volle Report?', 'Dein bestes Fach mit allen Belegen, deine Fächer und die passenden Studien in Österreich, der Schweiz, Frankreich, UK, den Niederlanden, Norwegen, Finnland, Australien, Südkorea und den USA, mit Abschluss, Studienform, Ort und Link, sortiert nach deinem Profil. Einzelne Studiengänge in Deutschland sind nicht enthalten. Wenn du nur Deutschland auswählst, erhältst du die Fächerauswertung und Links zur offiziellen Suche, aber keine einzelnen Studiengänge.'],
-      ['Und wenn mir der Report nichts bringt?', 'Dann bekommst du dein Geld zurück. Du kannst den Kauf innert 14 Tagen ohne Begründung widerrufen, auch wenn du den Report schon geöffnet hast. Eine E-Mail genügt, die Adresse steht in den AGB. Wir erstatten den vollen Betrag auf dasselbe Zahlungsmittel.'],
-      ['Kann ich den Report für mein Kind kaufen?', 'Ja. Nach der Zahlung kommt ein Zugangslink an Ihre E-Mail-Adresse. Den leiten Sie an Ihr Kind weiter. Es öffnet ihn auf dem eigenen Gerät und füllt dort den Fragebogen aus. Die Antworten bleiben standardmässig in seinem Browser. Wenn Ihr Kind möchte, schickt es Ihnen sein Resultat.'],
-      ['Ist das ein richtiger psychologischer Test?', 'Er baut auf gesicherter Forschung auf, ist aber kein geprüfter Test. Du bewertest deine Schulfächer und 45 Tätigkeiten in 15 Bereichen, die kein Schulfach abdeckt. 12 dieser Bereiche stammen aus dem CABIN-NET, einem frei verfügbaren Fragebogen der Laufbahnforschung, drei sind eigene Fragen, die Übersetzung ist unsere. Die Analyse deiner Daten ist unser eigenes Modell. Auf «So funktioniert’s» steht jeder Schritt, auch was es nicht kann.'],
-      ['Welche Hochschulen sind drin?', 'Für Österreich zeigen wir die Studiengänge der Universitäten, Fachhochschulen, Pädagogischen Hochschulen, Privatuniversitäten und Kunsthochschulen, mit Richtwerten für die Kosten. Die Angaben stammen aus dem offenen Datensatz »Studiengänge« des BMFWF auf data.gv.at, lizenziert unter CC BY 4.0. Studiengang für Studiengang kommen die Schweiz, Frankreich, UK, die Niederlande, Norwegen, Finnland, Australien, Südkorea und die USA dazu, für 60 weitere Länder die forschungsstärksten Unis.'],
-      ['Speichert ihr meinen YouTube-Verlauf?', 'Nein. Die Analyse läuft in deinem Browser. Die Daten gelangen direkt auf dein Gerät. Zusammenfassungen und eingelesene Exporte aus Meine Aktivitäten und YouTube bleiben in diesem Browser, bis du die Quelle oder alle deine Daten löschst. Nur wenn du die KI-Inhaltsanalyse ausdrücklich aktivierst, gehen ausgewählte Exporttitel und Kanalnamen über unseren Server an Infomaniak. Wir speichern diese Anfrage nicht.'],
-      ['Geht das auch ohne Verbindungen?', 'Ja. Der Fragebogen allein gibt dir einen persönlichen Ausgangspunkt. Quellen kannst du später ergänzen; das Informations-Badge zeigt, wie viel Material die Rangliste nutzt, nicht wie sicher eine Empfehlung ist.'],
-    ],
-    typesTitle: 'Uni, FH oder PH?',
-    typesSub: 'Drei Wege an die Hochschule, mit eigenen Aufnahmeregeln. Dein Ergebnis zeigt, welcher zu dir passt.',
-  },
-  results: { title: 'Dein Ergebnis', nothingText: 'Beantworte zuerst die Interessenfragen oder verbinde eine Quelle.', quality: { counselling: { label: 'Studienberatung auf studienwahl.at', href: 'https://www.studienwahl.at' } } },
-  start: { seeResult: 'Mein Ergebnis →', lead: 'Etwa 5 Minuten, eine Frage nach der anderen, ohne Konto.' },
-  programmes: {
-    boxSub: 'Dein bestes Fach mit Belegen und passende Studiengänge aus den abgedeckten Ländern.',
-    boxList: (n: string) => ['Dein bestes Fach, mit allen Belegen', n ? `Alle ${n} passenden Studien aus unserer Datenbank für deine gewählten Länder und Filter` : `Alle passenden Studien aus unserer Datenbank für deine gewählten Länder und Filter`, 'Abschluss, Studienform und Ort', 'Studien in Österreich, mit Quellenangabe', 'Forschungsstärkste Unis in 60 weiteren Ländern', 'Filter, Suche und CSV-Export', 'Neue Studien markiert, monatlich aktualisiert'],
-    boxNote: 'Einmalig · 12 Monate gültig · Zugangslink nach Zahlung per E-Mail',
-  },
-  fields: {
-    tracked: (n: string) => `${n} Studien in Österreich`,
-    whereLocal: (f: string) => `Wo du ${f} in Österreich studieren kannst`,
-    whereLocalSub: 'Hochschulen mit Studien in diesem Fach.',
-  },
-  meta: {
-    title: 'Studienwahl: Was soll ich studieren oder was passt zu mir?',
-    description:
-      'Was soll ich studieren? Der gratis Studienwahl-Test zu Interessen und Schulfächern zeigt, welche Studien in Österreich und den Nachbarländern zu dir passen.',
-    keywords: ['Was soll ich studieren', 'Welches Studium passt zu mir', 'Studienwahl Test', 'Studieren in Österreich', 'Uni oder FH', 'Studienberatung', 'RIASEC', 'Big Five'],
-    results: 'Dein Ergebnis',
-    fieldsDesc: (n: number) => `${n} Studienfächer erklärt: was du lernst, wem sie liegen, wohin sie führen und wo du in Österreich danach suchst.`,
-    howDesc: `So findest du mit ${AT_NAME} passende Studien: Fragebogen ausfüllen, Interessen, Schulfächer und Werte vergleichen und freiwillig eigene Daten ergänzen.`,
-  },
-  misc: { dataCredit: 'Studiengänge: College Scorecard, Discover Uni, Parcoursup, BFS, DUO, DBH, Opintopolku, CRICOS, 대학알리미, OpenAlex; Österreich: BMFWF (data.gv.at, CC BY 4.0)' },
-}
-
-const deDE = mergeDeep(regionalizeDeep(deCH, 'de-DE'), regionalizeDeep(DE_OVERRIDES, 'de-DE'))
-const deAT = mergeDeep(regionalizeDeep(deCH, 'de-AT'), regionalizeDeep(AT_OVERRIDES, 'de-AT'))
 
 const frCH = mergeDeep(en, {
   work: WORK_FR,
@@ -1847,7 +1731,7 @@ const frCH = mergeDeep(en, {
         tag: 'Dans le rapport complet',
         title: 'Ton premier domaine et toutes les filières qui te correspondent',
         text: 'Le rapport classe les filières des hautes écoles suisses selon ton profil et explique chaque correspondance.',
-        points: ['Ton meilleur domaine avec tous les éléments à l’appui et tes 5 meilleures filières', 'Pour chaque filière : frais, durée, langue et admission (maturité gymnasiale, maturité professionnelle, passerelle), avec lien vers la page officielle', 'Université, EPF, HES et HEP comparées, plus la France, le Royaume-Uni, les États-Unis et 60 autres pays', 'Filtres par lieu, niveau et pays, recherche et export CSV'],
+        points: ['Ton meilleur domaine avec tous les éléments à l’appui et tes 5 meilleures filières', 'Pour chaque filière : frais, durée, langue et admission (maturité gymnasiale, maturité professionnelle, passerelle), avec lien vers la page officielle', 'Université, EPF, HES et HEP comparées', 'Filtres par lieu et par niveau, recherche et export CSV'],
       },
       {
         tag: 'Dans le rapport complet · IA',
@@ -1884,7 +1768,7 @@ const frCH = mergeDeep(en, {
     free: 'Gratuit', full: 'Rapport complet', oneTime: 'paiement unique', faqTitle: 'Questions', next: 'Prochain projet de la même équipe : trouver le métier qui te correspond.',
     buyNote: 'Achète maintenant, puis remplis le questionnaire et ajoute tes données si tu le souhaites.',
     freeList: ['Tes domaines dès la deuxième place, avec les raisons', 'Des alternatives dans d’autres domaines', 'Ton profil d’intérêts : les activités et matières que tu préfères', 'Nombre et lieu des formations correspondantes'],
-    fullList: ['Ton premier domaine et ta meilleure filière', 'Toutes les filières classées pour toi, avec comparaison facultative par IA', 'Frais et conditions d’admission', 'Salaires et données d’admission lorsqu’elles sont publiées', 'Universités de référence dans plus de 60 pays', 'Filtres, recherche, export CSV et nouveautés signalées'],
+    fullList: ['Ton premier domaine et ta meilleure filière', 'Toutes les filières classées pour toi, avec comparaison facultative par IA', 'Frais et conditions d’admission', 'Salaires et données d’admission lorsqu’elles sont publiées', 'Recherche dans les hautes écoles suisses', 'Filtres, recherche, export CSV et nouveautés signalées'],
     faq: [
       ['Que faire si je ne sais pas quoi étudier ?', 'Commence par tes intérêts, pas par des noms de métiers. Le questionnaire porte sur 45 activités et tes 14 matières scolaires, puis montre les domaines d’études qui te correspondent. Avec cette liste, consulte les plans d’études, va aux journées d’information et parle avec des personnes qui étudient dans ce domaine.'],
       ['Le test d’orientation est-il gratuit ?', 'Oui. Le questionnaire et les domaines d’études qui te correspondent sont gratuits et sans compte. Seul le rapport complet est payant, en une fois.'],
@@ -1914,7 +1798,7 @@ const frCH = mergeDeep(en, {
     step2: 'Compléter avec tes données (facultatif)', step2sub: '« Mon activité » contient ton historique YouTube. Il révèle des intérêts que le questionnaire laisse de côté. Les activités récentes comptent davantage.',
     dataOptionalTitle: 'Tu veux aussi prendre en compte ton activité en ligne ?', dataOptionalNote: 'Tes réponses au questionnaire suffisent pour obtenir ton résultat. Si tu veux, tu peux importer maintenant ou plus tard ton historique de visionnage YouTube, tes recherches Google ou les publications que tu as enregistrées sur Instagram.', dataOptionalCta: 'Voir les sources disponibles',
     skipData: 'Continuer sans données',
-    step3: 'Où et quoi étudier', step3sub: 'Ces choix servent à filtrer les formations et à afficher les frais correspondants.',
+    step3: 'Tes préférences d’études', step3sub: 'Ces choix servent à filtrer les formations et à afficher les frais correspondants.',
     best: 'Recommandé', remove: 'Supprimer', refresh: 'Actualiser', optional: 'facultatif', add: 'Ajouter',
     googleTitle: 'Google Mon activité',
     optionalSources: 'Ajouter d’autres sources',
@@ -2102,7 +1986,7 @@ const frCH = mergeDeep(en, {
         reasonsTitle: 'Explication de Infomaniak',
       },
     },
-    topEmpty: 'Aucune filière dans nos données ne correspond à ces filtres. Essaie d’autres pays ou diplômes.',
+    topEmpty: 'Aucune filière dans nos données ne correspond à ces filtres. Essaie un autre niveau d’études.',
     topError: 'Impossible de charger les filières.',
     topRetry: 'Réessayer',
     title: 'Où étudier ce domaine', sub: (where: string, level: string) => `Des formations réelles dans tes domaines principaux${where}, ${level}.`,
@@ -2111,7 +1995,7 @@ const frCH = mergeDeep(en, {
     demo: 'Données de démonstration : un petit échantillon est affiché avant le prochain traitement mensuel.',
     matchCount: 'formations correspondent à tes domaines et filtres', freeTop: (n: number, withoutFirst: boolean) => (withoutFirst ? `Tes ${n} meilleures formations sans ton N° 1, gratuitement :` : `Tes ${n} meilleurs résultats, gratuitement :`), loading: 'Recherche des formations…',
     boxTitle: 'Obtenir le rapport complet', boxSub: 'Ton premier domaine et toutes les formations qui correspondent à ton profil.',
-    boxList: (n: string) => ['Ton domaine principal et les éléments qui le justifient', n ? `Les ${n} formations correspondantes` : `Les formations correspondantes`, 'Les frais applicables à ta nationalité', 'Salaires, endettement et admissions lorsque ces données sont disponibles', 'Universités reconnues dans plus de 60 autres pays', 'Filtres, recherche et export CSV', 'Nouvelles formations signalées chaque mois'],
+    boxList: (n: string) => ['Ton domaine principal et les éléments qui le justifient', n ? `Les ${n} formations correspondantes` : `Les formations correspondantes`, 'Les frais applicables à ta nationalité', 'Salaires, endettement et admissions lorsque ces données sont disponibles', 'Recherche dans les hautes écoles suisses', 'Filtres, recherche et export CSV', 'Nouvelles formations signalées chaque mois'],
     paymentsOff: 'Les paiements ne sont pas encore configurés sur ce déploiement.', unlockFree: 'Débloquer (gratuit ici)', unlock: (p: string) => `Acheter · ${p}`,
     minors: 'Moins de 18 ans ? Achète uniquement avec l’accord de tes parents.', opening: 'Ouverture du paiement…', boxNote: 'Achat unique · valable 12 mois. Lien d’accès par e-mail après paiement.', payTwint: ['Payer avec', 'ou par carte'],
     row: { field: 'Domaine', fieldRank: (n: number) => `N° ${n}`, level: 'Niveau', duration: 'Durée', yrs: 'ans', fee: 'Frais/an', feeSemester: 'Frais/semestre', feeTotal: 'Coût total', free: 'Gratuit', approx: ' (env.)', seePage: 'Voir la page de la formation', openPage: 'Ouvrir la page de la formation', earnings: (y: number) => `Salaire ${y} an après le diplôme`, debt: 'Dette médiane', admission: 'Taux d’admission', places: 'Places', students: 'Étudiants', language: 'Langue', entry: 'Admission', isNew: 'Nouveau', matchTip: 'Correspondance entre cette formation et tes domaines' },
@@ -2167,7 +2051,7 @@ const frCH = mergeDeep(en, {
     how: 'Comment ça marche', howDesc: `Le modèle de ${CH_FR_IT_NAME} : les sources analysées, la mesure des intérêts et les limites des résultats.`,
     privacy: 'Confidentialité', terms: 'Conditions', connecting: 'Connexion…', unlocked: 'Rapport débloqué', imprint: 'Mentions légales',
   },
-  misc: { language: 'Langue', start: 'Commencer', home: (n: string) => `Accueil ${n}`, couldNotUnlock: 'Impossible de débloquer le rapport.', profileLabel: 'Profil d’intérêts', menu: 'Menu', madeIn: 'Créé à Zurich', dataCredit: 'Données : OFS, College Scorecard, Discover Uni, Parcoursup, DUO, DBH, Opintopolku, CRICOS, 대학알리미, OpenAlex' },
+  misc: { language: 'Langue', start: 'Commencer', home: (n: string) => `Accueil ${n}`, couldNotUnlock: 'Impossible de débloquer le rapport.', profileLabel: 'Profil d’intérêts', menu: 'Menu', madeIn: 'Créé à Zurich', dataCredit: 'Données de l’OFS et des hautes écoles suisses' },
   callback: { reading: (s: string) => `Lecture de ${s}`, failed: (s: string) => `Impossible de lire ${s}`, finishing: 'Connexion en cours', local: 'Cette étape se déroule dans ton navigateur. Aucune donnée ne nous est envoyée.', back: 'Retour', unknown: 'Service inconnu.', generic: 'Une erreur est survenue.' },
   unlocked: { working: 'Déblocage du rapport complet…', failed: 'Une erreur est survenue', charged: 'Si tu as été débité, réponds au reçu Stripe pour que nous puissions régler le problème.' },
 } satisfies DeepPartial<Dict>)
@@ -2224,7 +2108,7 @@ const itCH = mergeDeep(en, {
         tag: 'Nel report completo',
         title: 'La tua prima area e tutti i corsi adatti',
         text: 'Il report ordina i corsi delle scuole universitarie svizzere secondo il tuo profilo e spiega ogni corrispondenza.',
-        points: ['La tua area migliore con tutte le prove e i tuoi 5 corsi migliori', 'Per ogni corso: tasse, durata, lingua e ammissione (maturità liceale, maturità professionale, passerella), con link alla pagina ufficiale', 'Università, Politecnici, SUP e ASP a confronto, più Francia, Regno Unito, Stati Uniti e altri 60 Paesi', 'Filtri per luogo, livello e Paese, ricerca ed export CSV'],
+        points: ['La tua area migliore con tutte le prove e i tuoi 5 corsi migliori', 'Per ogni corso: tasse, durata, lingua e ammissione (maturità liceale, maturità professionale, passerella), con link alla pagina ufficiale', 'Università, Politecnici, SUP e ASP a confronto', 'Filtri per luogo e livello, ricerca ed export CSV'],
       },
       {
         tag: 'Nel report completo · IA',
@@ -2260,7 +2144,7 @@ const itCH = mergeDeep(en, {
     privacyBody: 'L’analisi avviene nel browser. Gli accessi sono in sola lettura e i token non passano dal nostro server. I file vengono decompressi sul tuo dispositivo. I riepiloghi e gli export YouTube letti restano nel browser, eliminabili con un clic. Per cercare i corsi inviamo le aree principali, i temi ponderati e i filtri. Le analisi IA facoltative inviano titoli o dati del profilo a Infomaniak solo con il tuo consenso esplicito.',
     privacyPoints: ['Il questionario completo e i risultati IA restano nel browser', 'Nessun cookie di tracciamento', 'Accesso in sola lettura, revocabile in qualsiasi momento', 'Gli import YouTube restano sul dispositivo per l’IA facoltativa', 'Il funzionamento del modello è documentato'],
     freeList: ['Le tue aree dalla seconda posizione in poi, con le motivazioni', 'Alternative da altri ambiti', 'Il tuo profilo di interessi: le attività e le materie che preferisci', 'Numero e sede dei corsi compatibili'],
-    fullList: ['La tua prima area e il corso più adatto', 'Tutti i corsi ordinati per te, con confronto facoltativo tramite IA', 'Tasse e requisiti di ammissione', 'Stipendi e dati di ammissione quando disponibili', 'Università di riferimento in oltre 60 Paesi', 'Filtri, ricerca, export CSV e nuovi corsi segnalati'],
+    fullList: ['La tua prima area e il corso più adatto', 'Tutti i corsi ordinati per te, con confronto facoltativo tramite IA', 'Tasse e requisiti di ammissione', 'Stipendi e dati di ammissione quando disponibili', 'Ricerca nelle scuole universitarie svizzere', 'Filtri, ricerca, export CSV e nuovi corsi segnalati'],
     faq: [
       ['Cosa studiare se non ne ho idea?', 'Parti dai tuoi interessi, non dai nomi delle professioni. Il questionario chiede 45 attività e le tue 14 materie scolastiche e poi mostra le aree di studio adatte a te. Con questa lista guarda i piani di studio, partecipa alle giornate informative e parla con chi studia già in quell’ambito.'],
       ['Il test di orientamento è gratuito?', 'Sì. Il questionario e le aree di studio adatte a te sono gratuiti e senza account. A pagamento c’è solo il report completo, una volta sola.'],
@@ -2291,7 +2175,7 @@ const itCH = mergeDeep(en, {
     step2: 'Aggiungi i tuoi dati (facoltativo)', step2sub: '«Le mie attività» contiene la tua cronologia YouTube. Mostra interessi che il questionario non coglie. Le attività recenti contano di più.',
     dataOptionalTitle: 'Vuoi includere la tua attività online?', dataOptionalNote: 'Le tue risposte al questionario bastano per ottenere il risultato. Se vuoi, puoi importare ora o in seguito la cronologia dei video guardati su YouTube, le tue ricerche su Google o i post che hai salvato su Instagram.', dataOptionalCta: 'Mostra le fonti disponibili',
     skipData: 'Continua senza dati',
-    step3: 'Dove e cosa studiare', step3sub: 'Queste scelte filtrano i corsi e mostrano le tasse applicabili.',
+    step3: 'Le tue preferenze di studio', step3sub: 'Queste scelte filtrano i corsi e mostrano le tasse applicabili.',
     best: 'Consigliato', remove: 'Rimuovi', refresh: 'Aggiorna', optional: 'facoltativo', add: 'Aggiungi',
     googleTitle: 'Google Le mie attività',
     optionalSources: 'Aggiungi altre fonti',
@@ -2479,7 +2363,7 @@ const itCH = mergeDeep(en, {
         reasonsTitle: 'Spiegazione di Infomaniak',
       },
     },
-    topEmpty: 'Nessun corso nei nostri dati corrisponde ai filtri. Prova altri Paesi o titoli.',
+    topEmpty: 'Nessun corso nei nostri dati corrisponde ai filtri. Prova un altro livello di studio.',
     topError: 'Non è stato possibile caricare i corsi.',
     topRetry: 'Riprova',
     title: 'Dove studiare quest’area', sub: (where: string, level: string) => `Corsi reali nelle tue aree principali${where}, ${level}.`,
@@ -2488,7 +2372,7 @@ const itCH = mergeDeep(en, {
     demo: 'Dati dimostrativi: è mostrato un piccolo campione in attesa del prossimo aggiornamento mensile.',
     matchCount: 'corsi corrispondono alle tue aree e ai filtri', freeTop: (n: number, withoutFirst: boolean) => (withoutFirst ? `I tuoi ${n} corsi migliori senza il N. 1, gratis:` : `Le tue prime ${n} opzioni, gratis:`), loading: 'Ricerca dei corsi…',
     boxTitle: 'Ottieni il report completo', boxSub: 'La tua area principale e tutti i corsi corrispondenti al tuo profilo.',
-    boxList: (n: string) => ['La tua area principale con le prove', n ? `Tutti i ${n} corsi corrispondenti` : `Tutti i corsi corrispondenti`, 'Tasse applicabili alla tua cittadinanza', 'Stipendi, debiti e ammissioni quando disponibili', 'Università di riferimento in oltre 60 altri Paesi', 'Filtri, ricerca ed esportazione CSV', 'Nuovi corsi segnalati ogni mese'],
+    boxList: (n: string) => ['La tua area principale con le prove', n ? `Tutti i ${n} corsi corrispondenti` : `Tutti i corsi corrispondenti`, 'Tasse applicabili alla tua cittadinanza', 'Stipendi, debiti e ammissioni quando disponibili', 'Ricerca nelle scuole universitarie svizzere', 'Filtri, ricerca ed esportazione CSV', 'Nuovi corsi segnalati ogni mese'],
     paymentsOff: 'I pagamenti non sono ancora configurati in questa versione.', unlockFree: 'Sblocca (gratis qui)', unlock: (p: string) => `Acquista · ${p}`,
     minors: 'Hai meno di 18 anni? Acquista solo con il consenso dei tuoi genitori.', opening: 'Apertura del pagamento…', boxNote: 'Acquisto una tantum · valido 12 mesi. Link di accesso via email dopo il pagamento.', payTwint: ['Paga con', 'o con carta'],
     row: { field: 'Area', fieldRank: (n: number) => `N. ${n}`, level: 'Livello', duration: 'Durata', yrs: 'anni', fee: 'Tasse/anno', feeSemester: 'Tasse/semestre', feeTotal: 'Costo totale', free: 'Gratis', approx: ' (ca.)', seePage: 'Vedi la pagina del corso', openPage: 'Apri la pagina del corso', earnings: (y: number) => `Stipendio ${y} anno dopo la laurea`, debt: 'Debito mediano', admission: 'Tasso di ammissione', places: 'Posti', students: 'Studenti', language: 'Lingua', entry: 'Ammissione', isNew: 'Nuovo', matchTip: 'Quanto questo corso corrisponde alle tue aree' },
@@ -2542,12 +2426,12 @@ const itCH = mergeDeep(en, {
     how: 'Come funziona', howDesc: `Il modello di ${CH_FR_IT_NAME}: le fonti analizzate, la valutazione degli interessi e i limiti dei risultati.`,
     privacy: 'Informativa sulla privacy', terms: 'Condizioni', connecting: 'Connessione…', unlocked: 'Report sbloccato', imprint: 'Note legali',
   },
-  misc: { language: 'Lingua', start: 'Inizia', home: (n: string) => `Home ${n}`, couldNotUnlock: 'Impossibile sbloccare il report.', profileLabel: 'Profilo degli interessi', menu: 'Menu', madeIn: 'Realizzato a Zurigo', dataCredit: 'Dati: UST, College Scorecard, Discover Uni, Parcoursup, DUO, DBH, Opintopolku, CRICOS, 대학알리미, OpenAlex' },
+  misc: { language: 'Lingua', start: 'Inizia', home: (n: string) => `Home ${n}`, couldNotUnlock: 'Impossibile sbloccare il report.', profileLabel: 'Profilo degli interessi', menu: 'Menu', madeIn: 'Realizzato a Zurigo', dataCredit: 'Dati dell’UST e delle scuole universitarie svizzere' },
   callback: { reading: (s: string) => `Lettura di ${s}`, failed: (s: string) => `Impossibile leggere ${s}`, finishing: 'Accesso in corso', local: 'Questa operazione avviene nel browser. Non inviamo dati ai nostri server.', back: 'Indietro', unknown: 'Servizio sconosciuto.', generic: 'Si è verificato un errore.' },
   unlocked: { working: 'Sblocco del report completo…', failed: 'Si è verificato un errore', charged: 'Se hai ricevuto un addebito, rispondi alla ricevuta Stripe e risolveremo il problema.' },
 } satisfies DeepPartial<Dict>)
 
-export const DICTS: Record<Locale, Dict> = { en, 'de-CH': deCH, 'de-DE': deDE, 'de-AT': deAT, 'fr-CH': frCH, 'it-CH': itCH }
+export const DICTS: Record<Locale, Dict> = { en, 'de-CH': deCH, 'de-DE': deCH, 'de-AT': deCH, 'fr-CH': frCH, 'it-CH': itCH }
 
 export function dict(locale: Locale): Dict {
   return DICTS[locale]

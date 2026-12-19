@@ -15,14 +15,14 @@ import { profileKeyOf, type ProgrammeChange } from '@/lib/engine/programme-chang
 import type { UserTopic } from '@/lib/engine/topics.ts'
 import { reasonText } from '@/lib/site/explain.ts'
 import { Contributions } from './contributions.tsx'
-import { COUNTRIES, flag } from '@/lib/countries.ts'
-import type { Level, ResearchInstitution } from '@/lib/programmes.ts'
+import { flag } from '@/lib/countries.ts'
+import type { Level } from '@/lib/programmes.ts'
 import type { RankResult, RankedProgramme } from '@/lib/server/rank.ts'
 import { catalogueText } from '@/lib/site/catalogue-text.ts'
 import { TYPE_LABEL, TYPE_STYLE, admissionText, typeLabel, typeShort } from '@/lib/institutions.ts'
 import type { InstType } from '@/lib/institutions.ts'
 import { CONTACT, withBase } from '@/lib/site.ts'
-import { formatPrice, priceForSite } from '@/lib/pricing.ts'
+import { formatPrice, REPORT_PRICE } from '@/lib/pricing.ts'
 import { countryLabel, fieldName, fmtMoney, fmtNumber, levelLabel, riasecLabel, subjectLabel, valueLabel } from '@/lib/site/labels.ts'
 import { FACTS_COUNTRIES, PERSONAL_REQUEST, shownScore, orderByNumber, orderedFieldIds, programmeFieldMatch, type LocalFit, type LocalProfile, type PersonalFit, type ProgrammeFacts } from '@/lib/engine/programme-fit.ts'
 import { AiBlock, OwnDataPanel, PERSONAL_POOL, useFitScores, useReadings, type OwnStatus, type PersonalStatus } from './readings.tsx'
@@ -43,17 +43,6 @@ interface Teaser {
   facets: RankResult['facets']
   sample: boolean
   updated?: string
-}
-
-/** «in der Schweiz», «in den USA»: German needs the article. */
-const DE_DATIVE: Record<string, string> = {
-  CH: 'der Schweiz',
-  US: 'den USA',
-  NL: 'den Niederlanden',
-  TR: 'der Türkei',
-  SK: 'der Slowakei',
-  AE: 'den Vereinigten Arabischen Emiraten',
-  PH: 'den Philippinen',
 }
 
 
@@ -404,12 +393,7 @@ export function Programmes({ results, prefs, topics = [], hideFirst = true, shar
     return () => controller.abort()
   }, [teaserKey])
 
-  const noDataCountries = prefs.countries.filter((c) => !COUNTRIES[c]?.programmeData)
-  const where = prefs.countries.length
-    ? prefs.countries.length > 4
-      ? t.programmes.inCountries(prefs.countries.length)
-      : t.programmes.inList(prefs.countries.map((c) => (locale.startsWith('de-') ? (DE_DATIVE[c] ?? countryLabel(c, intl)) : countryLabel(c, intl))))
-    : t.programmes.anywhere
+  const where = locale === 'fr-CH' ? ' en Suisse' : locale === 'it-CH' ? ' in Svizzera' : ' in der Schweiz'
 
   return (
     <ResultsContext.Provider value={results}>
@@ -430,7 +414,6 @@ export function Programmes({ results, prefs, topics = [], hideFirst = true, shar
           <Locked teaser={teaser} config={config} hideFirst={hideFirst} onUnlocked={setToken} />
         )}
 
-        {noDataCountries.length > 0 && <Research token={token} fields={fields.map((f) => f.id)} countries={noDataCountries} />}
       </section>
      </TopicsContext.Provider>
     </ResultsContext.Provider>
@@ -461,12 +444,12 @@ function Locked({ teaser, config, hideFirst, onUnlocked }: { teaser: Teaser | nu
       setBusy(false)
     }
   }
-  const price = formatPrice(config?.price ?? priceForSite(site), intl)
+  const price = formatPrice(config?.price ?? REPORT_PRICE, intl)
 
   async function checkout() {
     setBusy(true)
     setError('')
-    measureCheckout(config?.price ?? priceForSite(site))
+    measureCheckout(config?.price ?? REPORT_PRICE)
     try {
       const query = new URLSearchParams({ site, back: base, locale, o: window.location.origin })
       const participant = paywallParticipant(site, config?.consent)
@@ -941,13 +924,12 @@ function Explorer({
   valueFiltered?: boolean
 }) {
   const { t, locale, intl, conf, site } = useSite()
-  const [country, setCountry] = useState('')
   const [level, setLevel] = useState<Level | 'any'>('any')
   const [sort, setSort] = useState<'match' | 'cost' | 'earnings' | 'new'>('match')
   const [q, setQ] = useState('')
   const [city, setCity] = useState('')
   const [page, setPage] = useState(0)
-  const queryKey = JSON.stringify([token, fields, prefs, topics, country, level, sort, q, city, sort === 'match' ? 0 : page])
+  const queryKey = JSON.stringify([token, fields, prefs, topics, level, sort, q, city, sort === 'match' ? 0 : page])
   const [reply, setReply] = useState<{ key: string; data: RankResult | null } | null>(null)
   const data = reply?.key === queryKey ? reply.data : null
   const results = useContext(ResultsContext)
@@ -976,12 +958,12 @@ function Explorer({
   }, [data, byMatch, scoreOf, ownMap, hasScores, analysis])
   const pageItems = byMatch ? ordered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE) : ordered
   useProgrammeImpressions(shared || !byMatch || data?.sample || readings.status === 'loading' || analysis === undefined ? null : results, 'explorer', pageItems, page * PAGE_SIZE, token,
-    valueFiltered || narrowingPrefs(prefs) || !!country || level !== 'any' || !!q || !!city)
+    valueFiltered || narrowingPrefs(prefs) || level !== 'any' || !!q || !!city)
   const [loading, setLoading] = useState(false)
 
   const query = useCallback(
     async (extra: Record<string, unknown> = {}) => {
-      const base = { fields, prefs, topics, country: country || undefined, level, sort: listSort, q: q || undefined, city: city || undefined }
+      const base = { fields, prefs, topics, level, sort: listSort, q: q || undefined, city: city || undefined }
       if (byMatch) {
         const all = await allProgrammes({ ...base, ...extra }, token)
         if (all === 'locked') {
@@ -1001,7 +983,7 @@ function Explorer({
       }
       return (await res.json()) as RankResult
     },
-    [token, fields, prefs, topics, country, level, listSort, q, city, byMatch, serverPage, onInvalid],
+    [token, fields, prefs, topics, level, listSort, q, city, byMatch, serverPage, onInvalid],
   )
 
   useEffect(() => {
@@ -1023,7 +1005,7 @@ function Explorer({
   }, [query, queryKey])
 
   async function exportCsv() {
-    const all = await allProgrammes({ fields, prefs, topics, country: country || undefined, level, sort, q: q || undefined, city: city || undefined }, token)
+    const all = await allProgrammes({ fields, prefs, topics, level, sort, q: q || undefined, city: city || undefined }, token)
     if (all === 'locked') { onInvalid(); return }
     const cols = ['match', 'name', 'institution', 'country', 'city', 'level', 'field', 'tuition_per_year', 'currency', 'earnings', 'admission_rate', 'url']
     const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`
@@ -1062,14 +1044,6 @@ function Explorer({
           aria-label={t.programmes.cityPlaceholder}
           className="input w-44 min-w-[9rem]"
         />
-        <select value={country} onChange={(e) => (setCountry(e.target.value), setPage(0))} className="input w-auto">
-          <option value="">{t.programmes.allCountries}</option>
-          {Object.entries(reply?.data?.facets.countries ?? {}).map(([cc, n]) => (
-            <option key={cc} value={cc}>
-              {countryLabel(cc, intl)} ({n})
-            </option>
-          ))}
-        </select>
         <select value={level} onChange={(e) => (setLevel(e.target.value as Level | 'any'), setPage(0))} className="input w-auto">
           <option value="any">{t.programmes.allLevels}</option>
           {Object.entries(reply?.data?.facets.levels ?? {}).map(([l, n]) => (
@@ -1147,104 +1121,4 @@ export function useLocalProfile(given?: Results | null, topics?: Record<string, 
     for (const [k, v] of Object.entries(answers.subjects ?? {})) if (v?.enjoy) enjoy[k] = v.enjoy
     return { riasec: [...results.riasec.profile], enjoy, topics }
   }, [results, answers, topics])
-}
-
-interface ResearchResponse {
-  paid: boolean
-  byCountry: Record<string, { research: Record<string, Array<Partial<ResearchInstitution>>>; directory: number; universities?: Array<{ name: string; url?: string; domain?: string }> }>
-}
-
-function Research({ token, fields, countries }: { token: string | null; fields: string[]; countries: string[] }) {
-  const { t, locale, intl } = useSite()
-  const [data, setData] = useState<ResearchResponse | null>(null)
-  useEffect(() => {
-    fetch(withBase('/api/research'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      body: JSON.stringify({ fields, countries }),
-    })
-      .then((res) => res.json())
-      .then(setData)
-      .catch(() => {})
-  }, [token, fields, countries])
-
-  if (!data?.byCountry) return null
-  return (
-    <div className="mt-16">
-      <h3 className="font-display text-3xl">{t.programmes.researchTitle}</h3>
-      <p className="mt-2 max-w-3xl text-sm text-muted">{t.programmes.researchSub}</p>
-      <div className="mt-7 grid gap-5 md:grid-cols-2">
-        {Object.entries(data.byCountry).map(([cc, c]) => (
-          <div key={cc} className="card-sm p-5">
-            <div className="flex items-baseline justify-between gap-2">
-              <h4 className="font-display text-xl">
-                {flag(cc)} {countryLabel(cc, intl)}
-              </h4>
-              <span className="text-xs font-semibold text-muted">{t.programmes.universities(c.directory)}</span>
-            </div>
-            {COUNTRIES[cc]?.typicalTuition && (
-              <p className="mt-1 text-xs text-muted">
-                {t.programmes.typical}: {COUNTRIES[cc].typicalTuition}
-              </p>
-            )}
-            {Object.keys(c.research).length === 0 && <p className="mt-3 text-sm text-muted">{t.programmes.noResearch}</p>}
-            {Object.entries(c.research).map(([fid, list]) => (
-              <div key={fid} className="mt-3">
-                <div className="text-xs font-bold uppercase tracking-wider text-muted">
-                  {fieldName(fid, locale)}
-                </div>
-                {data.paid ? (
-                  <ol className="mt-1 grid gap-1 text-sm">
-                    {list.slice(0, 6).map((i) => (
-                      <li key={i.id} className="flex items-center justify-between gap-2">
-                        <span className="truncate">
-                          {i.url ? (
-                            <a href={i.url} target="_blank" rel="noreferrer" className="hover:text-accent">
-                              {i.name}
-                            </a>
-                          ) : (
-                            i.name
-                          )}
-                          {i.city && <span className="text-muted"> · {i.city}</span>}
-                        </span>
-                        <span className="bar h-2 w-16 shrink-0">
-                          <span className="bg-accent" style={{ width: `${Math.round((i.strength ?? 0) * 100)}%` }} />
-                        </span>
-                      </li>
-                    ))}
-                  </ol>
-                ) : (
-                  <p className="mt-1 text-sm text-muted">🔒 {t.programmes.ranked(list.length)}</p>
-                )}
-              </div>
-            ))}
-            {data.paid && c.universities && c.universities.length > 0 && (
-              <details className="mt-4 text-sm">
-                <summary className="cursor-pointer font-semibold text-accent">{t.programmes.allUnis(c.universities.length)}</summary>
-                <ul className="mt-2 max-h-64 overflow-y-auto pr-1">
-                  {c.universities.map((u) => (
-                    <li key={u.name} className="flex justify-between gap-2 py-0.5">
-                      <a href={u.url} target="_blank" rel="noreferrer" className="truncate hover:text-accent">
-                        {u.name}
-                      </a>
-                      {u.domain && (
-                        <a
-                          className="shrink-0 text-xs text-muted hover:text-ink"
-                          target="_blank"
-                          rel="noreferrer"
-                          href={`https://www.google.com/search?q=${encodeURIComponent(`site:${u.domain} ${fields.map((f) => fieldName(f, locale)).slice(0, 2).join(' OR ')}`)}`}
-                        >
-                          {t.programmes.searchProgrammes}
-                        </a>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
-  )
 }

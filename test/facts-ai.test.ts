@@ -30,9 +30,6 @@ test('public facts use the existing Anthropic key, structured output and no auto
   assert.equal(calls, 1)
   const personal = readFileSync(new URL('../lib/infomaniak.ts', import.meta.url), 'utf8')
   assert.doesNotMatch(personal, /ANTHROPIC_API_KEY|api\.anthropic\.com/)
-  const workflow = readFileSync(new URL('../.github/workflows/wsis-fakten.yml', import.meta.url), 'utf8')
-  assert.match(workflow, /secrets\.ANTHROPIC_API_KEY/)
-  assert.doesNotMatch(workflow, /secrets\.INFOMANIAK/)
 })
 
 test('facts transport failures neither leak response bodies nor fall back to another provider', async () => {

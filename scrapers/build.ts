@@ -21,26 +21,16 @@ import { FIELDS } from '../lib/taxonomy/fields.ts'
 import { FIXTURES, OUT, ROOT, fetchRetry, log, readJson, writeJson } from './lib/common.ts'
 import type { ScrapeOutput } from './lib/common.ts'
 import { preserveInstitutions } from './lib/completeness.ts'
-import { parseSchools } from './us-scorecard.ts'
-import type { RawSchool } from './us-scorecard.ts'
-import { parseRecords } from './fr-parcoursup.ts'
-import { parseCourses } from './uk-discoveruni.ts'
-import type { UkCourse } from './uk-discoveruni.ts'
-import { rankInstitutions } from './global-openalex.ts'
-import type { RawInstitution } from './global-openalex.ts'
-import { buildDirectory } from './global-directory.ts'
+import { rankInstitutions } from './ch-openalex.ts'
+import type { RawInstitution } from './ch-openalex.ts'
+import { buildDirectory } from './ch-directory.ts'
 import { parseRows as parseChRows } from './ch-bfs.ts'
 import { parseSpDetails } from './ch-studyprogrammes.ts'
 import { toProgramme as toContinuingProgramme } from './ch-weiterbildung.ts'
 import type { Offer } from './ch-weiterbildung.ts'
 import { findChInstitution } from '../lib/ch-institutions.ts'
 import type { SpDetails } from './ch-studyprogrammes.ts'
-import { parseAngebot } from './de-studiensuche.ts'
-import type { RawAngebot } from './de-studiensuche.ts'
-import { parseItem as parseAtItem } from './at-hochschulen.ts'
-import type { ListItem as AtListItem } from './at-hochschulen.ts'
-import { parseDepartments as parseKrDepartments, parseSchools as parseKrSchools } from './kr-academyinfo.ts'
-import type { DirectoryEntry, RawUniversity } from './global-directory.ts'
+import type { DirectoryEntry, RawUniversity } from './ch-directory.ts'
 import { chSalaryFor, chSalaryValue } from '../lib/ch-salary.ts'
 import type { ChSalaryTable } from '../lib/ch-salary.ts'
 
@@ -50,35 +40,12 @@ import type { ChSalaryTable } from '../lib/ch-salary.ts'
  * in the demo data) until the publisher agrees in writing. To add one back,
  * move it to PROGRAMME_SOURCES and restore its workflow step and SOURCES entry.
  */
-export const PERMISSION_PENDING = ['ch-studyprogrammes', 'de-studiensuche']
+export const PERMISSION_PENDING = ['ch-studyprogrammes']
 
 /** Programme sources with an open licence (or written permission). */
-const PROGRAMME_SOURCES = ['us-college-scorecard', 'uk-discover-uni', 'fr-parcoursup', 'ch-bfs', 'ch-hochschulen', 'ch-weiterbildung', 'at-studienwahl', 'kr-academyinfo', 'au-cricos', 'fi-opintopolku', 'nl-duo', 'no-dbh']
+const PROGRAMME_SOURCES = ['ch-bfs', 'ch-hochschulen', 'ch-weiterbildung']
 
 const SOURCES: Array<Omit<SourceStatus, 'ok' | 'count' | 'fetchedAt' | 'error'>> = [
-  {
-    id: 'us-college-scorecard',
-    name: 'College Scorecard (U.S. Department of Education)',
-    countries: ['US'],
-    url: 'https://collegescorecard.ed.gov/data/',
-    licence: 'Public domain',
-  },
-  {
-    id: 'uk-discover-uni',
-    name: 'Discover Uni (Office for Students)',
-    countries: ['GB'],
-    url: 'https://discoveruni.gov.uk/',
-    licence: 'CC BY 4.0',
-    licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
-  },
-  {
-    id: 'fr-parcoursup',
-    name: 'Parcoursup open data (Ministère de l’Enseignement supérieur)',
-    countries: ['FR'],
-    url: 'https://data.enseignementsup-recherche.gouv.fr/',
-    licence: 'Licence Ouverte 2.0',
-    licenceUrl: 'https://www.etalab.gouv.fr/licence-ouverte-open-licence/',
-  },
   {
     id: 'ch-bfs-salaries',
     name: 'Erwerbseinkommen ein Jahr nach Studienabschluss (Bundesamt für Statistik, EHA)',
@@ -110,57 +77,9 @@ const SOURCES: Array<Omit<SourceStatus, 'ok' | 'count' | 'fetchedAt' | 'error'>>
     licence: 'Fakten von den Websites der Hochschulen, je mit Link',
   },
   {
-    id: 'at-studienwahl',
-    name: 'Studiengänge (BMFWF, studienwahl.at, data.gv.at); JKU Linz, Universität Graz und Universität Innsbruck von ihren Websites, mit Zustimmung',
-    countries: ['AT'],
-    url: 'https://www.studienwahl.at/',
-    licence: 'CC BY 4.0',
-    licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
-  },
-  {
-    id: 'kr-academyinfo',
-    name: 'Korea Higher Education Information, 대학알리미 (Ministry of Education, KCUE)',
-    countries: ['KR'],
-    url: 'https://www.academyinfo.go.kr/',
-    licence: 'Free use, no restrictions (이용허락범위 제한 없음, Ministry of Education on data.go.kr)',
-    licenceUrl: 'https://www.data.go.kr/data/15139338/fileData.do',
-  },
-  {
-    id: 'au-cricos',
-    name: 'CRICOS (Australian Government Department of Education)',
-    countries: ['AU'],
-    url: 'https://data.gov.au/data/dataset/cricos',
-    licence: 'CC BY 2.5 AU',
-    licenceUrl: 'https://creativecommons.org/licenses/by/2.5/au/',
-  },
-  {
-    id: 'fi-opintopolku',
-    name: 'Opintopolku / Studyinfo.fi (Finnish National Agency for Education)',
-    countries: ['FI'],
-    url: 'https://opintopolku.fi/',
-    licence: 'CC BY 4.0',
-    licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
-  },
-  {
-    id: 'nl-duo',
-    name: 'DUO HO Opleidingsoverzicht (Dienst Uitvoering Onderwijs)',
-    countries: ['NL'],
-    url: 'https://onderwijsdata.duo.nl/dataset/ho-opleidingsoverzicht',
-    licence: 'CC BY',
-    licenceUrl: 'https://onderwijsdata.duo.nl/dataset/ho-opleidingsoverzicht',
-  },
-  {
-    id: 'no-dbh',
-    name: 'DBH, Database for statistikk om høgre utdanning (HK-dir)',
-    countries: ['NO'],
-    url: 'https://dbh.hkdir.no/',
-    licence: 'NLOD 2.0',
-    licenceUrl: 'https://data.norge.no/nlod/en/2.0',
-  },
-  {
     id: 'global-openalex',
     name: 'OpenAlex institution research profiles',
-    countries: ['*'],
+    countries: ['CH'],
     url: 'https://openalex.org/',
     licence: 'CC0',
     licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
@@ -168,7 +87,7 @@ const SOURCES: Array<Omit<SourceStatus, 'ok' | 'count' | 'fetchedAt' | 'error'>>
   {
     id: 'global-directory',
     name: 'University Domains List (Hipo)',
-    countries: ['*'],
+    countries: ['CH'],
     url: 'https://github.com/Hipo/university-domains-list',
     licence: 'MIT',
     licenceUrl: 'https://github.com/Hipo/university-domains-list/blob/master/LICENSE',
@@ -176,14 +95,14 @@ const SOURCES: Array<Omit<SourceStatus, 'ok' | 'count' | 'fetchedAt' | 'error'>>
 ]
 
 /** EUR per unit; fallback when the ECB feed can't be reached. */
-const FX_FALLBACK: Record<string, number> = { EUR: 1, USD: 0.92, GBP: 1.17, CHF: 1.06, SEK: 0.087, DKK: 0.134, NOK: 0.086, PLN: 0.23, CZK: 0.04, HUF: 0.0025, CAD: 0.67, AUD: 0.6, JPY: 0.0061, KRW: 0.00064 }
+const FX_FALLBACK: Record<string, number> = { EUR: 1, CHF: 1.06 }
 
 async function fetchFx(): Promise<Record<string, number>> {
   try {
     const xml = await (await fetchRetry('https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml', {}, 2)).text()
     const fx: Record<string, number> = { EUR: 1 }
     for (const m of xml.matchAll(/currency='([A-Z]{3})' rate='([\d.]+)'/g)) fx[m[1]] = Math.round((1 / Number(m[2])) * 1e6) / 1e6
-    if (fx.USD) return fx
+    if (fx.CHF) return { EUR: 1, CHF: fx.CHF }
   } catch (e) {
     log(`FX: ECB unavailable (${(e as Error).message}), using fallback rates`)
   }
@@ -210,12 +129,12 @@ function readOutputs(): Inputs {
       status.set(id, { ok: o.programmes.length > 0 && !warning, count: o.programmes.length, fetchedAt: o.fetchedAt, ...(warning ? { error: warning } : {}) })
     } else status.set(id, { ok: false, count: 0, error: 'scraper did not produce output' })
   }
-  const r = readJson<{ fetchedAt: string; institutions: number; byField: Inputs['research'] }>(join(OUT, 'global-openalex.json'))
+  const r = readJson<{ fetchedAt: string; institutions: number; byField: Inputs['research'] }>(join(OUT, 'ch-openalex.json'))
   status.set('global-openalex', r ? { ok: true, count: r.institutions, fetchedAt: r.fetchedAt } : { ok: false, count: 0, error: 'no output' })
-  const d = readJson<{ fetchedAt: string; byCountry: Inputs['directory'] }>(join(OUT, 'global-directory.json'))
+  const d = readJson<{ fetchedAt: string; byCountry: Inputs['directory'] }>(join(OUT, 'ch-directory.json'))
   status.set(
     'global-directory',
-    d ? { ok: true, count: Object.values(d.byCountry ?? {}).reduce((s, l) => s + l.length, 0), fetchedAt: d.fetchedAt } : { ok: false, count: 0, error: 'no output' },
+    d ? { ok: true, count: d.byCountry?.CH?.length ?? 0, fetchedAt: d.fetchedAt } : { ok: false, count: 0, error: 'no output' },
   )
   const chSalaries = readJson<ChSalaryTable>(join(OUT, 'ch-salaries.json'))
   status.set(
@@ -228,27 +147,12 @@ function readOutputs(): Inputs {
 function readFixtures(): Inputs {
   const at = '2026-01-01T00:00:00.000Z'
   const status = new Map<string, Partial<SourceStatus>>()
-  const us = parseSchools(readJson<{ results: RawSchool[] }>(join(FIXTURES, 'us-scorecard.json'))!.results, at)
-  const fr = parseRecords(readJson<Array<Record<string, unknown>>>(join(FIXTURES, 'fr-parcoursup.json'))!, at).programmes
-  const ukFixture = readJson<{ websites: Record<string, string>; courses: UkCourse[] }>(join(FIXTURES, 'uk-discoveruni.json'))!
-  const uk = parseCourses(ukFixture.courses, at, new Map(Object.entries(ukFixture.websites))).programmes
   const chTables = readJson<{ tables: Record<string, Array<Record<string, string>>> }>(join(FIXTURES, 'ch-bfs.json'))!.tables
   const seen = new Set<string>()
   const ch = Object.values(chTables)
     .flatMap((rows) => parseChRows(rows, at).programmes)
     .filter((p) => !seen.has(p.id) && seen.add(p.id))
-  const de = readJson<RawAngebot[]>(join(FIXTURES, 'de-studiensuche.json'))!
-    .map((a) => parseAngebot(a, at))
-    .filter((p): p is Programme => !!p && !seen.has(p.id) && !!seen.add(p.id))
-  const atItems = readJson<AtListItem[]>(join(FIXTURES, 'at-studienwahl.json'))!
-    .map((it) => parseAtItem(it, at))
-    .filter((p): p is Programme => !!p)
-  const kr = readJson<{ list: string[][]; schools: string[][] }>(join(FIXTURES, 'kr-academyinfo.json'))!
-  const krItems = parseKrDepartments(kr.list, parseKrSchools(kr.schools), at).programmes
   const outputs = [
-    { source: 'us-college-scorecard', fetchedAt: at, programmes: us },
-    { source: 'uk-discover-uni', fetchedAt: at, programmes: uk },
-    { source: 'fr-parcoursup', fetchedAt: at, programmes: fr },
     {
       source: 'ch-studyprogrammes',
       fetchedAt: at,
@@ -266,16 +170,13 @@ function readFixtures(): Inputs {
         return p ? [p] : []
       }),
     },
-    { source: 'de-studiensuche', fetchedAt: at, programmes: de },
-    { source: 'at-studienwahl', fetchedAt: at, programmes: atItems },
-    { source: 'kr-academyinfo', fetchedAt: at, programmes: krItems },
   ]
   // The demo data is published too: only sources we may publish.
   const allowed = outputs.filter((o) => PROGRAMME_SOURCES.includes(o.source))
   for (const o of allowed) status.set(o.source, { ok: true, count: o.programmes.length, fetchedAt: at })
   const research = rankInstitutions(readJson<RawInstitution[]>(join(FIXTURES, 'openalex-institutions.json'))!)
   const directory = buildDirectory(readJson<RawUniversity[]>(join(FIXTURES, 'directory.json'))!)
-  status.set('global-openalex', { ok: true, count: 12, fetchedAt: at })
+  status.set('global-openalex', { ok: true, count: readJson<RawInstitution[]>(join(FIXTURES, 'openalex-institutions.json'))!.length, fetchedAt: at })
   status.set('global-directory', { ok: true, count: Object.values(directory).reduce((s, l) => s + l.length, 0), fetchedAt: at })
   const chSalaries = readJson<ChSalaryTable>(join(FIXTURES, 'ch-salaries.json'))
   status.set('ch-bfs-salaries', { ok: true, count: 20, fetchedAt: at })
@@ -349,7 +250,7 @@ function carryOver(inputs: Inputs, dir: string) {
     const research: NonNullable<Inputs['research']> = {}
     for (const f of readdirSync(join(dir, 'research'))) {
       const shard = JSON.parse(readFileSync(join(dir, 'research', f), 'utf8')) as ResearchShard
-      research[shard.field] = shard.byCountry
+      research[shard.field] = shard.byCountry.CH ? { CH: shard.byCountry.CH } : {}
     }
     inputs.research = research
     inputs.status.set('global-openalex', { ...prevMeta?.sources.find((x) => x.id === 'global-openalex'), ok: false, error: 'failed; kept data from the previous run' })
@@ -357,7 +258,7 @@ function carryOver(inputs: Inputs, dir: string) {
   }
   if (!inputs.directory && existsSync(join(dir, 'directory'))) {
     const directory: NonNullable<Inputs['directory']> = {}
-    for (const f of readdirSync(join(dir, 'directory'))) directory[f.replace('.json', '')] = JSON.parse(readFileSync(join(dir, 'directory', f), 'utf8'))
+    directory.CH = readJson<DirectoryEntry[]>(join(dir, 'directory', 'CH.json')) ?? []
     inputs.directory = directory
     inputs.status.set('global-directory', { ...prevMeta?.sources.find((x) => x.id === 'global-directory'), ok: false, error: 'failed; kept data from the previous run' })
     log('Carry-over: university directory from the previous run')
@@ -388,13 +289,6 @@ function dedupeSwiss(all: Programme[]) {
     dropped++
   }
   log(`Switzerland: ${dropped} BFS entries replaced by catalogue programmes`)
-}
-
-function median(xs: number[]): number | undefined {
-  if (!xs.length) return undefined
-  const s = [...xs].sort((a, b) => a - b)
-  const m = s.length >> 1
-  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2
 }
 
 const normName = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
@@ -452,6 +346,7 @@ async function main() {
   const all: Programme[] = []
   for (const o of inputs.outputs) {
     for (const p of o.programmes) {
+      if (p.country !== 'CH') continue
       // On the very first run nothing is "new"; mark everything as seen long ago.
       // A major split out of a known programme isn't new.
       p.firstSeen = firstSeen.get(p.id) ?? (p.parent ? firstSeen.get(p.parent) : undefined) ?? (isFirstRun ? '2000-01-01' : today)
@@ -474,8 +369,7 @@ async function main() {
     const byCountry: Record<string, number> = {}
     for (const p of list) if (!isContinuing(p.level)) byCountry[p.country] = (byCountry[p.country] ?? 0) + 1
     counts[f.id] = byCountry
-    const earnings = list.filter((p) => p.fields[0] === f.id && p.level === 'bachelor' && p.earnings?.currency === 'USD').map((p) => p.earnings!.median)
-    stats[f.id] = { programmes: list.filter((p) => !isContinuing(p.level)).length, countries: Object.keys(byCountry).length, usMedianEarnings: earnings.length >= 3 ? median(earnings) : undefined }
+    stats[f.id] = { programmes: list.filter((p) => !isContinuing(p.level)).length, countries: Object.keys(byCountry).length }
     const ch = inputs.chSalaries ? chSalaryFor(f.id, inputs.chSalaries) : inputs.carriedChSalaries?.[f.id]
     if (ch) stats[f.id].ch = ch
   }
@@ -483,11 +377,6 @@ async function main() {
     .filter(([, s]) => chSalaryValue(s.ch))
     .sort((a, b) => chSalaryValue(a[1].ch)! - chSalaryValue(b[1].ch)!)
   withChSalary.forEach(([id], i) => (stats[id].chSalaryPercentile = withChSalary.length > 1 ? Math.round((i / (withChSalary.length - 1)) * 100) / 100 : 0.5))
-  // Salary percentile among fields with US earnings data.
-  const withEarnings = Object.entries(stats)
-    .filter(([, s]) => s.usMedianEarnings)
-    .sort((a, b) => a[1].usMedianEarnings! - b[1].usMedianEarnings!)
-  withEarnings.forEach(([id], i) => (stats[id].salaryPercentile = withEarnings.length > 1 ? Math.round((i / (withEarnings.length - 1)) * 100) / 100 : 0.5))
 
   const catalogues = new Map<string, Programme[]>()
   for (const p of all) {
@@ -503,19 +392,19 @@ async function main() {
 
   if (inputs.research) {
     for (const f of FIELDS) {
-      const shard: ResearchShard = { field: f.id, updated, byCountry: inputs.research[f.id] ?? {} }
+      const shard: ResearchShard = { field: f.id, updated, byCountry: inputs.research[f.id]?.CH ? { CH: inputs.research[f.id].CH } : {} }
       writeJson(join(outDir, 'research', `${f.id}.json`), shard)
     }
   }
   if (inputs.directory) {
-    for (const [cc, list] of Object.entries(inputs.directory)) writeJson(join(outDir, 'directory', `${cc}.json`), list)
+    if (inputs.directory.CH) writeJson(join(outDir, 'directory', 'CH.json'), inputs.directory.CH)
   }
 
   const cutoff = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10)
   const degrees = all.filter((p) => !isContinuing(p.level))
   const meta: DataMeta = {
     updated,
-    sources: SOURCES.map((s) => ({ ...s, ok: false, count: 0, ...inputs.status.get(s.id) })),
+    sources: SOURCES.map((s) => ({ ...s, ok: false, count: 0, ...inputs.status.get(s.id), countries: ['CH'] })),
     fx: sample ? FX_FALLBACK : await fetchFx(),
     counts,
     totals: {

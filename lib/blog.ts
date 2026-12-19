@@ -67,7 +67,7 @@ export function mergePosts(own: Post[], published: unknown[]): Post[] {
   const seen = new Set(own.map(postKey))
   const out = [...own]
   for (const p of published) {
-    if (!isPost(p) || seen.has(postKey(p))) continue
+    if (!isPost(p) || (p.site && p.site !== 'ch') || seen.has(postKey(p))) continue
     seen.add(postKey(p))
     out.push(p)
   }

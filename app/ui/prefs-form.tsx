@@ -2,11 +2,10 @@
 
 import { useEffect, useState } from 'react'
 import { update, useAppState } from '@/lib/store.ts'
-import { COUNTRIES, REGION_GROUPS, flag } from '@/lib/countries.ts'
 import type { Preferences } from '@/lib/engine/types.ts'
-import { countryLabel, fieldName, fmtMoney } from '@/lib/site/labels.ts'
+import { fieldName, fmtMoney } from '@/lib/site/labels.ts'
 import { FIELDS } from '@/lib/taxonomy/fields.ts'
-import { SCHOOL_TYPES, TYPE_LABEL, typeLabel, type InstType } from '@/lib/institutions.ts'
+import { SCHOOL_TYPES, typeLabel, type InstType } from '@/lib/institutions.ts'
 import { useSite } from './site-context.tsx'
 
 const ORIGINS: Array<Preferences['origin']> = ['eu', 'ch', 'uk', 'us', 'other']
@@ -25,19 +24,8 @@ const roughChf = (eur: number) => {
 
 export function PrefsForm() {
   const { t, intl, site, conf } = useSite()
-  const home = conf.country
   const { prefs, summaries } = useAppState()
   const set = (p: Partial<Preferences>) => update((s) => ({ ...s, prefs: { ...s.prefs, ...p } }))
-  const toggle = (cc: string) => set({ countries: prefs.countries.includes(cc) ? prefs.countries.filter((c) => c !== cc) : [...prefs.countries, cc] })
-  const name = (cc: string) => countryLabel(cc, intl)
-  const byName = (a: string, b: string) => name(a).localeCompare(name(b), intl)
-  // The Swiss site leads with Switzerland and its neighbours.
-  const withData = Object.keys(COUNTRIES)
-    .filter((cc) => COUNTRIES[cc].programmeData)
-    .sort((a, b) => (home ? Number(b === home) - Number(a === home) : 0) || byName(a, b))
-  const others = Object.keys(COUNTRIES)
-    .filter((cc) => !COUNTRIES[cc].programmeData)
-    .sort(byName)
   const origins = site === 'ch' ? (['ch', 'eu', 'uk', 'us', 'other'] as const) : ORIGINS
   // Country names and amounts come from Intl, which differs slightly between Node and browsers;
   // the saved preferences only exist in the browser anyway.
@@ -46,7 +34,7 @@ export function PrefsForm() {
   if (!mounted) return <div className="card animate-soft h-[26rem]" aria-busy="true" />
 
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-[1fr_1.4fr]">
+    <div className="max-w-2xl">
       <div className="card grid content-start gap-5 p-6">
         {/* Continuing education (MAS, DAS, CAS) has Swiss data only: a choice of its own beside the degrees. */}
         <Field label={t.prefs.level} hint={site === 'ch' ? t.prefs.continuingHint : undefined}>
@@ -96,61 +84,6 @@ export function PrefsForm() {
         </label>
       </div>
 
-      <details className="card group min-w-0 p-6">
-        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
-          <span className="min-w-0">
-            <span className="block font-display text-xl">{t.prefs.where}</span>
-            <span className="mt-1 block text-sm text-muted">
-              {prefs.countries.length > 3
-                ? t.prefs.selectedCountries(prefs.countries.length)
-                : prefs.countries.length
-                  ? prefs.countries.map((cc) => `${flag(cc)} ${name(cc)}`).join(' · ')
-                  : t.prefs.anywhere}
-            </span>
-          </span>
-          <span className="flex items-center gap-2 text-sm font-bold text-accent">
-            {t.prefs.changeCountries}
-            <span aria-hidden="true" className="transition-transform group-open:rotate-180">⌄</span>
-          </span>
-        </summary>
-        <div className="mt-4 flex justify-end border-t border-line pt-4">
-          <button type="button" className="text-sm font-semibold text-muted hover:text-ink" onClick={() => set({ countries: [] })}>
-            {prefs.countries.length ? t.prefs.clear(prefs.countries.length) : t.prefs.anywhere}
-          </button>
-        </div>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {REGION_GROUPS.map((g) => {
-            const all = g.countries.every((c) => prefs.countries.includes(c))
-            return (
-              <button
-                key={g.id}
-                type="button"
-                aria-pressed={all}
-                onClick={() => set({ countries: all ? prefs.countries.filter((c) => !g.countries.includes(c)) : [...new Set([...prefs.countries, ...g.countries])] })}
-                className={`chip ${all ? 'on-color bg-yellow' : 'hover:bg-surface-2'}`}
-              >
-                {t.prefs.regions[g.id as keyof typeof t.prefs.regions] ?? g.label}
-              </button>
-            )
-          })}
-        </div>
-        <p className="mt-6 text-xs font-bold uppercase tracking-wider text-muted">{t.prefs.withData}</p>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {withData.map((cc) => (
-            <Chip key={cc} on={prefs.countries.includes(cc)} onClick={() => toggle(cc)}>
-              {flag(cc)} {name(cc)}
-            </Chip>
-          ))}
-        </div>
-        <p className="mt-6 text-xs font-bold uppercase tracking-wider text-muted">{t.prefs.withoutData}</p>
-        <div className="mt-2 flex max-h-56 flex-wrap gap-2 overflow-y-auto pr-1">
-          {others.map((cc) => (
-            <Chip key={cc} on={prefs.countries.includes(cc)} onClick={() => toggle(cc)}>
-              {flag(cc)} {name(cc)}
-            </Chip>
-          ))}
-        </div>
-      </details>
     </div>
   )
 }
@@ -158,12 +91,8 @@ export function PrefsForm() {
 export function InstitutionTypeSelect() {
   const { t, locale, conf } = useSite()
   const { prefs } = useAppState()
-  const countries = prefs.countries.length ? prefs.countries : conf.country ? [conf.country] : Object.keys(SCHOOL_TYPES)
-  const types = [...new Set(countries.flatMap((country) => SCHOOL_TYPES[country] ?? []))]
-  if (prefs.institutionType && Object.hasOwn(TYPE_LABEL, prefs.institutionType) && !types.includes(prefs.institutionType)) {
-    types.push(prefs.institutionType)
-  }
-  const labelCountry = countries.length === 1 ? countries[0] : undefined
+  const types = SCHOOL_TYPES.CH
+  const labelCountry = 'CH'
   const language = locale.split('-')[0] as 'de' | 'en' | 'fr' | 'it'
   return (
     <select

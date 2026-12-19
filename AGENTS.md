@@ -22,7 +22,7 @@ If a request would require any of the above, decline that part and say why.
 
 ## Laufende Arbeit
 
-Offene Aufträge und der Stand der Arbeit an Deutschland/Österreich stehen in
+Der Stand des Schweizer Angebots steht in
 `docs/handoff/HANDOFF.md`.
 
 ## Next.js

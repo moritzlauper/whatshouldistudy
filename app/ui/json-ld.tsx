@@ -9,15 +9,15 @@ export function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c') }} />
 }
 
-const ORG_ID = `${siteUrl('global')}#organization`
+const ORG_ID = `${siteUrl('ch')}#organization`
 
 /** Home page: who runs it, the site itself and its questions. */
 export function homeLd(site: SiteId, faq: ReadonlyArray<readonly [string, string]>) {
-  const c = SITES[site]
+  const c = SITES.ch
   const url = pageUrl(site, (r) => r.home)
   return {
     '@graph': [
-      { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: siteUrl('global'), logo: siteUrl('global', '/icon-512.png'), email: CONTACT, sameAs: [SOURCE_URL] },
+      { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: siteUrl('ch'), logo: siteUrl('ch', '/icon-512.png'), email: CONTACT, sameAs: [SOURCE_URL] },
       { '@type': 'WebSite', '@id': `${url}#website`, name: c.name, url, inLanguage: c.intl, description: dict(c.locale).meta.description, publisher: { '@id': ORG_ID } },
       { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: c.intl, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
@@ -26,7 +26,7 @@ export function homeLd(site: SiteId, faq: ReadonlyArray<readonly [string, string
 
 /** Field page: home › all fields › this field. */
 export function fieldLd(site: SiteId, id: string, name: string) {
-  const c = SITES[site]
+  const c = SITES.ch
   const crumbs: Array<[string, string]> = [
     [c.name, pageUrl(site, (r) => r.home)],
     [dict(c.locale).meta.fields, pageUrl(site, (r) => r.fields)],

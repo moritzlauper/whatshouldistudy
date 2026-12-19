@@ -1,12 +1,11 @@
 import { professionalText } from '@/lib/site/professional-text.ts'
 import Link from 'next/link'
-import { kit, siteHref } from '@/lib/site/kit.ts'
-import { SITES } from '@/lib/site/config.ts'
-import type { SiteId, SiteProps } from '@/lib/site/config.ts'
+import { kit } from '@/lib/site/kit.ts'
+import type { SiteProps } from '@/lib/site/config.ts'
 import { Logo, Wordmark } from './logo.tsx'
 import { SiteProvider } from './site-context.tsx'
 import { SessionBoundary } from './session-boundary.tsx'
-import { SiteFlag, Sparkle } from './shapes.tsx'
+import { Sparkle } from './shapes.tsx'
 import { GitHubMark } from './trust.tsx'
 import { ConsentLink, Measurement } from './measurement.tsx'
 import { SOURCE_URL } from '@/lib/site.ts'
@@ -21,19 +20,11 @@ import { FIELDS } from '@/lib/taxonomy/fields.ts'
 import { blogLang, postsFor } from '@/lib/blog.ts'
 import { blogText } from '@/lib/site/blog-text.ts'
 
-const ALL: SiteId[] = ['global', 'ch', 'de', 'at']
-
-/**
- * The Swiss site switches between German, French, Italian and the English
- * global site; French and Italian only exist on its own domain.
- */
-function languageOptions(site: SiteId, base: string): LangOption[] | null {
-  if (site !== 'ch') return null
-  const en: LangOption = { site: 'global', locale: 'en', code: 'EN', name: 'English' }
-  const de: LangOption = { site: 'ch', locale: 'de-CH', code: 'DE', name: 'Deutsch' }
-  if (base !== '') return [de, en]
-  return [de, { site: 'ch', locale: 'fr-CH', code: 'FR', name: 'Français' }, { site: 'ch', locale: 'it-CH', code: 'IT', name: 'Italiano' }, en]
-}
+const languages: LangOption[] = [
+  { site: 'ch', locale: 'de-CH', code: 'DE', name: 'Deutsch' },
+  { site: 'ch', locale: 'fr-CH', code: 'FR', name: 'Français' },
+  { site: 'ch', locale: 'it-CH', code: 'IT', name: 'Italiano' },
+]
 
 /** Header, footer and the client context around every page of a site. */
 export function Shell({ site, base, locale, children }: SiteProps & { children: React.ReactNode }) {
@@ -41,7 +32,6 @@ export function Shell({ site, base, locale, children }: SiteProps & { children: 
   const { t, r, conf } = k
   const o = orgsText(k.locale)
   const ct = catalogueText(k.locale)
-  const languages = languageOptions(site, base)
   const lang = blogLang(k.locale)
   // The posts in the repo decide whether the menu has a blog link; every site with a blog has some there, and so no page waits for the blog branch.
   const blog = lang && postsFor(site, lang).length ? blogText(k.locale) : null
@@ -72,7 +62,7 @@ export function Shell({ site, base, locale, children }: SiteProps & { children: 
             <Link href={r.privacy} className="hidden rounded-full px-3 py-2 hover:bg-surface-2 md:inline-block">
               {t.footer.privacy}
             </Link>
-            {languages && <LangSwitch from={{ site, base, locale: k.locale }} options={languages} label={t.misc.language} fieldIds={FIELDS.map((f) => f.id)} />}
+            <LangSwitch from={{ site, base, locale: k.locale }} options={languages} label={t.misc.language} fieldIds={FIELDS.map((f) => f.id)} />
             <StartLink start={r.start} home={r.home} startLabel={t.nav.start} backLabel={t.nav.back} />
           </nav>
         </div>
@@ -87,15 +77,6 @@ export function Shell({ site, base, locale, children }: SiteProps & { children: 
               <span className="font-display text-xl">{conf.name}</span>
             </div>
             <p className="mt-4 max-w-xs opacity-75">{t.footer.about}</p>
-            <p className="mt-6 text-xs font-bold uppercase tracking-wider opacity-60">{t.footer.otherSites}</p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {ALL.filter((s) => s !== site).map((s) => (
-                <Link key={s} href={siteHref(k, s)} className="inline-flex items-center gap-2 rounded-full border-2 border-bg/30 px-3 py-1.5 font-semibold hover:border-bg">
-                  <SiteFlag site={s} size={18} />
-                  {t.footer.siteNames[s] ?? SITES[s].name}
-                </Link>
-              ))}
-            </div>
           </div>
           <div className="flex flex-col gap-2.5">
             <Link href={r.how} className="opacity-80 hover:opacity-100">{t.nav.how}</Link>

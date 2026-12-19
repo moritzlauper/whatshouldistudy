@@ -1,7 +1,7 @@
 'use client'
 
 import { useId } from 'react'
-import { priceForSite } from '@/lib/pricing.ts'
+import { REPORT_PRICE } from '@/lib/pricing.ts'
 import { useConfig } from './price.tsx'
 import { useSite } from './site-context.tsx'
 
@@ -32,7 +32,7 @@ export function PayWithTwint({ className = '', compact = false }: { className?: 
   const { site, t } = useSite()
   const config = useConfig(site)
   // Before the config arrives, the site price decides, so the Swiss site renders it on the server.
-  const price = config?.price ?? priceForSite(site)
+  const price = config?.price ?? REPORT_PRICE
   if ((config && config.payments !== 'stripe') || price.currency !== 'CHF') return null
   const [before, after] = t.programmes.payTwint
   if (compact) return <span className={`inline-flex items-center gap-2 ${className}`}><TwintLogo /> {after}</span>

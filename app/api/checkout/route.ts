@@ -1,8 +1,8 @@
 import { after, NextResponse } from 'next/server'
-import { priceForSite, stripeAmount } from '@/lib/pricing.ts'
+import { REPORT_PRICE, stripeAmount } from '@/lib/pricing.ts'
 import { returnTo } from '@/lib/server/origin.ts'
 import { reportPriceId } from '@/lib/server/stripe.ts'
-import { paymentMode, visitorCountry } from '@/lib/server/token.ts'
+import { paymentMode } from '@/lib/server/token.ts'
 import { SITES, isLocal } from '@/lib/site/config.ts'
 import { checkoutExperiment, countExperimentCheckout } from '@/lib/server/paywall-experiment.ts'
 import { withdrawalText } from '@/lib/site/withdrawal-text.ts'
@@ -16,7 +16,7 @@ import { withdrawalText } from '@/lib/site/withdrawal-text.ts'
  */
 export async function POST(req: Request) {
   const { site, r, abs } = returnTo(req)
-  const conf = SITES[site]
+  const conf = SITES.ch
   const unlocked = abs(r.unlocked)
   const fromLanding = new URL(req.url).searchParams.get('from') === 'landing'
   const cancel = abs(fromLanding ? `${r.home}#pricing` : `${r.results}#${r.anchors.programmes}`)
@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   // Never take money we couldn't turn into an unlock.
   if (!process.env.WSIS_TOKEN_SECRET) return NextResponse.json({ error: 'WSIS_TOKEN_SECRET is not set.' }, { status: 503 })
 
-  const price = priceForSite(site, visitorCountry(req))
+  const price = REPORT_PRICE
   const local = isLocal(site)
   const requestedLocale = new URL(req.url).searchParams.get('locale')
   const locale = site === 'ch' && ['fr-CH', 'it-CH'].includes(requestedLocale ?? '') ? requestedLocale! : conf.locale

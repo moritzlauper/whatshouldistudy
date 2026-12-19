@@ -2,7 +2,7 @@
 
 import { withBase } from '@/lib/site.ts'
 import { useEffect, useState } from 'react'
-import { formatPrice, priceForSite } from '@/lib/pricing.ts'
+import { formatPrice, REPORT_PRICE } from '@/lib/pricing.ts'
 import type { Price as PriceT } from '@/lib/pricing.ts'
 import type { ConsentRule } from '@/lib/measure.ts'
 import type { SiteId } from '@/lib/site/config.ts'
@@ -47,8 +47,8 @@ export function useConfig(site: SiteId): Config | null {
 /** «CHF 9» or «€9», using the same currency as checkout. */
 export function Price({ site }: { site: SiteId }) {
   const config = useConfig(site)
-  const conf = SITES[site]
-  const price = config?.price ?? priceForSite(site)
+  const conf = SITES.ch
+  const price = config?.price ?? REPORT_PRICE
   const formatted = formatPrice(price, conf.intl)
   return <span>{formatted}</span>
 }

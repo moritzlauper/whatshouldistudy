@@ -1,7 +1,7 @@
 import { ProfessionalNotice } from '../ui/professional-notice.tsx'
 import { CounsellingEntry } from '../ui/counselling-entry.tsx'
 import Link from 'next/link'
-import { formatPrice, priceFor } from '@/lib/pricing.ts'
+import { formatPrice, REPORT_PRICE } from '@/lib/pricing.ts'
 import { kit } from '@/lib/site/kit.ts'
 import type { SiteProps } from '@/lib/site/config.ts'
 import { pageUrl } from '@/lib/site/meta.ts'
@@ -18,7 +18,7 @@ export function TeachersView({ site, base, locale: lang }: SiteProps) {
   const { t, r, locale, intl, conf } = kit(site, base, lang)
   const tt = teachersText(locale)
   const start = pageUrl(site, (x) => x.start, locale).replace(/^https?:\/\//, '')
-  const price = formatPrice(priceFor(conf.country, conf.currency), intl)
+  const price = formatPrice(REPORT_PRICE, intl)
   const link = schoolLink(tt, conf.name, pageUrl(site, (x) => x.home, locale))
   return (
     <>

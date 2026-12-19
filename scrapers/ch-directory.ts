@@ -1,9 +1,4 @@
-/**
- * Worldwide directory of universities (Hipo university-domains-list, MIT):
- * ~10,000 institutions in ~200 countries with their websites. The fallback
- * for countries where we have neither programme data nor research profiles:
- * at least a list of universities and a direct search into their programmes.
- */
+/** Swiss institutions in the University Domains List (MIT). */
 import { join } from 'node:path'
 import { OUT, getJson, isMain, log, writeJson } from './lib/common.ts'
 
@@ -30,7 +25,7 @@ export function buildDirectory(raw: RawUniversity[]): Record<string, DirectoryEn
   const seen = new Set<string>()
   for (const u of raw) {
     const cc = u.alpha_two_code?.toUpperCase()
-    if (!cc || !u.name) continue
+    if (cc !== 'CH' || !u.name) continue
     const key = `${cc}|${u.name.toLowerCase()}`
     if (seen.has(key)) continue
     seen.add(key)
@@ -50,7 +45,7 @@ async function main() {
   const raw = await getJson<RawUniversity[]>(URL)
   const byCountry = buildDirectory(raw)
   log(`Directory: ${raw.length} universities in ${Object.keys(byCountry).length} countries`)
-  writeJson(join(OUT, 'global-directory.json'), { source: 'global-directory', fetchedAt, byCountry })
+  writeJson(join(OUT, 'ch-directory.json'), { source: 'global-directory', fetchedAt, byCountry })
 }
 
 if (isMain(import.meta.url)) {

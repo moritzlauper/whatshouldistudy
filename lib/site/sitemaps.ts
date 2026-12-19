@@ -1,8 +1,5 @@
-import { CATALOGUE_COUNTRIES, hasProgrammePages, indexesProgrammes } from '../catalogue.ts'
-import { frItHosts, siteForHost } from '../site.ts'
-import { CH_FR_IT_URL, LOCAL_SITES, SITES, isChFrIt } from './config.ts'
+import { frItHosts } from '../site.ts'
 import type { Locale, SiteId } from './config.ts'
-import { variants } from './meta.ts'
 
 /**
  * The programme pages are too many for one sitemap (Google reads at most
@@ -20,22 +17,9 @@ export interface SitemapGroup {
   country: string
 }
 
-function localesOn(site: SiteId, frIt?: boolean): Locale[] {
-  return variants()
-    .filter((v) => v.site === site && (frIt === undefined || isChFrIt(v.locale) === frIt))
-    .map((v) => v.locale)
-}
-
-const groupsFor = (site: SiteId, locales: Locale[]): SitemapGroup[] =>
-  (site === 'global' ? CATALOGUE_COUNTRIES : [SITES[site].country!]).filter((cc) => hasProgrammePages(cc) && indexesProgrammes(cc)).map((country) => ({ site, locales, country }))
-
 export function sitemapGroups(host: string): SitemapGroup[] {
   const h = host.split(':')[0].toLowerCase()
-  const own = siteForHost(h)
-  if (own === 'ch' && CH_FR_IT_URL) return groupsFor('ch', localesOn('ch', frItHosts().includes(h)))
-  if (own) return groupsFor(own, localesOn(own))
-  // Country sites without a domain of their own are part of the global one.
-  return [...groupsFor('global', ['en']), ...LOCAL_SITES.filter((s) => !SITES[s].domainUrl).flatMap((s) => groupsFor(s, localesOn(s)))]
+  return [{ site: 'ch', country: 'CH', locales: frItHosts().includes(h) ? ['fr-CH', 'it-CH'] : ['de-CH'] }]
 }
 
 /** Programmes per file, so that a file stays under URLS_PER_SITEMAP addresses in all its languages. */

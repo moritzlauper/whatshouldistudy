@@ -6,7 +6,7 @@ import { TYPE_STYLE } from '@/lib/institutions.ts'
 import type { Level } from '@/lib/programmes.ts'
 import type { Locale } from '@/lib/site/config.ts'
 
-const LOCALES: Locale[] = ['en', 'de-CH', 'de-DE', 'de-AT', 'fr-CH', 'it-CH']
+const LOCALES: Locale[] = ['de-CH', 'fr-CH', 'it-CH']
 
 /**
  * Free: search one country's programme catalogue (name, institution, place,
@@ -20,7 +20,7 @@ export async function GET(req: Request) {
   const field = s.get('field') ?? undefined
   const level = s.get('level') ?? undefined
   const type = s.get('type') ?? undefined
-  const locale = s.get('locale') ?? 'en'
+  const locale = s.get('locale') ?? 'de-CH'
   const result = await searchCatalogue({
     country,
     q: (s.get('q') ?? '').slice(0, 100),
@@ -28,7 +28,7 @@ export async function GET(req: Request) {
     institution: (s.get('institution') ?? '').slice(0, 200) || undefined,
     institutionType: type && type in TYPE_STYLE ? type : undefined,
     level: level && LEVEL_ORDER.includes(level as Level) ? (level as Level) : undefined,
-    locale: LOCALES.includes(locale as Locale) ? (locale as Locale) : 'en',
+    locale: LOCALES.includes(locale as Locale) ? (locale as Locale) : 'de-CH',
     page: Math.min(Math.max(Number(s.get('page')) || 0, 0), 400),
   })
   return NextResponse.json(result, { headers: { 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400' } })

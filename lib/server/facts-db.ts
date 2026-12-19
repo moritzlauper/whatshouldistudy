@@ -52,6 +52,7 @@ function readHash(cfg: StoreConfig, country: string): Promise<unknown> {
 }
 
 export async function countryFacts(country: string): Promise<Record<string, StoredFact> | null> {
+  if (country !== 'CH') return null
   const cfg = storeConfig()
   if (!cfg) return null
   const hit = cache.get(country)

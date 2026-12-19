@@ -18,7 +18,7 @@ const files = [
   'lib/server/personal-fit.ts', 'lib/server/content-analysis.ts', 'lib/engine/content-analysis.ts',
   'lib/infomaniak.ts', 'lib/site/dict.ts', 'lib/site/regional.ts',
 ]
-const languages: Locale[] = ['de-CH', 'de-DE', 'de-AT', 'en', 'fr-CH', 'it-CH']
+const languages: Locale[] = ['de-CH', 'fr-CH', 'it-CH']
 const manifest = {
   schema: 'wsis-validation-release-v1',
   status: 'implementation-record-not-empirical-validation',
@@ -50,4 +50,4 @@ for (const [file, value] of Object.entries(outputs)) {
     if (readFileSync(path, 'utf8') !== expected) throw new Error(`${file} is stale. Review the procedure change, update version IDs when needed, then run npm run validation:bundle.`)
   } else writeFileSync(path, expected)
 }
-console.log(process.argv.includes('--check') ? 'Validation release matches source and all six language variants.' : 'Wrote release manifest and unreviewed field template. No research data collected.')
+console.log(process.argv.includes('--check') ? 'Validation release matches source and all three Swiss language variants.' : 'Wrote release manifest and unreviewed field template. No research data collected.')

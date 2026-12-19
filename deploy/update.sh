@@ -1,5 +1,5 @@
 #!/bin/sh
-# Pulls the image GitHub Actions built from main and restarts the container when it changed.
+# Pulls the published image and restarts the container when it changed.
 # Runs from cron every five minutes (deploy/README.md). --force recreates the container anyway,
 # for example after a change to deploy/.env.production. A new image that fails the health check
 # is rolled back and skipped until a newer one arrives.
@@ -31,7 +31,7 @@ after=$(docker inspect -f '{{.Id}}' whatshouldistudy-web-1)
 
 short=$(echo "$latest" | cut -d: -f2 | cut -c1-12)
 for _ in $(seq 1 20); do
-  if curl -fs -o /dev/null -H 'Host: whatshouldistudy.com' http://127.0.0.1:3100/; then
+  if curl -fs -o /dev/null -H 'Host: wasstudieren.ch' http://127.0.0.1:3100/; then
     log "läuft mit Image $short"
     rm -f deploy/.failed-image
     docker image prune -f --filter "label=org.opencontainers.image.source=https://github.com/moritzlauper/whatshouldistudy" >/dev/null

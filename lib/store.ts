@@ -36,9 +36,9 @@ export interface State {
 
 export const DEFAULT_PREFS: Preferences = {
   level: 'bachelor',
-  countries: [],
+  countries: ['CH'],
   maxTuitionEur: 0,
-  origin: 'eu',
+  origin: 'ch',
   englishOnly: false,
 }
 
@@ -73,7 +73,7 @@ function load(): State {
         delete parsed.caseReceipts
         try { window.localStorage.setItem(KEY, JSON.stringify(parsed)) } catch { /* State stays available in memory. */ }
       }
-      current = { ...EMPTY, ...parsed, prefs: { ...defaults, ...parsed.prefs } }
+      current = { ...EMPTY, ...parsed, prefs: { ...defaults, ...parsed.prefs, countries: ['CH'] } }
     }
   } catch {
     current = EMPTY

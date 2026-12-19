@@ -45,44 +45,6 @@ export function typeShort(type: InstType, country: string | undefined): string {
 
 export const ADMISSION: Record<string, Partial<Record<InstType, Text>>> = {
   CH: CH_ADMISSION,
-  DE: {
-    uni: {
-      de: 'Abitur oder fachgebundene Hochschulreife · beruflich Qualifizierte nach Landesrecht · bei Zulassungsbeschränkung Auswahl nach Note',
-      en: 'Abitur or subject-specific entrance qualification · vocationally qualified applicants under state law · selection by grade where places are limited',
-    },
-    fh: {
-      de: 'Fachhochschulreife oder Abitur · beruflich Qualifizierte nach Landesrecht',
-      en: 'Fachhochschulreife or Abitur · vocationally qualified applicants under state law',
-    },
-    dual: {
-      de: 'Hochschulreife plus Studienvertrag mit einem Partnerunternehmen',
-      en: 'Entrance qualification plus a study contract with a partner company',
-    },
-    art: {
-      de: 'Künstlerische Eignungsprüfung, meist zusätzlich Hochschulreife',
-      en: 'Artistic aptitude test, usually plus an entrance qualification',
-    },
-    ph: { de: 'Abitur oder fachgebundene Hochschulreife', en: 'Abitur or subject-specific entrance qualification' },
-    theo: { de: 'Abitur, je nach Hochschule kirchliche Voraussetzungen', en: 'Abitur, plus church requirements at some colleges' },
-    admin: { de: 'Ausbildungsplatz bei einer Behörde (Anwärter:in)', en: 'A traineeship with a public authority' },
-    priv: { de: 'Hochschulreife und Aufnahmeverfahren der Hochschule', en: 'Entrance qualification and the university’s own admission' },
-  },
-  AT: {
-    uni: {
-      de: 'Matura, Berufsreifeprüfung oder Studienberechtigungsprüfung · in vielen Fächern Aufnahmeverfahren (z. B. MedAT, Psychologie)',
-      en: 'Matura, Berufsreifeprüfung or Studienberechtigungsprüfung · entrance procedures in many subjects (e.g. MedAT, psychology)',
-    },
-    art: {
-      de: 'Zulassungsprüfung (künstlerische Eignung), Matura nicht immer nötig',
-      en: 'Admission exam (artistic aptitude), Matura not always required',
-    },
-    fh: {
-      de: 'Matura oder einschlägige berufliche Qualifikation · Aufnahmeverfahren, begrenzte Plätze',
-      en: 'Matura or relevant vocational qualification · admission procedure, limited places',
-    },
-    ph: { de: 'Matura · Eignungsfeststellung', en: 'Matura · aptitude assessment' },
-    priv: { de: 'Matura · Aufnahmeverfahren der Privathochschule', en: 'Matura · the private university’s admission procedure' },
-  },
 }
 
 export function admissionText(country: string | undefined, type: string | undefined, locale: 'de' | 'en' | 'fr' | 'it'): string | undefined {
@@ -111,8 +73,6 @@ export function admissionText(country: string | undefined, type: string | undefi
 /** The kinds shown on a country site's landing page. */
 export const SCHOOL_TYPES: Record<string, InstType[]> = {
   CH: ['uni', 'eth', 'fh', 'ph'],
-  DE: ['uni', 'fh', 'dual', 'art'],
-  AT: ['uni', 'fh', 'ph', 'priv'],
 }
 
 export const TYPE_STYLE: Record<InstType, { color: string; glyph: string }> = {

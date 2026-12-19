@@ -12,7 +12,7 @@ export async function POST(req: Request) {
   const paid = paymentMode() === 'off' || !!verifyToken(bearer(req))
   const body = (await req.json().catch(() => null)) as { fields?: string[]; countries?: string[] } | null
   const fields = (body?.fields ?? []).filter((f) => FIELD_BY_ID[f]).slice(0, 6)
-  const countries = (body?.countries ?? []).filter((c) => /^[A-Z]{2}$/.test(c)).slice(0, 40)
+  const countries = (body?.countries ?? []).filter((c) => c === 'CH').slice(0, 40)
   if (!fields.length || !countries.length) return NextResponse.json({ error: 'Send fields and countries.' }, { status: 400 })
 
   const shards = await Promise.all(fields.map((f) => getResearch(f)))

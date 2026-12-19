@@ -14,7 +14,7 @@ import { dict } from '@/lib/site/dict.ts'
 export const dynamic = 'force-static'
 export const dynamicParams = false
 
-const IDS = Object.keys(SITES) as SiteId[]
+const IDS = ['ch'] as const
 
 export function generateStaticParams() {
   return IDS.map((id) => ({ file: `${id}.png` }))
@@ -25,7 +25,7 @@ const VIOLET = '#6c3bff'
 
 export async function GET(_req: Request, { params }: { params: Promise<{ file: string }> }) {
   const id = (await params).file.replace(/\.png$/, '') as SiteId
-  const c = SITES[id]
+  const c = SITES.ch
   const t = dict(c.locale)
   const [font, icon] = await Promise.all([readFile(join(process.cwd(), 'app/fonts/bricolage-800.ttf')), readFile(join(process.cwd(), 'public/icon.svg'))])
   const host = new URL(c.domainUrl || SITE_URL).host

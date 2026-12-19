@@ -1,4 +1,4 @@
-# whatshouldistudy on the own server. GitHub Actions builds the image (.github/workflows/wsis-image.yml),
+# whatshouldistudy on the own server. Build and publish the image as described in deploy/README.md,
 # deploy/update.sh pulls it; the server never builds. Started from the repository folder:
 #   docker compose -f deploy/compose.yml up -d
 # The app listens on 127.0.0.1:3100. With COMPOSE_PROFILES=proxy (in deploy/.env) a Caddy

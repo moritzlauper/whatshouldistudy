@@ -1,7 +1,7 @@
 #!/bin/sh
 # One-time setup on the own server (deploy/README.md). Copy this file and the filled-in env file
 # into the home directory first, then run: sh setup.sh
-# The server only pulls the image GitHub Actions builds; it never builds itself.
+# The server only pulls the published image; it never builds itself.
 set -eu
 DIR="$HOME/whatshouldistudy"
 SUDO=""; [ "$(id -u)" = 0 ] || SUDO="sudo"
@@ -44,7 +44,7 @@ else
 fi
 
 if ! $DOCKER compose -f deploy/compose.yml pull --quiet web; then
-  echo "Das Image lässt sich nicht laden. Hat der Workflow wsis-image schon gebaut, und ist das Paket auf GitHub öffentlich?"
+  echo "Das Image lässt sich nicht laden. Ist das Image aus deploy/README.md veröffentlicht und öffentlich lesbar?"
   exit 1
 fi
 $DOCKER compose -f deploy/compose.yml up -d
@@ -53,10 +53,10 @@ job="*/5 * * * * $DIR/deploy/update.sh >> $HOME/wsis-deploy.log 2>&1"
 (crontab -l 2>/dev/null | grep -v 'whatshouldistudy/deploy/' || true; echo "$job") | crontab -
 
 ok=yes
-for host in wasstudieren.ch findemeinstudium.de wasstudieren.at whatshouldistudy.com; do
+for host in wasstudieren.ch whatshouldistudy.ch; do
   status=000
   for _ in 1 2 3 4 5 6 7 8 9 10; do
-    status=$(curl -s -o /dev/null -w '%{http_code}' -H "Host: $host" http://127.0.0.1:3100/ || true)
+    status=$(curl -s -o /dev/null -w '%{http_code}' -H "Host: $host" http://127.0.0.1:3100/robots.txt || true)
     [ "$status" = 200 ] && break
     sleep 3
   done

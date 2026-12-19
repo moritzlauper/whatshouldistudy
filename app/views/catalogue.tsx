@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Fragment } from 'react'
 import { notFound } from 'next/navigation'
-import { CATALOGUE_COUNTRIES, LEVEL_ORDER, LINK_ONLY, hasProgrammePages, programmeSlug } from '@/lib/catalogue.ts'
+import { CATALOGUE_COUNTRIES, LEVEL_ORDER, hasProgrammePages, programmeSlug } from '@/lib/catalogue.ts'
 import { COUNTRIES, flag } from '@/lib/countries.ts'
 import { ADMISSION, SCHOOL_TYPES, TYPE_STYLE, admissionText, typeLabel } from '@/lib/institutions.ts'
 import type { InstType } from '@/lib/institutions.ts'
@@ -102,39 +102,6 @@ export function Cta({ k, title }: { k: Kit; title: string }) {
   )
 }
 
-/** Global site: every country with programme data. */
-export async function CatalogueIndexView({ site, base, locale: selectedLocale }: SiteProps) {
-  const k = kit(site, base, selectedLocale)
-  const { r, intl, locale } = k
-  const ct = catalogueText(locale)
-  const { meta } = await getMeta()
-  const countries = CATALOGUE_COUNTRIES.map((cc) => ({ cc, c: countryTotals(meta, cc) }))
-    .filter((x): x is { cc: string; c: NonNullable<typeof x.c> } => !!x.c)
-    .sort((a, b) => b.c.programmes - a.c.programmes)
-  const total = countries.reduce((s, x) => s + x.c.programmes, 0)
-  return (
-    <div className="mx-auto max-w-5xl px-4 pt-12 sm:px-6">
-      <JsonLd data={breadcrumbLd(crumbs(k))} />
-      <h1 className="font-display text-5xl sm:text-6xl">{ct.indexTitle}</h1>
-      <p className="mt-4 max-w-2xl text-lg text-muted">{ct.indexLead(fmtNumber(total, intl), countries.length)}</p>
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {countries.map(({ cc, c }) => (
-          <Link key={cc} href={r.country(cc)} className="card-sm card-pop flex items-center gap-4 p-5">
-            <span className="text-4xl" aria-hidden="true">{flag(cc)}</span>
-            <span>
-              <span className="block font-display text-2xl leading-tight">{countryLabel(cc, intl)}</span>
-              <span className="text-sm text-muted">
-                {ct.programmesShort(fmtNumber(c.programmes, intl))} · {ct.institutionsShort(fmtNumber(c.institutions, intl))}
-              </span>
-            </span>
-          </Link>
-        ))}
-      </div>
-      <Cta k={k} title={ct.ctaTitle} />
-    </div>
-  )
-}
-
 /** One country: search, kinds of institution, fields, institutions, fees and sources. */
 export async function CountryView({ site, base, locale: selectedLocale, country: cc }: SiteProps & { country: string }) {
   const k = kit(site, base, selectedLocale)
@@ -142,10 +109,7 @@ export async function CountryView({ site, base, locale: selectedLocale, country:
   const ct = catalogueText(locale)
   const [{ meta }, catalogue] = await Promise.all([getMeta(), getCatalogue(cc)])
   const totals = countryTotals(meta, cc)
-  if (!totals) {
-    if (LINK_ONLY[cc]) return <LinkOnlyCountry k={k} cc={cc} />
-    notFound()
-  }
+  if (!totals) notFound()
   const inC = inCountry(cc, locale)
   const sources = (meta?.sources ?? []).filter((s) => s.countries.includes(cc) && s.count > 0 && s.id !== 'ch-bfs-salaries')
   const fields = FIELDS.filter((f) => fieldCount(meta, f.id, cc) > 0)
@@ -195,11 +159,7 @@ export async function CountryView({ site, base, locale: selectedLocale, country:
       </div>
 
       <div id="search" className="mt-10 scroll-mt-24">
-        {LINK_ONLY[cc] ? (
-          <SourceLink title={ct.linkCountryTitle} text={ct.linkCountryText(LINK_ONLY[cc].name)} href={LINK_ONLY[cc].home} label={ct.linkOpen(LINK_ONLY[cc].name)} />
-        ) : (
-          <CatalogueSearch country={cc} levels={levels} title={ct.search.label} />
-        )}
+        <CatalogueSearch country={cc} levels={levels} title={ct.search.label} />
       </div>
 
       {types.length > 1 && (
@@ -208,8 +168,8 @@ export async function CountryView({ site, base, locale: selectedLocale, country:
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {types.map(([type, n]) => {
               const admission = admissionText(cc, type, lang(locale))
-              const body = (
-                <>
+              return (
+                <TypeCard key={type} type={type} className="card-sm p-5 transition">
                   <div className="flex items-center gap-3">
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-line text-xl" style={{ background: TYPE_STYLE[type].color }} aria-hidden="true">
                       {TYPE_STYLE[type].glyph}
@@ -224,13 +184,8 @@ export async function CountryView({ site, base, locale: selectedLocale, country:
                       <span className="font-bold text-ink">{ct.admission}:</span> {admission}
                     </p>
                   )}
-                  {!LINK_ONLY[cc] && <p className="mt-3 text-sm font-bold text-accent">{ct.search.showType} →</p>}
-                </>
-              )
-              return LINK_ONLY[cc] ? (
-                <div key={type} className="card-sm p-5">{body}</div>
-              ) : (
-                <TypeCard key={type} type={type} className="card-sm p-5 transition">{body}</TypeCard>
+                  <p className="mt-3 text-sm font-bold text-accent">{ct.search.showType} →</p>
+                </TypeCard>
               )
             })}
           </div>
@@ -314,18 +269,6 @@ export async function CountryView({ site, base, locale: selectedLocale, country:
 
       <Cta k={k} title={ct.ctaTitle} />
 
-      {!isLocal(site) && meta && (
-        <section className="mt-12">
-          <h2 className="font-display text-2xl">{ct.otherCountries}</h2>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {CATALOGUE_COUNTRIES.filter((x) => x !== cc && countryTotals(meta, x)).map((x) => (
-              <Link key={x} href={r.country(x)} className="chip hover:-translate-y-0.5">
-                {flag(x)} {countryLabel(x, intl)}
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
     </div>
   )
 }
@@ -338,138 +281,6 @@ function rowsPerGroup(sizes: number[]): number {
   return limit
 }
 
-/** Where a country's source has no open licence: the way to its own search. */
-function SourceLink({ title, text, href, label }: { title: string; text: string; href: string; label: string }) {
-  return (
-    <div className="card p-5 sm:p-6">
-      <h2 className="font-display text-2xl">{title}</h2>
-      <p className="mt-2 max-w-3xl text-muted">{text}</p>
-      <a href={href} target="_blank" rel="noopener" className="btn btn-primary mt-4">
-        {label} ↗
-      </a>
-    </div>
-  )
-}
-
-/** The ways in that a country's own institutions offer: admission per kind of institution. */
-function Admissions({ k, cc }: { k: Kit; cc: string }) {
-  const ct = catalogueText(k.locale)
-  const list = (SCHOOL_TYPES[cc] ?? []).map((type) => [type, admissionText(cc, type, lang(k.locale))] as const).filter(([, a]) => a)
-  if (!list.length) return null
-  return (
-    <section className="card-sm p-6">
-      <h2 className="font-display text-2xl">{ct.admissionTitle}</h2>
-      <ul className="mt-3 grid gap-3 text-sm">
-        {list.map(([type, a]) => (
-          <li key={type}>
-            <span className="font-bold">{typeLabel(type, cc, lang(k.locale))}:</span> <span className="text-muted">{a}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
-/**
- * A country whose source has no open licence and no data with us: every field
- * links to the official search there. Nothing of the source is shown or kept.
- */
-function LinkOnlyCountry({ k, cc }: { k: Kit; cc: string }) {
-  const { r, locale } = k
-  const ct = catalogueText(locale)
-  const src = LINK_ONLY[cc]
-  const inC = inCountry(cc, locale)
-  const fees = ct.fees[cc]
-  const groups = (Object.keys(GROUP_LABELS) as FieldGroup[]).filter((g) => FIELDS.some((f) => f.group === g))
-  return (
-    <div className="mx-auto max-w-5xl px-4 pt-12 sm:px-6">
-      <JsonLd data={breadcrumbLd(crumbs(k, cc))} />
-      <div className="relative">
-        <Burst className="spin-slow absolute -right-2 -top-6 hidden sm:block" size={110} color="var(--lime)" />
-        <h1 className="hyphens-auto break-words font-display text-5xl sm:pr-28 sm:text-6xl">{ct.h1(inC)}</h1>
-      </div>
-      <div className="mt-8">
-        <SourceLink title={ct.linkCountryTitle} text={ct.linkOnlyLead(inC, src.name)} href={src.home} label={ct.linkOpen(src.name)} />
-      </div>
-      <section className="mt-14">
-        <h2 className="font-display text-3xl">{ct.fieldsTitle}</h2>
-        {groups.map((g) => (
-          <div key={g} className="mt-8">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-muted">{groupLabel(g, locale)}</h3>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {FIELDS.filter((f) => f.group === g).map((f) => (
-                <Link key={f.id} href={r.countryField(cc, f.id)} className="card-sm card-pop flex items-center gap-3 p-4">
-                  <span className="min-w-0 hyphens-auto break-words font-bold leading-tight">{fieldName(f.id, locale)}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        ))}
-      </section>
-      <div className="mt-10 grid gap-5 md:grid-cols-2">
-        {fees && (
-          <section className="card-sm p-6">
-            <h2 className="font-display text-2xl">{ct.feesTitle}</h2>
-            <p className="mt-2 text-sm text-muted">{fees}</p>
-          </section>
-        )}
-        <Admissions k={k} cc={cc} />
-      </div>
-      <Cta k={k} title={ct.ctaTitle} />
-    </div>
-  )
-}
-
-/** One field in a link-only country: what the field is, and the official search for it. */
-function LinkOnlyField({ k, cc, id }: { k: Kit; cc: string; id: string }) {
-  const { r, locale } = k
-  const ct = catalogueText(locale)
-  const src = LINK_ONLY[cc]
-  const name = fieldName(id, locale)
-  const inC = inCountry(cc, locale)
-  const f = FIELD_BY_ID[id]
-  const related = FIELDS.filter((x) => x.id !== id && x.group === f.group).slice(0, 6)
-  return (
-    <div className="mx-auto max-w-5xl px-4 pt-12 sm:px-6">
-      <JsonLd data={breadcrumbLd(crumbs(k, cc, { id, name }))} />
-      <Link href={r.country(cc)} className="text-sm font-semibold text-muted hover:text-ink">
-        ← {ct.allProgrammes(inC)}
-      </Link>
-      <div className="relative mt-5">
-        <h1 className="hyphens-auto break-words font-display text-5xl sm:text-6xl">{ct.fieldH1(name, inC)}</h1>
-      </div>
-      <div className="mt-8">
-        <SourceLink title={ct.linkOnlyFieldTitle(name)} text={ct.linkOnlyFieldText(name, src.name)} href={src.search(fieldName(id, 'de-DE'))} label={ct.linkOpen(src.name)} />
-      </div>
-      <div className="mt-10 grid gap-5 md:grid-cols-[1.3fr_1fr]">
-        <section className="card p-6">
-          <h2 className="font-display text-2xl">{ct.aboutTitle(name)}</h2>
-          <p className="mt-2 text-muted">{fieldBlurb(id, locale)}</p>
-          <h3 className="mt-5 font-bold">{ct.careers}</h3>
-          <p className="mt-1 text-sm text-muted">{fieldCareers(id, locale).join(' · ')}</p>
-          <Link href={r.field(id)} className="mt-5 inline-block font-bold text-accent hover:underline">
-            {ct.aboutMore(name)} →
-          </Link>
-        </section>
-        <Admissions k={k} cc={cc} />
-      </div>
-      {related.length > 0 && (
-        <section className="mt-12">
-          <h2 className="font-display text-3xl">{ct.relatedTitle(inC)}</h2>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((x) => (
-              <Link key={x.id} href={r.countryField(cc, x.id)} className="card-sm card-pop flex items-center gap-3 p-4">
-                <span className="font-bold">{fieldName(x.id, locale)}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-      <Cta k={k} title={ct.fieldCtaTitle(name)} />
-    </div>
-  )
-}
-
 /** Every programme of one field in one country, by level and institution. */
 export async function CountryFieldView({ site, base, locale: selectedLocale, country: cc, id }: SiteProps & { country: string; id: string }) {
   const k = kit(site, base, selectedLocale)
@@ -480,10 +291,7 @@ export async function CountryFieldView({ site, base, locale: selectedLocale, cou
   const [{ meta }, shard, stats] = await Promise.all([getMeta(), getShard(id), getStats()])
   // Only the catalogue's own fields reach the page; fees, earnings and admission rates stay in the paid list.
   const programmes: CatalogueEntry[] = countryTotals(meta, cc) ? (shard?.programmes ?? []).filter((p) => p.country === cc).map(toCatalogueEntry) : []
-  if (!programmes.length) {
-    if (LINK_ONLY[cc]) return <LinkOnlyField k={k} cc={cc} id={id} />
-    notFound()
-  }
+  if (!programmes.length) notFound()
   const name = fieldName(id, locale)
   const inC = inCountry(cc, locale)
   // Continuing education comes after the degree programmes and stays out of their numbers.
@@ -502,11 +310,10 @@ export async function CountryFieldView({ site, base, locale: selectedLocale, cou
     }
     return { level, institutions: [...insts.entries()].sort((a, b) => a[0].localeCompare(b[0], intl)), n }
   }).filter((l) => l.n > 0)
-  const linkOnly = LINK_ONLY[cc]
   // Without a licence, institutions and counts only; above the budget, the first programmes of each.
   // Each part has its own row budget, so a long list of courses does not shorten the degree programmes.
   const groupSizes = (wb: boolean) => byLevel.filter((l) => isContinuing(l.level) === wb).flatMap((l) => l.institutions.map(([, ps]) => ps.length))
-  const limits = { degree: linkOnly ? 0 : rowsPerGroup(groupSizes(false)), continuing: linkOnly ? 0 : rowsPerGroup(groupSizes(true)) }
+  const limits = { degree: rowsPerGroup(groupSizes(false)), continuing: rowsPerGroup(groupSizes(true)) }
   const firstContinuing = byLevel.find((l) => isContinuing(l.level))?.level
   const institutionCount = new Set(counted.map((p) => p.institution)).size
   const levelsText = list(byLevel.filter((l) => isContinuing(l.level) === !degrees.length).map((l) => ct.levelCount(fmtNumber(l.n, intl), levelLabel(l.level, locale))), intl)
@@ -556,16 +363,7 @@ export async function CountryFieldView({ site, base, locale: selectedLocale, cou
       </div>
 
       <div className="mt-10">
-        {linkOnly ? (
-          <SourceLink
-            title={ct.linkFieldTitle(name, fmtNumber(programmes.length, intl))}
-            text={ct.linkFieldText(linkOnly.name)}
-            href={linkOnly.search(fieldName(id, 'de-DE'))}
-            label={ct.linkOpen(linkOnly.name)}
-          />
-        ) : (
-          <CatalogueSearch country={cc} field={id} levels={byLevel.map((l) => l.level)} title={ct.searchIn(name)} institutions={[...new Set(programmes.map((p) => p.institution))].sort((a, b) => a.localeCompare(b, intl))} />
-        )}
+        <CatalogueSearch country={cc} field={id} levels={byLevel.map((l) => l.level)} title={ct.searchIn(name)} institutions={[...new Set(programmes.map((p) => p.institution))].sort((a, b) => a.localeCompare(b, intl))} />
       </div>
 
       {byLevel.map((l) => {
@@ -591,16 +389,12 @@ export async function CountryFieldView({ site, base, locale: selectedLocale, cou
                     <InstitutionGate key={inst} names={[inst]}>
                     <li className="flex items-baseline justify-between gap-3 border-b border-line/15 py-2">
                       <span className="min-w-0 font-semibold">{inst}</span>
-                      {linkOnly ? (
-                        <span className="shrink-0 text-xs text-muted">{fmtNumber(ps.length, intl)}</span>
-                      ) : (
-                        <MoreAt label={ct.programmesShort(fmtNumber(ps.length, intl))} q={inst} level={l.level} />
-                      )}
+                      <MoreAt label={ct.programmesShort(fmtNumber(ps.length, intl))} q={inst} level={l.level} />
                     </li>
                     </InstitutionGate>
                   ))}
               </ul>
-              {l.institutions.length > COMPACT_MAX && !linkOnly && <p className="mt-2 text-sm text-muted">{ct.moreInstitutions(fmtNumber(l.institutions.length - COMPACT_MAX, intl))}</p>}
+              {l.institutions.length > COMPACT_MAX && <p className="mt-2 text-sm text-muted">{ct.moreInstitutions(fmtNumber(l.institutions.length - COMPACT_MAX, intl))}</p>}
             </>
           ) : (
             <div className="mt-5 grid gap-4">
@@ -701,7 +495,6 @@ export async function countryFieldText(cc: string, id: string, locale: Locale): 
   if (!FIELD_BY_ID[id]) return null
   const programmes = countryTotals(meta, cc) ? (shard?.programmes ?? []).filter((p) => p.country === cc) : []
   // A link to the official search only: useful, but not a page to index.
-  if (!programmes.length && LINK_ONLY[cc]) return { title: ct.fieldH1(fieldName(id, locale), inCountry(cc, locale)), description: ct.linkOnlyMetaDesc(inCountry(cc, locale), LINK_ONLY[cc].name), index: false }
   if (!programmes.length) return null
   const intl = locale
   const name = fieldName(id, locale)
@@ -719,7 +512,7 @@ export async function countryFieldText(cc: string, id: string, locale: Locale): 
   const institutions = fmtNumber(new Set(counted.map((p) => p.institution)).size, intl)
   return {
     title: ct.fieldMetaTitle(name, inC, n),
-    description: LINK_ONLY[cc] ? ct.fieldMetaDescLink(name, inC, n, institutions, levels) : ct.fieldMetaDesc(name, inC, n, institutions, levels, placesOf(counted, locale, 4)),
+    description: ct.fieldMetaDesc(name, inC, n, institutions, levels, placesOf(counted, locale, 4)),
     // A field with one or two programmes is too thin a page to index.
     index: programmes.length >= 3,
   }
@@ -731,7 +524,6 @@ export async function countryText(cc: string, locale: Locale): Promise<{ title: 
   const { meta } = await getMeta()
   const c = countryTotals(meta, cc)
   const inC = inCountry(cc, locale)
-  if (!c && LINK_ONLY[cc]) return { title: ct.h1(inC), description: ct.linkOnlyMetaDesc(inC, LINK_ONLY[cc].name), index: false }
   if (!c) return null
-  return { title: ct.metaTitle(inC, fmtNumber(c.programmes, locale)), description: (LINK_ONLY[cc] ? ct.metaDescLink : ct.metaDesc)(inC, fmtNumber(c.programmes, locale), fmtNumber(c.institutions, locale)) }
+  return { title: ct.metaTitle(inC, fmtNumber(c.programmes, locale)), description: ct.metaDesc(inC, fmtNumber(c.programmes, locale), fmtNumber(c.institutions, locale)) }
 }

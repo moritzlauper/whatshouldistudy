@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { BASE_PATH, SITE_URL, siteUrl } from '../site.ts'
 import { ALL_MOUNTS, mountInfo } from './kit.ts'
 import { dict } from './dict.ts'
-import { CH_FR_IT_URL, LOCAL_SITES, SITES, routes, siteConf } from './config.ts'
+import { SITES, routes, siteConf } from './config.ts'
 import { blogLang } from '../blog.ts'
 import type { BlogLang } from '../blog.ts'
 import type { Dict } from './dict.ts'
@@ -20,24 +20,21 @@ export type Variant = { site: SiteId; locale: Locale }
  */
 export function variants(): Variant[] {
   return [
-    { site: 'global', locale: 'en' },
     { site: 'ch', locale: 'de-CH' },
-    ...(SITES.ch.domainUrl || CH_FR_IT_URL ? ([{ site: 'ch', locale: 'fr-CH' }, { site: 'ch', locale: 'it-CH' }] as const) : []),
-    { site: 'de', locale: 'de-DE' },
-    { site: 'at', locale: 'de-AT' },
+    { site: 'ch', locale: 'fr-CH' },
+    { site: 'ch', locale: 'it-CH' },
   ]
 }
 
 /** Public address of a page on a site, in one of its languages. */
-export function pageUrl(site: SiteId, page: Page, locale = SITES[site].locale): string {
+export function pageUrl(site: SiteId, page: Page, locale = SITES.ch.locale): string {
   const path = page(routes(site, '', locale))
   return siteUrl(site, path === '/' ? '' : path)
 }
 
-/** The same page in every language version; English is also the default for everyone else. */
+/** The same page in every language version; Swiss German is the default. */
 export function languages(page: Page): Record<string, string> {
-  const en = pageUrl('global', page)
-  const out: Record<string, string> = { 'x-default': en }
+  const out: Record<string, string> = { 'x-default': pageUrl('ch', page) }
   for (const v of variants()) out[v.locale] = pageUrl(v.site, page, v.locale)
   return out
 }
@@ -56,8 +53,8 @@ export const ICONS: Metadata['icons'] = {
 
 /** The share image of a site (app/og/[file]/route.tsx). */
 export function ogImage(site: SiteId) {
-  const origin = SITES[site].domainUrl || SITE_URL
-  return { url: `${origin}${BASE_PATH}/og/${site}.png`, width: 1200, height: 630, alt: dict(SITES[site].locale).meta.title }
+  const origin = SITES.ch.domainUrl || SITE_URL
+  return { url: `${origin}${BASE_PATH}/og/${site}.png`, width: 1200, height: 630, alt: dict(SITES.ch.locale).meta.title }
 }
 
 type Text = { title?: string; description?: string; index?: boolean }
@@ -66,7 +63,7 @@ type Text = { title?: string; description?: string; index?: boolean }
  * Title, description, canonical link, language alternates and share card of a page.
  * Without a title the layout's default applies (the home pages).
  */
-export function pageMeta(site: SiteId, page: Page, m: Text, locale = SITES[site].locale): Metadata {
+export function pageMeta(site: SiteId, page: Page, m: Text, locale = SITES.ch.locale): Metadata {
   const c = siteConf(site, locale)
   const t = dict(locale)
   const own = { ...(m.title ? { title: m.title } : {}), ...(m.description ? { description: m.description } : {}) }
@@ -98,12 +95,12 @@ export function blogLanguages(page: BlogPage): Record<string, string> {
     const p = lang && page(lang, v.site)
     if (p) out[v.locale] = pageUrl(v.site, p, v.locale)
   }
-  if (out.en) out['x-default'] = out.en
+  if (out['de-CH']) out['x-default'] = out['de-CH']
   return out
 }
 
 /** pageMeta for a blog page. */
-export function blogMeta(site: SiteId, page: BlogPage, m: Text, locale = SITES[site].locale): Metadata {
+export function blogMeta(site: SiteId, page: BlogPage, m: Text, locale = SITES.ch.locale): Metadata {
   const lang = blogLang(locale)
   const own = lang && page(lang, site)
   if (!own) return { robots: { index: false } }
@@ -126,15 +123,11 @@ export async function localMeta(params: Promise<{ mount: string }>, page: Page, 
  * A country site's page about its own country has no equivalent elsewhere.
  */
 export function catalogueLanguages(country: string, page: Page): Record<string, string> {
-  const en = pageUrl('global', page)
-  const out: Record<string, string> = { 'x-default': en, en }
-  const local = LOCAL_SITES.find((s) => SITES[s].country === country)
-  for (const v of variants()) if (v.site === local) out[v.locale] = pageUrl(v.site, page, v.locale)
-  return out
+  return country === 'CH' ? languages(page) : {}
 }
 
 /** pageMeta for a catalogue page about one country. */
-export function catalogueMeta(site: SiteId, country: string, page: Page, m: Text, locale = SITES[site].locale): Metadata {
+export function catalogueMeta(site: SiteId, country: string, page: Page, m: Text, locale = SITES.ch.locale): Metadata {
   const meta = pageMeta(site, page, m, locale)
   if (m.index === false) return meta
   return { ...meta, alternates: { ...meta.alternates, languages: catalogueLanguages(country, page) } }

@@ -69,10 +69,10 @@ function postLd(site: SiteId, locale: Locale, post: Post, title: string, descrip
     headline: title,
     description,
     datePublished: post.date,
-    inLanguage: SITES[site].intl,
+    inLanguage: SITES.ch.intl,
     url,
     mainEntityOfPage: url,
-    publisher: { '@id': `${siteUrl('global')}#organization` },
+    publisher: { '@id': `${siteUrl('ch')}#organization` },
     citation: post.sources.map((s) => s.url),
   }
 }

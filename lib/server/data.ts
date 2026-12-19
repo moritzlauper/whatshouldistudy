@@ -5,7 +5,7 @@ import { get as httpsGet } from 'node:https'
 import { join } from 'node:path'
 import { DataCache } from './data-cache.ts'
 import type { CatalogueShard, DataMeta, FieldStat, ProgrammeShard, ResearchShard } from '../programmes.ts'
-import type { DirectoryEntry } from '../../scrapers/global-directory.ts'
+import type { DirectoryEntry } from '../../scrapers/ch-directory.ts'
 
 /**
  * Where the programme database comes from, in order:
@@ -94,6 +94,12 @@ async function loadFresh<T>(path: string): Promise<Loaded<T>> {
     // Unreachable data must not quietly become the demo data: the error keeps the previous page or deployment.
     if (!res) throw new Error(`Data: ${path} unreachable (${(error as Error).message})`)
     if (res.value !== undefined) {
+      // Scope older multi-country shards before caching so page indexes share one object.
+      if (path.startsWith('programmes/')) {
+        const shard = res.value as ProgrammeShard
+        shard.programmes = shard.programmes.filter((p) => p.country === 'CH')
+        shard.count = shard.programmes.length
+      }
       cache.set(path, { value: res.value, sample: false }, res.bytes)
       return { value: res.value, sample: false }
     }
@@ -119,11 +125,22 @@ async function loadFresh<T>(path: string): Promise<Loaded<T>> {
 
 export async function getMeta(): Promise<{ meta: DataMeta | null; sample: boolean }> {
   const { value, sample } = await load<DataMeta>('meta.json')
-  return { meta: value, sample }
+  if (!value || value.totals.countries <= 1 && value.byCountry?.CH) return { meta: value, sample }
+  const ch = value.byCountry?.CH
+  const counts = Object.fromEntries(Object.entries(value.counts).map(([id, countries]) => [id, { CH: countries.CH ?? 0 }]))
+  return { sample, meta: {
+    ...value, counts, byCountry: ch ? { CH: ch } : {},
+    sources: value.sources.filter((source) => source.countries.length === 1 && source.countries[0] === 'CH'),
+    totals: { programmes: ch?.programmes ?? 0, institutions: ch?.institutions ?? 0, countries: ch ? 1 : 0 },
+  } }
 }
 
 export async function getStats(): Promise<Record<string, FieldStat>> {
-  return (await load<Record<string, FieldStat>>('stats.json')).value ?? {}
+  const [loaded, { meta }] = await Promise.all([load<Record<string, FieldStat>>('stats.json'), getMeta()])
+  return Object.fromEntries(Object.entries(loaded.value ?? {}).map(([id, stat]) => {
+    const programmes = meta?.counts[id]?.CH ?? 0
+    return [id, { programmes, countries: programmes ? 1 : 0, ch: stat.ch, chSalaryPercentile: stat.chSalaryPercentile }]
+  }))
 }
 
 export async function getShard(field: string): Promise<ProgrammeShard | null> {
@@ -133,17 +150,18 @@ export async function getShard(field: string): Promise<ProgrammeShard | null> {
 
 export async function getResearch(field: string): Promise<ResearchShard | null> {
   if (!/^[a-z-]+$/.test(field)) return null
-  return (await load<ResearchShard>(`research/${field}.json`)).value
+  const { value } = await load<ResearchShard>(`research/${field}.json`)
+  return value && { ...value, byCountry: value.byCountry.CH ? { CH: value.byCountry.CH } : {} }
 }
 
 export async function getDirectory(country: string): Promise<DirectoryEntry[]> {
-  if (!/^[A-Z]{2}$/.test(country)) return []
+  if (country !== 'CH') return []
   return (await load<DirectoryEntry[]>(`directory/${country}.json`)).value ?? []
 }
 
 /** The free catalogue of a country's programmes; null before the data run that adds it. */
 export async function getCatalogue(country: string): Promise<CatalogueShard | null> {
-  if (!/^[A-Z]{2}$/.test(country)) return null
+  if (country !== 'CH') return null
   // With meta.json from the data branch in the cache, a missing catalogue there is null, not the demo data.
   await getMeta()
   return (await load<CatalogueShard>(`catalogue/${country}.json`)).value
